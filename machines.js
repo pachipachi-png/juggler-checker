@@ -78,6 +78,7 @@ var MACHINES = [
     inputs: ['通常時G数', 'CZ回数', 'ボーナス初当り（任意）', '終了画面・cm・枚数・ボイス・キャラ紹介'],
     path: 'kanokari/',
     maker: 'SANKYO',
+    date: '2026-09-07',
     ease: { lv: 'hard', key: 'CZ・ボーナスとも差が小さい', p3000: 4, d: '2026-10-24' },
     status: 'ready',
     hot: 41,
