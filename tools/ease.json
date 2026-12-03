@@ -356,5 +356,13 @@
   "all5000": 81,
   "false1": 3.6,
   "lv": "easy"
+ },
+ "assaultlily/": {
+  "name": "アサルトリリィ",
+  "req3000": 10,
+  "all3000": 9,
+  "all5000": 19,
+  "false1": 0.8,
+  "lv": "hard"
  }
 }
