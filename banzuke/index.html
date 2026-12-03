@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>L押忍！番長番付（スマスロ番長番付）設定判別・AT初当り・機械割・天井 | 設定示唆くん</title>
-<meta name="description" content="L押忍！番長番付（スマスロ番長番付・パオン・ディーピー／大都技研）の設定判別ツール。通常時の回転数とAT「轟チャンス」の初当り回数から設定1〜6の可能性を計算します。偶数設定が軽い初当りの並び、機械割の一覧、天井、打ち方つき。2026年12月7日導入の新台。">
+<title>L押忍！番長番付（スマスロ番長番付）設定判別・AT初当り・CZ・終了画面・機械割・天井 | 設定示唆くん</title>
+<meta name="description" content="L押忍！番長番付（スマスロ番長番付・パオン・ディーピー／大都技研）の設定判別ツール。通常時の回転数とAT「轟チャンス」の初当り・CZの回数、AT終了画面から設定1〜6の可能性を計算します。偶数設定が軽い初当りの並び、機械割の一覧、天井、打ち方つき。2026年12月7日導入の新台。">
 <link rel="canonical" href="https://pachipachi-png.com/banzuke/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="設定示唆くん">
 <meta property="og:title" content="押忍！番長番付 設定判別 | 設定示唆くん">
-<meta property="og:description" content="AT初当りで設定1〜6を判別。偶数設定が軽い並び。機械割・天井・打ち方つき。">
+<meta property="og:description" content="AT初当り・CZ・AT終了画面で設定1〜6を判別。偶数設定が軽い並び。機械割・天井・打ち方つき。">
 <meta property="og:url" content="https://pachipachi-png.com/banzuke/">
 <meta property="og:image" content="https://pachipachi-png.com/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -182,7 +182,7 @@
   <div>
     <span class="new" style="font-weight:800;">12/7 NEW</span>
     <h1>押忍！<br>番長番付</h1>
-    <p>パオン・ディーピー／2026年12月7日導入<br>AT初当り 1/365.1〜1/272.3／機械割 97.6〜114.0%</p>
+    <p>パオン・ディーピー／2026年12月7日導入<br>AT初当り 1/365.1〜1/272.3・CZ 1/224.7〜1/194.8<br>機械割 97.6〜114.0%</p>
   </div>
 </header>
 
@@ -198,27 +198,27 @@
 <div style="margin:0 16px;"><button type="button" data-sc-open></button></div>
 <div class="data">
   <div class="data-h"><span class="dot">DATA</span><small>通常時だけ数える</small></div>
-  <div class="cells" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+  <div class="cells" style="grid-template-columns:repeat(3,minmax(0,1fr));">
     <div><label for="totalG">総回転</label><input type="number" id="totalG" inputmode="numeric" placeholder="0"></div>
     <div><label for="atCount">AT初当り</label><input type="number" id="atCount" inputmode="numeric" placeholder="0"></div>
     
-    
+    <div><label for="czCount">CZ</label><input type="number" id="czCount" inputmode="numeric" placeholder="-"></div>
     
   </div>
-  <div class="taps" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+  <div class="taps" style="grid-template-columns:repeat(4,minmax(0,1fr));">
     <button type="button" data-add="totalG" data-n="100">+100G</button>
     <button type="button" data-add="atCount" data-n="1">AT +1</button>
     
-    
+    <button type="button" data-add="czCount" data-n="1">CZ +1</button>
     
     <button type="button" class="undo" id="undoBtn">1つ戻す</button>
   </div>
   <div class="rates dot">
     <span>AT <b id="liveA">―</b><small id="liveANote"></small></span>
-    
+    <span>CZ <b id="liveB">―</b><small id="liveBNote"></small></span>
     
   </div>
-  <p class="hint">回転数とAT初当りは<b>通常時</b>で数えてください（AT・ボーナス中は除く）。AT初当りは通常時から轟チャンスに入った回数です。</p>
+  <p class="hint">回転数とAT初当りは<b>通常時</b>で数えてください（AT・ボーナス中は除く）。AT初当りは通常時から轟チャンスに入った回数、CZは漢磨きチャレンジ・漢磨きバトルに入った回数です。CZが空欄ならAT初当りだけで計算します。</p>
 </div>
 
 <button class="judge" id="calcBtn" style="display:none;">判別する</button>
@@ -235,9 +235,20 @@
 
 <section id="optionalCard">
   <div id="hints">
-    <div class="sh"><h2>示唆</h2><small>まだ未公表</small></div>
-    <div id="floorGroup"></div>
-    <p class="floor" id="floorNow" style="font-size:13px;color:var(--text);">終了画面・トロフィーなどの設定示唆は、導入前の時点でまだ公表されていません。分かりしだい押せるボタンを足します。</p>
+    <div class="sh"><h2>見えたら押す</h2><small>「〇以上濃厚」だけ計算に使う</small></div>
+    <div id="floorGroup">
+        <p class="sub">AT終了画面</p>
+        <div class="tiles" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+          <label class="tile"><input type="checkbox" data-allow="4,5,6" data-name="AT終了画面 応援団"><span class="tn">応援団</span><span class="tv">4↑</span></label>
+          <label class="tile"><input type="checkbox" data-allow="6" data-name="AT終了画面 ビアガール"><span class="tn">ビアガール</span><span class="tv">6</span></label>
+        </div>
+    </div>
+    <p class="floor" id="floorNow">絞り込み：なし</p>
+    <ul class="refs">
+        <li>AT終了画面：夕方＝偶数設定示唆、宗次郎＝高設定示唆、ストレッチ＝設定5の期待度アップ。濃厚ではないので計算には使いません（ほかに規定250pt以内・引き戻し示唆の画面、エンディング専用の画面あり）</li>
+        <li>画面の名前はDMMぱちタウンの表記。示唆の内容はパチ7も同じです</li>
+    </ul>
+    <a class="outlink ref-out" data-sec="settei" href="https://p-town.dmm.com/machines/5127" target="_blank" rel="noopener">AT終了画面（DMMぱちタウン） ↗</a>
   </div>
   <details style="margin-top:16px;">
     <summary>期待差枚の計算条件</summary>
@@ -249,33 +260,35 @@
   </details>
 </section>
 
-<div class="memo"><span class="dot">運営メモ 11/24</span><p>導入前なので、数字は解析サイトの公表値です（ちょんぼりすた・パチ7で一致）。設定5は機械割113.0%と高いのに初当りは重く、初当り以外の部分で出る設定とみられます。示唆と小役は導入後に足します。</p></div>
+<div class="memo"><span class="dot">運営メモ 12/3</span><p>導入前なので、数字は解析サイトの公表値です。12/3にCZ確率（4サイト一致）とAT終了画面の示唆を足しました。CZも偶数設定が軽い並びですが、差は約1.15倍と小さめです。小役とトロフィーなどは導入後に足します。</p></div>
 
 <section id="know">
   <div class="sh"><h2>先に知っておくこと</h2></div>
   <ul class="list">
       <li><b>AT初当り</b> 1/365.1→1/272.3（約1.34倍）。設定1＜3＜5＜2＜4＜6の順に軽く、偶数設定が優遇されています</li>
+      <li><b>CZ</b> 1/224.7→1/194.8（約1.15倍）。こちらも偶数設定が軽い並び（設定2 1/207.4、設定4 1/199.6）</li>
+      <li><b>AT終了画面</b>：応援団＝設定4以上濃厚、ビアガール＝設定6濃厚。夕方＝偶数、宗次郎＝高設定、ストレッチ＝設定5の示唆</li>
       <li><b>設定5</b>は初当り1/344.1と重いのに、機械割は113.0%と設定6（114.0%）に近い。初当りの数だけでは見つけにくい設定です</li>
       <li>通常時は押忍ポイントを貯めてCZ（漢磨きチャレンジ・漢磨きバトル）を目指すゲーム性。漢磨きチャレンジの成功期待度は約50%、漢磨きバトルは約72%</li>
       <li>AT「轟チャンス」は純増約7.0枚/G。上位AT「轟チャンス絶」は期待値約3,000枚</li>
-      <li>天井はCZ間900ptでCZ、AT間999G＋αでAT。設定変更後は599G＋αに短縮（パチ7のみ）</li>
+      <li>天井はCZ間900ptでCZ、AT間999G＋αでAT。設定変更後は599G＋αに短縮</li>
   </ul>
 </section>
 
 <section id="gousei">
   <div class="sh"><h2>設定差・機械割</h2></div>
   <table class="t">
-    <thead><tr><th>設定</th><th>AT初当り</th><th>機械割</th></tr></thead>
+    <thead><tr><th>設定</th><th>AT初当り</th><th>CZ</th><th>機械割</th></tr></thead>
     <tbody>
-        <tr><td>1</td><td>365.1</td><td>97.6</td></tr>
-        <tr><td>2</td><td>315.6</td><td>98.6</td></tr>
-        <tr><td>3</td><td>359.7</td><td>100.1</td></tr>
-        <tr class="hi"><td>4</td><td>282.1</td><td>105.0</td></tr>
-        <tr class="hi"><td>5</td><td>344.1</td><td>113.0</td></tr>
-        <tr class="hi"><td>6</td><td>272.3</td><td>114.0</td></tr>
+        <tr><td>1</td><td>365.1</td><td>224.7</td><td>97.6</td></tr>
+        <tr><td>2</td><td>315.6</td><td>207.4</td><td>98.6</td></tr>
+        <tr><td>3</td><td>359.7</td><td>223.4</td><td>100.1</td></tr>
+        <tr class="hi"><td>4</td><td>282.1</td><td>199.6</td><td>105.0</td></tr>
+        <tr class="hi"><td>5</td><td>344.1</td><td>220.8</td><td>113.0</td></tr>
+        <tr class="hi"><td>6</td><td>272.3</td><td>194.8</td><td>114.0</td></tr>
     </tbody>
   </table>
-  <p class="note">確率は「1/〇〇」の分母。AT初当り・機械割はちょんぼりすた・パチ7で一致。小役確率・CZ確率の設定差は未公表です。</p>
+  <p class="note">確率は「1/〇〇」の分母。AT初当り・CZ・機械割はちょんぼりすた・パチ7・DMMぱちタウン・スロベースで一致。小役確率の設定差は未公表です。</p>
 </section>
 
 <section id="uchikata">
@@ -300,14 +313,14 @@
 <section id="guide" class="guide">
   <div class="sh"><h2>番長番付の設定判別の考え方と数えるコツ</h2></div>
     <h3>偶数設定が軽く、設定5が重い</h3>
-    <p>L押忍！番長番付で設定差が公表されているのは、AT初当りと機械割です。AT初当りは設定1で1/365.1、設定6で1/272.3と約1.34倍の差がありますが、並び方に特徴があります。設定2（1/315.6）が設定3（1/359.7）より軽く、設定4（1/282.1）が設定5（1/344.1）より軽い、偶数設定が優遇された並びです。設定5は機械割が113.0%と高いのに初当りは設定2より重く、初当り以外の部分で出玉が増える設定とみられます。</p>
+    <p>L押忍！番長番付で設定差が公表されているのは、AT初当り・CZ・機械割と、AT終了画面の示唆です。AT初当りは設定1で1/365.1、設定6で1/272.3と約1.34倍の差がありますが、並び方に特徴があります。設定2（1/315.6）が設定3（1/359.7）より軽く、設定4（1/282.1）が設定5（1/344.1）より軽い、偶数設定が優遇された並びです。設定5は機械割が113.0%と高いのに初当りは設定2より重く、初当り以外の部分で出玉が増える設定とみられます。</p>
     <details class="guide-more"><style>.guide-more>summary{list-style:none;cursor:pointer;display:block;margin:4px 0 2px;padding:9px 0;text-align:center;font-size:13.5px;font-weight:700;color:var(--teal);border:1px solid var(--line);border-radius:8px;}.guide-more>summary::-webkit-details-marker{display:none;}.guide-more .gm-c{display:none;}.guide-more[open]>summary .gm-o{display:none;}.guide-more[open]>summary .gm-c{display:inline;}.guide-more[open]>summary{margin-top:12px;}details.guide-more>summary::before,details.guide-more[open]>summary::before{content:none;}</style><summary><span class="gm-o">続きを読む ▼</span><span class="gm-c">閉じる ▲</span></summary>
-    <h3>初当りだけでは時間がかかる</h3>
-    <p>3000G回したときのAT初当りの平均は、設定1で約8.2回、設定6で約11.0回です。差は3回ほどで、ふつうのブレに埋もれてしまいます。このツールと同じ計算で、設定6の台を打ったときに「設定4以上の合計が80％以上」になる割合をシミュレーションすると、3000Gで約2％、5000Gで約8％、8000Gで約17％でした。設定5が重いぶん「4以上の合計」は上がりにくいので、結果に出す「偶数設定の合計」も合わせて見てください。設定1の台が3000Gで同じ結果になる割合は1％未満です。</p>
-    <h3>示唆は導入後に</h3>
-    <p>導入前の時点では、終了画面やトロフィーなどの設定示唆は公表されていません。CZ（漢磨きチャレンジ・漢磨きバトル）の当選率や小役の設定差もまだ出ていないので、このツールはAT初当りだけで計算しています。示唆や小役の設定差が分かりしだい、押せるボタンや数える項目を足します。</p>
+    <h3>回数だけでは時間がかかる</h3>
+    <p>3000G回したときのAT初当りの平均は、設定1で約8.2回、設定6で約11.0回です。CZは設定1で約13.4回、設定6で約15.4回。どちらも差は2〜3回ほどで、ふつうのブレに埋もれてしまいます。このツールと同じ計算で、設定6の台を打ったときに「設定4以上の合計が80％以上」になる割合をシミュレーションすると、AT初当りとCZを両方入れて3000Gで約4％、5000Gで約11％でした。設定5が重いぶん「4以上の合計」は上がりにくいので、結果に出す「偶数設定の合計」も合わせて見てください。設定1の台が3000Gで同じ結果になる割合は1％未満です。</p>
+    <h3>決め手はAT終了画面</h3>
+    <p>回数の差が小さい機種なので、判別の決め手はAT終了画面です。応援団が出れば設定4以上、ビアガールが出れば設定6が濃厚で、ボタンを押すとその場で当てはまらない設定を外して計算し直します。夕方（偶数）・宗次郎（高設定）・ストレッチ（設定5）は濃厚ではない示唆なので計算には入れていませんが、特にストレッチは初当りで見つけにくい設定5のヒントになります。トロフィーなどほかの示唆と小役の設定差は、導入後に分かりしだい足します。</p>
     <h3>天井と使い方のコツ</h3>
-    <p>天井はCZ間900ptでCZ、AT間999G＋αでATに当選し、設定変更後は599G＋αに短縮されるとされています（パチ7）。回転数は通常時だけを数え、AT・ボーナス中のゲーム数は含めないでください。データカウンターでATの回数が分かれば、打つ前の台選びにも使えます。期待差枚は各設定の機械割を確率で重み付けした値で、閉店までの残り時間が短いほど小さくなります。</p>
+    <p>天井はCZ間900ptでCZ、AT間999G＋αでATに当選し、設定変更後は599G＋αに短縮されます。回転数は通常時だけを数え、AT・ボーナス中のゲーム数は含めないでください。データカウンターでATやCZの回数が分かれば、打つ前の台選びにも使えます。期待差枚は各設定の機械割を確率で重み付けした値で、閉店までの残り時間が短いほど小さくなります。</p>
     </details>
 </section>
 
@@ -315,10 +328,10 @@
   <details>
     <summary>計算に使う設定差を見る・編集する</summary>
     <table class="t" style="margin-top:8px;">
-      <thead><tr><th>設定</th><th>AT初当り</th><th>機械割%</th></tr></thead>
+      <thead><tr><th>設定</th><th>AT初当り</th><th>CZ</th><th>機械割%</th></tr></thead>
       <tbody id="specBody"></tbody>
     </table>
-    <p class="note">解析サイトの公開値（2026年11月24日時点。2026年12月7日導入予定）。AT初当り・機械割はちょんぼりすた・パチ7で一致。天井のCZ間900pt・AT間999Gは2サイト一致、設定変更後599Gはパチ7のみ。</p>
+    <p class="note">解析サイトの公開値（2026年12月3日時点。2026年12月7日導入予定）。AT初当り・CZ・機械割は4サイト一致。AT終了画面の示唆はDMMぱちタウン・パチ7で一致（画面名はDMM）。天井は設定変更後599Gを含め複数サイトで一致。</p>
   </details>
 </section>
 
@@ -342,12 +355,12 @@
 <script>
 const SETS = [1, 2, 3, 4, 5, 6], N = SETS.length, HI = SETS.map(s => s >= 4);
 const DEC_A = 1, DEC_B = 1, DEC_C = 1, B_G = null;
-const HAS_B = false, HAS_C = false, HAS_CHECKS = false;
+const HAS_B = true, HAS_C = false, HAS_CHECKS = true;
 const XDEF = [];
 const XG = null;
 const PDEF = [];
-const SPEC = { a: [365.1, 315.6, 359.7, 282.1, 344.1, 272.3], b: [1, 1, 1, 1, 1, 1], c: [1, 1, 1, 1, 1, 1], payout: [97.6, 98.6, 100.1, 105.0, 113.0, 114.0] };
-const BET = 3, LABEL_A = "AT初当り", LABEL_B = "", LABEL_C = "";
+const SPEC = { a: [365.1, 315.6, 359.7, 282.1, 344.1, 272.3], b: [224.7, 207.4, 223.4, 199.6, 220.8, 194.8], c: [1, 1, 1, 1, 1, 1], payout: [97.6, 98.6, 100.1, 105.0, 113.0, 114.0] };
+const BET = 3, LABEL_A = "AT初当り", LABEL_B = "CZ", LABEL_C = "";
 const $ = id => document.getElementById(id);
 const specBody = $('specBody');
 for(let s=0; s<N; s++){
@@ -362,7 +375,7 @@ if(pBody) for(let s=0; s<N; s++){
   pBody.appendChild(tr);
 }
 const readCol = cls => [...document.querySelectorAll('.' + cls)].map(el => parseFloat(el.value) || 1);
-const totalG = $('totalG'), aCount = $("atCount"), bCount = $("_noB") || { value: '', addEventListener(){}, dispatchEvent(){} };
+const totalG = $('totalG'), aCount = $("atCount"), bCount = $("czCount") || { value: '', addEventListener(){}, dispatchEvent(){} };
 const cCount = $("_noC") || { value: '', addEventListener(){}, dispatchEvent(){} };
 const num = el => Math.max(parseFloat(el.value) || 0, 0);
 const bG = B_G ? $(B_G) : totalG;
@@ -522,11 +535,11 @@ document.querySelectorAll('a.ref-out').forEach(a => a.addEventListener('click', 
 </script>
 <script src="../share.js"></script>
 <script>
-SettiShare.init({"key": "banzuke", "name": "L押忍！番長番付", "tags": "#番長番付 #設定示唆くん", "boxes": [{"id": "main", "btn": "calcBtn", "wrap": "pieWrap", "legend": "legend", "after": "evOutput", "label": "判別", "title": "判別結果をシェア", "xLabel": "𝕏でシェア", "fields": [{"id": "totalG", "q": "g", "label": "通常時", "unit": "G"}, {"id": "atCount", "q": "at", "label": "AT初当り", "unit": "回", "rateOf": "totalG"}]}]});
+SettiShare.init({"key": "banzuke", "name": "L押忍！番長番付", "tags": "#番長番付 #設定示唆くん", "boxes": [{"id": "main", "btn": "calcBtn", "wrap": "pieWrap", "legend": "legend", "after": "evOutput", "label": "判別", "title": "判別結果をシェア", "xLabel": "𝕏でシェア", "fields": [{"id": "totalG", "q": "g", "label": "通常時", "unit": "G"}, {"id": "atCount", "q": "at", "label": "AT初当り", "unit": "回", "rateOf": "totalG"}, {"id": "czCount", "q": "cz", "label": "CZ", "unit": "回", "rateOf": "totalG"}]}], "hints": "#floorGroup input[type=checkbox]"});
 </script>
 <script src="../counter.js"></script>
 <script>
-SettiCounter.init({"key": "banzuke", "name": "押忍！番長番付", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "atCount", "label": "AT初当り"}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・AT初当りは通常時のみ。"});
+SettiCounter.init({"key": "banzuke", "name": "押忍！番長番付", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "atCount", "label": "AT初当り"}, {"id": "czCount", "label": "CZ", "optional": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・AT初当り・CZは通常時のみ。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "AT終了画面", "short": "示唆", "optional": true}});
 </script>
 </body>
 </html>

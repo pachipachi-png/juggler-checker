@@ -235,9 +235,23 @@
 
 <section id="optionalCard">
   <div id="hints">
-    <div class="sh"><h2>示唆</h2><small>まだ未公表</small></div>
-    <div id="floorGroup"></div>
-    <p class="floor" id="floorNow" style="font-size:13px;color:var(--text);">導入前の時点では、終了画面などの「〇以上濃厚」の示唆はまだ公表されていません。分かりしだい押せるボタンを足します。</p>
+    <div class="sh"><h2>見えたら押す</h2><small>「〇以上濃厚」だけ計算に使う</small></div>
+    <div id="floorGroup">
+        <p class="sub">ケロットトロフィー（導入前の掲載）</p>
+        <div class="tiles" style="grid-template-columns:repeat(5,minmax(0,1fr));">
+          <label class="tile"><input type="checkbox" data-allow="2,3,4,5,6" data-name="ケロットトロフィー銅"><span class="tn">銅</span><span class="tv">2↑</span></label>
+          <label class="tile"><input type="checkbox" data-allow="3,4,5,6" data-name="ケロットトロフィー銀"><span class="tn">銀</span><span class="tv">3↑</span></label>
+          <label class="tile"><input type="checkbox" data-allow="4,5,6" data-name="ケロットトロフィー金"><span class="tn">金</span><span class="tv">4↑</span></label>
+          <label class="tile"><input type="checkbox" data-allow="5,6" data-name="ケロットトロフィー ケロット柄"><span class="tn">ケロット柄</span><span class="tv">5↑</span></label>
+          <label class="tile"><input type="checkbox" data-allow="6" data-name="ケロットトロフィー虹"><span class="tn">虹</span><span class="tv">6</span></label>
+        </div>
+    </div>
+    <p class="floor" id="floorNow">絞り込み：なし</p>
+    <ul class="refs">
+        <li>ケロットトロフィーは12/2にちょんぼりすた・やんちゃプレスに載った内容です（山佐系の機種と同じ並び）。導入前で根拠は示されていないので、導入後にもう一度確かめます</li>
+        <li>終了画面などほかの示唆は、導入前の時点でまだ公表されていません</li>
+    </ul>
+    <a class="outlink ref-out" data-sec="settei" href="https://chonborista.com/slot/yamasa-slot/268290/" target="_blank" rel="noopener">ケロットトロフィー（ちょんぼりすた） ↗</a>
   </div>
   <details style="margin-top:16px;">
     <summary>期待差枚の計算条件</summary>
@@ -249,7 +263,7 @@
   </details>
 </section>
 
-<div class="memo"><span class="dot">運営メモ 11/26</span><p>導入前なので、数字は解析サイトの公表値です（ちょんぼりすた・ななプレスで一致）。小役確率・天井・設定示唆は導入後に足します。</p></div>
+<div class="memo"><span class="dot">運営メモ 12/3</span><p>導入前なので、数字は解析サイトの公表値です（ちょんぼりすた・ななプレスで一致）。12/3にケロットトロフィーを足しましたが、導入前の掲載なので導入後に確かめ直します。小役確率・天井・ほかの示唆は導入後に足します。</p></div>
 
 <section id="know">
   <div class="sh"><h2>先に知っておくこと</h2></div>
@@ -341,7 +355,7 @@
 <script>
 const SETS = [1, 2, 3, 4, 5, 6], N = SETS.length, HI = SETS.map(s => s >= 4);
 const DEC_A = 1, DEC_B = 1, DEC_C = 1, B_G = null;
-const HAS_B = true, HAS_C = false, HAS_CHECKS = false;
+const HAS_B = true, HAS_C = false, HAS_CHECKS = true;
 const XDEF = [];
 const XG = null;
 const PDEF = [];
@@ -521,11 +535,11 @@ document.querySelectorAll('a.ref-out').forEach(a => a.addEventListener('click', 
 </script>
 <script src="../share.js"></script>
 <script>
-SettiShare.init({"key": "zegapain", "name": "スマスロ ゼーガペインETR", "tags": "#ゼーガペイン #設定示唆くん", "boxes": [{"id": "main", "btn": "calcBtn", "wrap": "pieWrap", "legend": "legend", "after": "evOutput", "label": "判別", "title": "判別結果をシェア", "xLabel": "𝕏でシェア", "fields": [{"id": "totalG", "q": "g", "label": "通常時", "unit": "G"}, {"id": "bnCount", "q": "bn", "label": "ボーナス初当り", "unit": "回", "rateOf": "totalG"}, {"id": "czCount", "q": "cz", "label": "CZ（シズノ覚醒ゾーン）", "unit": "回", "rateOf": "totalG"}]}]});
+SettiShare.init({"key": "zegapain", "name": "スマスロ ゼーガペインETR", "tags": "#ゼーガペイン #設定示唆くん", "boxes": [{"id": "main", "btn": "calcBtn", "wrap": "pieWrap", "legend": "legend", "after": "evOutput", "label": "判別", "title": "判別結果をシェア", "xLabel": "𝕏でシェア", "fields": [{"id": "totalG", "q": "g", "label": "通常時", "unit": "G"}, {"id": "bnCount", "q": "bn", "label": "ボーナス初当り", "unit": "回", "rateOf": "totalG"}, {"id": "czCount", "q": "cz", "label": "CZ（シズノ覚醒ゾーン）", "unit": "回", "rateOf": "totalG"}]}], "hints": "#floorGroup input[type=checkbox]"});
 </script>
 <script src="../counter.js"></script>
 <script>
-SettiCounter.init({"key": "zegapain", "name": "ゼーガペインETR", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "bnCount", "label": "ボーナス初当り"}, {"id": "czCount", "label": "CZ（シズノ覚醒ゾーン）", "optional": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・ボーナス・CZは通常時のみ。"});
+SettiCounter.init({"key": "zegapain", "name": "ゼーガペインETR", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "bnCount", "label": "ボーナス初当り"}, {"id": "czCount", "label": "CZ（シズノ覚醒ゾーン）", "optional": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・ボーナス・CZは通常時のみ。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "ケロットトロフィー", "short": "示唆", "optional": true}});
 </script>
 </body>
 </html>
