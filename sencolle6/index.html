@@ -219,7 +219,23 @@
   </div>
   <p class="hint">G数・ATは<b>通常時</b>で数えます。AT初当りは通常時から時幻城ラッシュ（AT）に当たった回数（CZ経由・天井も含む）。</p>
 </div>
-
+<div class="data pdata">
+  <div class="data-h"><span class="dot">DATA 2</span><small>任意。天魔一閃に入ったときだけ押す</small></div>
+  <div class="pcard">
+    <p class="pt">天魔一閃で＋1050枚</p>
+    <p class="pr">天魔一閃に入ったら「天魔一閃」。上乗せが＋1050枚だったら「＋1050」も押す。</p>
+    <div class="cells" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+      <div><label for="tmN">天魔一閃</label><input type="number" id="tmN" inputmode="numeric" placeholder="-"></div>
+      <div><label for="tmK">そのうち＋1050枚</label><input type="number" id="tmK" inputmode="numeric" placeholder="-"></div>
+    </div>
+    <div class="taps" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+      <button type="button" data-add="tmN" data-n="1">天魔一閃 +1</button>
+      <button type="button" data-add="tmK" data-n="1">＋1050 +1</button>
+    </div>
+    <div class="rates dot"><span>天魔一閃1050 <b id="liveP0">―</b><small id="livePNote0"></small></span></div>
+  </div>
+  <p class="hint">天魔一閃で＋1050枚が選ばれる割合は設定1 35.2%→設定6 68.2%。設定3と4の間で大きく上がる。</p>
+</div>
 <button class="judge" id="calcBtn" style="display:none;">判別する</button>
 
 <button type="button" class="mini" id="miniRes" hidden><span class="mini-bars" id="miniBars"></span><span class="mini-t" id="miniTxt"></span></button>
@@ -269,6 +285,14 @@
           <label class="tile"><input type="checkbox" data-allow="2,4,6" data-name="246枚OVER"><span class="tn">246枚OVER</span><span class="tv">偶数</span></label>
           <label class="tile"><input type="checkbox" data-allow="4,5,6" data-name="456枚OVER"><span class="tn">456枚OVER</span><span class="tv">4↑</span></label>
           <label class="tile"><input type="checkbox" data-allow="6" data-name="573枚OVER"><span class="tn">573枚OVER</span><span class="tv">6</span></label>
+          <label class="tile"><input type="checkbox" data-allow="6" data-name="666枚OVER"><span class="tn">666枚OVER</span><span class="tv">6</span></label>
+        </div>
+        <p class="sub">ATセット開始時の扉絵（シナリオ12）</p>
+        <div class="tiles" style="grid-template-columns:repeat(4,minmax(0,1fr));">
+          <label class="tile"><input type="checkbox" data-allow="2,3,4,5,6" data-name="扉絵 謙信"><span class="tn">謙信</span><span class="tv">2↑</span></label>
+          <label class="tile"><input type="checkbox" data-allow="4,5,6" data-name="扉絵 水着"><span class="tn">水着<br>（信長・光秀）</span><span class="tv">4↑</span></label>
+          <label class="tile"><input type="checkbox" data-allow="5,6" data-name="扉絵 味方6人"><span class="tn">味方6人</span><span class="tv">5↑</span></label>
+          <label class="tile"><input type="checkbox" data-allow="6" data-name="扉絵 デフォルメ全員"><span class="tn">デフォルメ<br>全員</span><span class="tv">6</span></label>
         </div>
         <p class="sub">7揃いの停止形</p>
         <div class="tiles" style="grid-template-columns:repeat(2,minmax(0,1fr));">
@@ -290,13 +314,12 @@
     </div>
     <p class="floor" id="floorNow">絞り込み：なし</p>
     <ul class="refs">
-        <li>天魔一閃の上乗せ1050枚の割合は設定1 35.2%→設定6 68.2%（1gekiのみ。2サイト目で確認できたら数える項目にします）</li>
         <li>AT終了画面：織田信長＝奇数、小野小町＝偶数、水着①＝高設定（弱）、水着②＝高設定（強）の示唆</li>
         <li>アリストロフィーの色と設定の対応は、これまでの機種から推測したものとして載せているサイトがあります</li>
-        <li>666枚OVER＝設定6濃厚とするサイトと、示唆なしとするサイトがあるため、計算には使いません</li>
+        <li>666枚OVER＝設定6濃厚はななプレス・DMMぱちタウンで一致（1gekiには記載なし）。12/7から絞り込みに使います</li>
         <li>夢幻斬りWONDERのランプ：白＝デフォルト、青＝設定2以上の期待度アップ。エンディング中のボイス：最上＝奇数、秀吉＝偶数、家康＝偶数（強）、光秀＝高設定</li>
-        <li>ATセット開始画面（シナリオ12の扉絵）：謙信＝2以上、信長・光秀（水着）＝4以上、味方6人＝5以上、デフォルメ全員＝6（1サイトのみ・未確認）</li>
-        <li>天魔一閃で＋1050枚が選ばれる割合（設定1 35.2%→設定6 68.2%）、夢幻斬りWONDERの出現率にも設定差あり。見えにくいので計算には使いません</li>
+        <li>ATセット開始時の扉絵はシナリオ12（エンディング濃厚）のときに出ます。ななプレス・DMMぱちタウンで一致</li>
+        <li>夢幻斬りWONDERの出現率にも設定差がありますが、見えにくいので計算には使いません</li>
     </ul>
     <a class="outlink ref-out" data-sec="settei" href="https://nana-press.com/kaiseki/machine/1156/37711/" target="_blank" rel="noopener">AT終了画面の画像（ななプレス） ↗</a>
   </div>
@@ -310,7 +333,7 @@
   </details>
 </section>
 
-<div class="memo"><span class="dot">運営メモ 11/07</span><p>数字で設定差があるのはAT初当りだけで、小役は全設定共通です。その分、濃厚系の示唆がとても多い機種なので、終了画面・獲得枚数表示・7揃い・エンディングのボイスは見逃さず押してください。666枚OVERはサイトで扱いが分かれているので入れていません。</p></div>
+<div class="memo"><span class="dot">運営メモ 12/7</span><p>数字で設定差があるのはAT初当りと天魔一閃の＋1050枚の割合で、小役は全設定共通です。12/7に、666枚OVER（6濃厚）・ATセット開始時の扉絵・天魔一閃の＋1050枚を足しました（どれも2サイトで一致）。濃厚系の示唆がとても多い機種なので、見逃さず押してください。</p></div>
 
 <section id="know">
   <div class="sh"><h2>先に知っておくこと</h2></div>
@@ -337,6 +360,18 @@
     </tbody>
   </table>
   <p class="note">確率は「1/〇〇」の分母。AT初当り・機械割はななプレス・1gekiで一致。小役は全設定共通（ななプレス・1geki）。</p>
+  <table class="t" style="margin-top:14px;">
+    <thead><tr><th>設定</th><th>天魔一閃1050</th></tr></thead>
+    <tbody>
+        <tr><td>1</td><td>35.2%</td></tr>
+        <tr><td>2</td><td>36.9%</td></tr>
+        <tr><td>3</td><td>40.2%</td></tr>
+        <tr class="hi"><td>4</td><td>53.7%</td></tr>
+        <tr class="hi"><td>5</td><td>61.2%</td></tr>
+        <tr class="hi"><td>6</td><td>68.2%</td></tr>
+    </tbody>
+  </table>
+  <p class="note">天魔一閃の＋1050枚の割合（%）。DMMぱちタウン・1gekiで一致。</p>
 </section>
 
 <section id="uchikata">
@@ -380,6 +415,10 @@
       <thead><tr><th>設定</th><th>AT初当り</th><th>機械割%</th></tr></thead>
       <tbody id="specBody"></tbody>
     </table>
+    <table class="t" style="margin-top:10px;">
+      <thead><tr><th>設定</th><th>天魔一閃1050</th></tr></thead>
+      <tbody id="pSpecBody"></tbody>
+    </table>
     <p class="note">解析サイトの公開値（2026年11月7日時点）。AT初当り・機械割はななプレス・1gekiで一致。示唆はななプレス（9/2更新）・1geki（9/28更新）で一致したものだけを計算に使っています。</p>
   </details>
 </section>
@@ -407,7 +446,7 @@ const DEC_A = 1, DEC_B = 1, DEC_C = 1, B_G = null;
 const HAS_B = false, HAS_C = false, HAS_CHECKS = true;
 const XDEF = [];
 const XG = null;
-const PDEF = [];
+const PDEF = [{"n": "tmN", "k": "tmK", "nfrom": false, "spec": [35.2, 36.9, 40.2, 53.7, 61.2, 68.2], "f": 1, "label": "天魔一閃1050"}];
 const SPEC = { a: [363.6, 350.4, 329.8, 289.4, 268.5, 252.2], b: [1, 1, 1, 1, 1, 1], c: [1, 1, 1, 1, 1, 1], payout: [97.9, 99.1, 100.9, 106.0, 110.1, 114.9] };
 const BET = 3, LABEL_A = "AT初当り", LABEL_B = "", LABEL_C = "";
 const $ = id => document.getElementById(id);
@@ -584,11 +623,11 @@ document.querySelectorAll('a.ref-out').forEach(a => a.addEventListener('click', 
 </script>
 <script src="../share.js"></script>
 <script>
-SettiShare.init({"key": "sencolle6", "name": "L戦国コレクション6", "tags": "#戦国コレクション6 #設定示唆くん", "boxes": [{"id": "main", "btn": "calcBtn", "wrap": "pieWrap", "legend": "legend", "after": "evOutput", "label": "判別", "title": "判別結果をシェア", "xLabel": "𝕏でシェア", "fields": [{"id": "totalG", "q": "g", "label": "通常時", "unit": "G"}, {"id": "atCount", "q": "at", "label": "AT初当り", "unit": "回", "rateOf": "totalG"}]}], "hints": "#floorGroup input[type=checkbox]"});
+SettiShare.init({"key": "sencolle6", "name": "L戦国コレクション6", "tags": "#戦国コレクション6 #設定示唆くん", "boxes": [{"id": "main", "btn": "calcBtn", "wrap": "pieWrap", "legend": "legend", "after": "evOutput", "label": "判別", "title": "判別結果をシェア", "xLabel": "𝕏でシェア", "fields": [{"id": "totalG", "q": "g", "label": "通常時", "unit": "G"}, {"id": "atCount", "q": "at", "label": "AT初当り", "unit": "回", "rateOf": "totalG"}, {"id": "tmN", "q": "tn", "label": "天魔一閃", "unit": "回"}, {"id": "tmK", "q": "tk", "label": "そのうち＋1050枚", "unit": "回"}]}], "hints": "#floorGroup input[type=checkbox]"});
 </script>
 <script src="../counter.js"></script>
 <script>
-SettiCounter.init({"key": "sencolle6", "name": "戦国コレクション6", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "atCount", "label": "AT初当り"}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・ATは通常時のみ。AT初当りはCZ経由・天井も含む。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "終了画面・トロフィー・枚数・7揃い・ボイス", "short": "示唆", "optional": true}, "links": [{"href": "shuryo/", "label": "画面系の早見表（AT終了画面）"}]});
+SettiCounter.init({"key": "sencolle6", "name": "戦国コレクション6", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "atCount", "label": "AT初当り"}, {"id": "tmN", "label": "天魔一閃", "optional": true, "group": "天魔一閃", "rate": false, "defaultOff": true}, {"id": "tmK", "label": "＋1050枚", "optional": true, "group": "天魔一閃", "rate": false, "defaultOff": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・ATは通常時のみ。AT初当りはCZ経由・天井も含む。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "終了画面・トロフィー・枚数・7揃い・ボイス", "short": "示唆", "optional": true}, "links": [{"href": "shuryo/", "label": "画面系の早見表（AT終了画面）"}]});
 </script>
 </body>
 </html>
