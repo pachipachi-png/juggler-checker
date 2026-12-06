@@ -31,3 +31,6 @@ console.log('基準日', day, '新台', t.newCount, '全', t.total);
 require('./build_related.js');
 // 解説セクションの「続きを読む」折りたたみも付け直す（新しく解説を足したページ用）
 require('./build_guide_fold.js');
+
+// AI向けのサイト案内（/llms.txt）も作り直す
+try { require('child_process').execSync('python3 tools/build_llms.py', { cwd: R, stdio: 'inherit' }); } catch (e) { console.log('llms.txt 作成失敗', e.message); }

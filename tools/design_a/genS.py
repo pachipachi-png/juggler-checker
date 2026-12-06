@@ -27,6 +27,12 @@ for grp, cols, items in m.get('checks', []):
     li = ''.join(f'<li><b>{re.sub("<br>", "", lb)}</b>　{tagtxt(tg)}</li>' for lb, al, nm, tg in items)
     rows += f'    <h3>{grp}</h3>\n    <ul class="hlist">{li}</ul>\n'
 refs = ''.join(f'      <li>{x}</li>\n' for x in m.get('refs', []))
+today = datetime.date.today().isoformat()
+dates = m.get('dates', '')
+art = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": f"{short} {NM}の示唆一覧", "description": desc,
+    "inLanguage": "ja", "dateModified": today, "mainEntityOfPage": url,
+    "publisher": {"@type": "Organization", "name": "設定示唆くん", "url": "https://pachipachi-png.com/"},
+    "about": {"@type": "Thing", "name": full}}, ensure_ascii=False)
 ld = json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "設定示唆くん", "item": "https://pachipachi-png.com/"},
     {"@type": "ListItem", "position": 2, "name": f"{short} 設定判別", "item": f"https://pachipachi-png.com/{key}/"},
@@ -61,6 +67,7 @@ html = f'''<!DOCTYPE html>
   .legend2{{font-size:12px;color:var(--muted);margin:0 0 8px;}}
 </style>
 <script type="application/ld+json">{ld}</script>
+<script type="application/ld+json">{art}</script>
 {gtag}
 {ads}
 </head>
@@ -84,6 +91,7 @@ html = f'''<!DOCTYPE html>
   <h3>そのほかの示唆・注意</h3>
   <ul class="hlist">
 {refs}  </ul>
+  <p class="legend2">最終確認：{today}。{dates}</p>
   <a class="cta" href="../">{short}の設定判別ツールを開く →</a>
 </section>
 
