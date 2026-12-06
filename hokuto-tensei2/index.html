@@ -188,10 +188,10 @@
 <div class="lead">
   <b class="h">天破の刻を必ず数える。設定3と4の間で大きく変わる。</b>
   <p>AT初当りは設定1と6で1/366.0→1/273.1（約1.34倍）で、設定3（1/336.3）と4（1/298.7）の間で大きく変わる。天破の刻は約1.2倍と差は小さいが、AT初当りの3倍以上出るので早く差が見える。上部の中央ランプの白点灯・白点滅は偶数・奇数の手がかり。</p>
-  
+  <a class="scrjump" href="#screens">筐体ランプ・入賞LEDの早見表（画像つき）を見る ↓</a>
 </div>
 
-<nav class="jump" aria-label="ページ内の目次"><a href="#mainCard">判別</a><a href="#hints">示唆</a><a href="#gousei">設定差</a><a href="#uchikata">打ち方</a><a href="#guide">解説</a></nav>
+<nav class="jump" aria-label="ページ内の目次"><a href="#mainCard">判別</a><a href="#screens">画面</a><a href="#hints">示唆</a><a href="#gousei">設定差</a><a href="#uchikata">打ち方</a><a href="#guide">解説</a></nav>
 
 <div id="mainCard">
 <div style="margin:0 16px;"><button type="button" data-sc-open></button></div>
@@ -250,6 +250,14 @@
 
 <section id="optionalCard">
   <div id="hints">
+    <div class="sh" id="screens"><h2>100Gごとのランプの場所の早見表</h2><small>画像で確認</small></div>
+    <div class="scrgrid">
+        <figure class="scr k-s"><img src="https://images.1geki.jp/machines/slot/l_hokuto_tensei2/l_hokuto_tensei2_ekishou87.png?f=webp" alt="北斗の拳 転生の章2 100Gごとのランプの場所 ランプの場所（A・B・C）（Bの中央ランプが設定示唆）" loading="lazy" width="280" height="224"><figcaption><span class="sn">ランプの場所（A・B・C）</span><span class="sm">Bの中央ランプが設定示唆</span></figcaption></figure>
+        <figure class="scr k-s"><img src="https://images.1geki.jp/machines/slot/l_hokuto_tensei2/l_hokuto_tensei2_ekishou94.png?f=webp" alt="北斗の拳 転生の章2 100Gごとのランプの場所 トロフィーが出る場所（サミートロフィーで設定示唆）" loading="lazy" width="280" height="224"><figcaption><span class="sn">トロフィーが出る場所</span><span class="sm">サミートロフィーで設定示唆</span></figcaption></figure>
+    </div>
+    <p class="scrnote">通常時100Gごとに光るランプ。A＝入賞ランプ（左右、モード・規定あべし示唆）、B＝上部中央ランプ（設定示唆）、C＝サブ液晶まわり（早い初当りの示唆）。黄緑点灯＝2以上、黄緑点滅＝4以上、金点灯＝6はBの中央ランプのボタンで押せます。画像の出典：<a href="https://1geki.jp/slot/l_hokuto_tensei2/53/" target="_blank" rel="noopener">1geki（北斗 転生の章2 筐体ランプの示唆）</a></p>
+    <a class="scrmore" href="shuryo/">入賞LEDも見る（画像つきの一覧ページ）→</a>
+    <p class="scrcopyt">©武論尊・原哲夫／コアミックス 1983, ©COAMIX 2007 版権許諾証YJN-815 ©Sammy</p>
     <div class="sh"><h2>見えたら押す</h2><small>「〇以上濃厚」だけ計算に使う</small></div>
     <div id="floorGroup">
         <p class="sub">サミートロフィー（AT終了時）</p>
@@ -281,6 +289,7 @@
         <li>天撃（CZ）の成功率：設定1 50.6%〜設定6 60.8%。設定変更後に256あべし以内が選ばれる割合：設定1 36.4%〜設定6 52.6%。伝承モード終了時に低確へ移る割合：設定1〜3 約70〜72%、設定4 50.0%、設定5 43.8%、設定6 39.1%（計算には使いません）</li>
         <li>天破の刻の設定6は1/81.3（1geki・altema・DMM）と1/81.8（パチセブン）で食い違いがあり、多数の1/81.3にしています</li>
         <li>ボイス・獲得枚数表示・エンディングの設定示唆は、解析サイトに記載がありません</li>
+        <li>サブ液晶まわりのランプ（C）：水色＝早い初当りの示唆（弱）、黄緑＝（中）、金＝（強）。設定とは関係ありません</li>
     </ul>
     <a class="outlink ref-out" data-sec="settei" href="https://1geki.jp/slot/l_hokuto_tensei2/0/" target="_blank" rel="noopener">設定差・設定判別要素まとめ（1geki） ↗</a>
   </div>
@@ -407,7 +416,7 @@ const DEC_A = 1, DEC_B = 1, DEC_C = 1, B_G = null;
 const HAS_B = true, HAS_C = false, HAS_CHECKS = true;
 const XDEF = [];
 const XG = null;
-const PDEF = [{"n": "lampWhite", "k": "lampOn", "spec": [50.0, 60.0, 40.0, 60.0, 40.0, 50.0], "f": 1, "label": "白ランプ"}];
+const PDEF = [{"n": "lampWhite", "k": "lampOn", "nfrom": false, "spec": [50.0, 60.0, 40.0, 60.0, 40.0, 50.0], "f": 1, "label": "白ランプ"}];
 const SPEC = { a: [366.0, 357.0, 336.3, 298.7, 283.2, 273.1], b: [100.2, 99.4, 97.1, 91.4, 85.8, 81.3], c: [1, 1, 1, 1, 1, 1], payout: [97.6, 98.4, 100.7, 106.2, 111.1, 114.9] };
 const BET = 3, LABEL_A = "AT初当り", LABEL_B = "天破の刻", LABEL_C = "";
 const $ = id => document.getElementById(id);
@@ -434,6 +443,7 @@ const pEls = PDEF.map(q => [$(q.n), $(q.k)]);
 function livePct(){
   PDEF.forEach((q, j) => {
     const n = num(pEls[j][0]), k = num(pEls[j][1]);
+    if(q.nfrom){ const f = $('pFrom' + j); if(f) f.textContent = n > 0 ? n : '-'; }
     if(n > 0){
       const r = k / n * 100, arr = readCol('pInput' + j).map(v => v * q.f);
       $('liveP' + j).textContent = `${k}/${n}（${r.toFixed(0)}%）`;
@@ -443,6 +453,7 @@ function livePct(){
   });
 }
 pEls.flat().forEach(el => el.addEventListener('input', livePct));
+setTimeout(livePct, 0);
 function nearLabel(r, arr){
   if(r >= Math.max(...arr)) return `設定${SETS[0]}より重い`;
   if(r <= Math.min(...arr)) return `設定${SETS[N-1]}より軽い`;
@@ -512,7 +523,7 @@ $('calcBtn').addEventListener('click', () => {
   const useA = aCount.value.trim() !== '';
   const g = num(totalG), a = useA ? num(aCount) : 0, useB = HAS_B && bCount.value.trim() !== '', b = useB ? num(bCount) : 0, gb = useB ? num(bG) : 0, useC = HAS_C && cCount.value.trim() !== '', c = useC ? num(cCount) : 0;
   // 「そのうち」だけ先に押した時は、もとの回数も同じ数まで自動で上げる（成功したなら、その回も起きているため）
-  PDEF.forEach((q, j) => { const n = num(pEls[j][0]), k = num(pEls[j][1]); if(k > n && document.activeElement !== pEls[j][0]){ pEls[j][0].value = String(k); } });
+  PDEF.forEach((q, j) => { const n = num(pEls[j][0]), k = num(pEls[j][1]); if(k > n && !q.nfrom && document.activeElement !== pEls[j][0]){ pEls[j][0].value = String(k); } });
   const pUse = PDEF.map((q, j) => { const k = num(pEls[j][1]), n = Math.max(num(pEls[j][0]), k); return { n, k, use: n > 0 || k > 0 }; });
   const xUse = xEls.map((el, j) => ({ k: num(el), use: el.value.trim() !== '', gg: XDEF[j].g ? num(xgEl) : null }));
   const { allow, names } = currentAllow();
@@ -586,7 +597,7 @@ SettiShare.init({"key": "hokuto-tensei2", "name": "スマスロ 北斗の拳 転
 </script>
 <script src="../counter.js"></script>
 <script>
-SettiCounter.init({"key": "hokuto-tensei2", "name": "転生の章2", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "atCount", "label": "AT初当り"}, {"id": "tenpaCount", "label": "天破の刻", "optional": true}, {"id": "lampWhite", "label": "白ランプ（点灯＋点滅）", "optional": true, "group": "ランプ", "rate": false, "defaultOff": true}, {"id": "lampOn", "label": "白点灯", "optional": true, "group": "ランプ", "rate": false, "defaultOff": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・AT初当り・天破の刻は通常時のみ。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "サミートロフィー・ランプ", "short": "示唆", "optional": true}});
+SettiCounter.init({"key": "hokuto-tensei2", "name": "転生の章2", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "atCount", "label": "AT初当り"}, {"id": "tenpaCount", "label": "天破の刻", "optional": true}, {"id": "lampWhite", "label": "白ランプ（点灯＋点滅）", "optional": true, "group": "ランプ", "rate": false, "defaultOff": true}, {"id": "lampOn", "label": "白点灯", "optional": true, "group": "ランプ", "rate": false, "defaultOff": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・AT初当り・天破の刻は通常時のみ。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "サミートロフィー・ランプ", "short": "示唆", "optional": true}, "links": [{"href": "shuryo/", "label": "画面系の早見表（筐体ランプ・入賞LED）"}]});
 </script>
 </body>
 </html>
