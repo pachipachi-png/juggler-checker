@@ -188,10 +188,10 @@
 <div class="lead">
   <b class="h">いちばん効くのは「どこまじ」。ボーナスのたびに数える。</b>
   <p>ボーナス当選時に突然まじかるちゃんすが始まる「どこまじ」は、設定1が1.6%、設定6が23.4%で約15倍の差。ART初当りも1/352.2→1/226.8（約1.55倍）と差は大きめ。トロフィー・ART終了画面のキャラ人数・獲得枚数表示で「〇以上濃厚」が出たら必ず押す。</p>
-  
+  <a class="scrjump" href="#screens">ART終了画面・ボーナス画面・トロフィー・枚数の早見表（画像つき）を見る ↓</a>
 </div>
 
-<nav class="jump" aria-label="ページ内の目次"><a href="#mainCard">判別</a><a href="#hints">示唆</a><a href="#gousei">設定差</a><a href="#uchikata">打ち方</a><a href="#guide">解説</a></nav>
+<nav class="jump" aria-label="ページ内の目次"><a href="#mainCard">判別</a><a href="#screens">画面</a><a href="#hints">示唆</a><a href="#gousei">設定差</a><a href="#uchikata">打ち方</a><a href="#guide">解説</a></nav>
 
 <div id="mainCard">
 <div style="margin:0 16px;"><button type="button" data-sc-open></button></div>
@@ -250,6 +250,16 @@
 
 <section id="optionalCard">
   <div id="hints">
+    <div class="sh" id="screens"><h2>ART終了画面の早見表</h2><small>黄色＝タップで絞り込み</small></div>
+    <div class="scrgrid">
+        <figure class="scr k-d"><img src="https://images.1geki.jp/images/kimg2/l_magicalhalloween8_ekishou111.webp" alt="マジカルハロウィン8 ART終了画面 キャラ1人（デフォルト）" loading="lazy" width="280" height="224"><figcaption><span class="sn">キャラ1人</span><span class="sm">デフォルト</span></figcaption></figure>
+        <figure class="scr k-k" data-check="終了画面2人" role="button" tabindex="0"><img src="https://images.1geki.jp/images/kimg2/l_magicalhalloween8_ekishou117.webp" alt="マジカルハロウィン8 ART終了画面 キャラ2人（設定2以上濃厚）" loading="lazy" width="280" height="224"><figcaption><span class="sn">キャラ2人</span><span class="sm">設定2以上濃厚</span></figcaption></figure>
+        <figure class="scr k-k" data-check="終了画面4人" role="button" tabindex="0"><img src="https://images.1geki.jp/images/kimg2/l_magicalhalloween8_ekishou120.webp" alt="マジカルハロウィン8 ART終了画面 キャラ4人（設定4以上濃厚）" loading="lazy" width="280" height="224"><figcaption><span class="sn">キャラ4人</span><span class="sm">設定4以上濃厚</span></figcaption></figure>
+        <figure class="scr k-k" data-check="終了画面6人" role="button" tabindex="0"><img src="https://images.1geki.jp/images/kimg2/l_magicalhalloween8_ekishou123.webp" alt="マジカルハロウィン8 ART終了画面 キャラ6人（設定6濃厚）" loading="lazy" width="280" height="224"><figcaption><span class="sn">キャラ6人</span><span class="sm">設定6濃厚</span></figcaption></figure>
+    </div>
+    <p class="scrnote">キャラの人数だけ見ればOK。獲得枚数は一連のARTで300枚以上獲得した時だけ表示されます。画像の出典：<a href="https://1geki.jp/slot/l_magicalhalloween8/0/" target="_blank" rel="noopener">1geki（マジカルハロウィン8 設定判別）</a></p>
+    <a class="scrmore" href="shuryo/">ボーナス画面・トロフィー・枚数も見る（画像つきの一覧ページ）→</a>
+    <p class="scrcopyt">©Konami Amusement</p>
     <div class="sh"><h2>見えたら押す</h2><small>「〇以上濃厚」だけ計算に使う</small></div>
     <div id="floorGroup">
         <p class="sub">アリストロフィー（BIG終了画面）</p>
@@ -411,7 +421,7 @@ const DEC_A = 1, DEC_B = 1, DEC_C = 1, B_G = "coinG";
 const HAS_B = true, HAS_C = false, HAS_CHECKS = true;
 const XDEF = [];
 const XG = null;
-const PDEF = [{"n": "bonusCount", "k": "dokoCount", "spec": [1.6, 3.9, 7.0, 15.6, 17.2, 23.4], "f": 1, "label": "どこまじ"}];
+const PDEF = [{"n": "bonusCount", "k": "dokoCount", "nfrom": false, "spec": [1.6, 3.9, 7.0, 15.6, 17.2, 23.4], "f": 1, "label": "どこまじ"}];
 const SPEC = { a: [352.2, 335.5, 297.1, 269.3, 254.4, 226.8], b: [7.5, 7.3, 7.1, 6.8, 6.6, 6.4], c: [1, 1, 1, 1, 1, 1], payout: [97.7, 98.8, 101.3, 105.2, 107.3, 109.2] };
 const BET = 3, LABEL_A = "ART初当り", LABEL_B = "共通コイン", LABEL_C = "";
 const $ = id => document.getElementById(id);
@@ -438,6 +448,7 @@ const pEls = PDEF.map(q => [$(q.n), $(q.k)]);
 function livePct(){
   PDEF.forEach((q, j) => {
     const n = num(pEls[j][0]), k = num(pEls[j][1]);
+    if(q.nfrom){ const f = $('pFrom' + j); if(f) f.textContent = n > 0 ? n : '-'; }
     if(n > 0){
       const r = k / n * 100, arr = readCol('pInput' + j).map(v => v * q.f);
       $('liveP' + j).textContent = `${k}/${n}（${r.toFixed(0)}%）`;
@@ -447,6 +458,7 @@ function livePct(){
   });
 }
 pEls.flat().forEach(el => el.addEventListener('input', livePct));
+setTimeout(livePct, 0);
 function nearLabel(r, arr){
   if(r >= Math.max(...arr)) return `設定${SETS[0]}より重い`;
   if(r <= Math.min(...arr)) return `設定${SETS[N-1]}より軽い`;
@@ -516,7 +528,7 @@ $('calcBtn').addEventListener('click', () => {
   const useA = aCount.value.trim() !== '';
   const g = num(totalG), a = useA ? num(aCount) : 0, useB = HAS_B && bCount.value.trim() !== '', b = useB ? num(bCount) : 0, gb = useB ? num(bG) : 0, useC = HAS_C && cCount.value.trim() !== '', c = useC ? num(cCount) : 0;
   // 「そのうち」だけ先に押した時は、もとの回数も同じ数まで自動で上げる（成功したなら、その回も起きているため）
-  PDEF.forEach((q, j) => { const n = num(pEls[j][0]), k = num(pEls[j][1]); if(k > n && document.activeElement !== pEls[j][0]){ pEls[j][0].value = String(k); } });
+  PDEF.forEach((q, j) => { const n = num(pEls[j][0]), k = num(pEls[j][1]); if(k > n && !q.nfrom && document.activeElement !== pEls[j][0]){ pEls[j][0].value = String(k); } });
   const pUse = PDEF.map((q, j) => { const k = num(pEls[j][1]), n = Math.max(num(pEls[j][0]), k); return { n, k, use: n > 0 || k > 0 }; });
   const xUse = xEls.map((el, j) => ({ k: num(el), use: el.value.trim() !== '', gg: XDEF[j].g ? num(xgEl) : null }));
   const { allow, names } = currentAllow();
@@ -590,7 +602,7 @@ SettiShare.init({"key": "magihallo8", "name": "スマスロ マジカルハロ�
 </script>
 <script src="../counter.js"></script>
 <script>
-SettiCounter.init({"key": "magihallo8", "name": "マジハロ8", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "artCount", "label": "ART初当り"}, {"id": "coinCount", "label": "共通コイン", "optional": true, "rateG": "coinG"}, {"id": "bonusCount", "label": "ボーナス（BIG＋REG）", "optional": true, "group": "どこまじ", "rate": false, "defaultOff": true}, {"id": "dokoCount", "label": "どこまじ", "optional": true, "group": "どこまじ", "rate": false, "defaultOff": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・ART初当りは通常時のみ。共通コインはART中のナビなしで数え、数えたG数とセットで。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "トロフィー・キャラ人数・アリワン・枚数表示", "short": "示唆", "optional": true}, "g2": [{"id": "coinG", "label": "コインを数えたG数", "item": "coinCount"}]});
+SettiCounter.init({"key": "magihallo8", "name": "マジハロ8", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "artCount", "label": "ART初当り"}, {"id": "coinCount", "label": "共通コイン", "optional": true, "rateG": "coinG"}, {"id": "bonusCount", "label": "ボーナス（BIG＋REG）", "optional": true, "group": "どこまじ", "rate": false, "defaultOff": true}, {"id": "dokoCount", "label": "どこまじ", "optional": true, "group": "どこまじ", "rate": false, "defaultOff": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・ART初当りは通常時のみ。共通コインはART中のナビなしで数え、数えたG数とセットで。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "トロフィー・キャラ人数・アリワン・枚数表示", "short": "示唆", "optional": true}, "g2": [{"id": "coinG", "label": "コインを数えたG数", "item": "coinCount"}], "links": [{"href": "shuryo/", "label": "画面系の早見表（ART終了画面・ボーナス画面・トロフィー・枚数）"}]});
 </script>
 </body>
 </html>
