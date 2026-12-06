@@ -188,10 +188,10 @@
 <div class="lead">
   <b class="h">ART中の共通コインとハズレが決め手。</b>
   <p>ART初当りは設定1と6で1/370.0→1/285.7（約1.30倍）と差がつきにくい。ART中の共通8枚コインは1/106.4→1/75.8（約1.40倍）、ART中のハズレは1/8192→1/2048と4倍の差があり、1回出るだけでも効く。ART中のゲーム数とセットで数える。</p>
-  
+  <a class="scrjump" href="#screens">アリワン・REGの季節の早見表（画像つき）を見る ↓</a>
 </div>
 
-<nav class="jump" aria-label="ページ内の目次"><a href="#mainCard">判別</a><a href="#hints">示唆</a><a href="#gousei">設定差</a><a href="#uchikata">打ち方</a><a href="#guide">解説</a></nav>
+<nav class="jump" aria-label="ページ内の目次"><a href="#mainCard">判別</a><a href="#screens">画面</a><a href="#hints">示唆</a><a href="#gousei">設定差</a><a href="#uchikata">打ち方</a><a href="#guide">解説</a></nav>
 
 <div id="mainCard">
 <div style="margin:0 16px;"><button type="button" data-sc-open></button></div>
@@ -234,6 +234,14 @@
 
 <section id="optionalCard">
   <div id="hints">
+    <div class="sh" id="screens"><h2>ボーナス確定画面・終了画面（アリワン）の早見表</h2><small>黄色＝タップで絞り込み</small></div>
+    <div class="scrgrid">
+        <figure class="scr k-s"><img src="https://images.1geki.jp/images/kimg2/s_magical_halloween_tot-ekisho64.jpg" alt="マジハロToT ボーナス確定画面・終了画面（アリワン） アリワン（確定画面）（確定画面だけなら高設定示唆）" loading="lazy" width="280" height="224"><figcaption><span class="sn">アリワン（確定画面）</span><span class="sm">確定画面だけなら高設定示唆</span></figcaption></figure>
+        <figure class="scr k-k" data-check="終了画面アリワン" role="button" tabindex="0"><img src="https://images.1geki.jp/images/kimg2/s_magical_halloween_tot-ekisho65.jpg" alt="マジハロToT ボーナス確定画面・終了画面（アリワン） アリワン（終了画面）（設定2以上濃厚）" loading="lazy" width="280" height="224"><figcaption><span class="sn">アリワン（終了画面）</span><span class="sm">設定2以上濃厚</span></figcaption></figure>
+    </div>
+    <p class="scrnote">1回のボーナスで、確定画面だけ＝高設定ほど出やすい、終了画面で出現＝設定2以上、両方＝設定5以上が濃厚。画像の出典：<a href="https://1geki.jp/slot/s_magical_halloween_tot/0/" target="_blank" rel="noopener">1geki（マジハロToT 設定判別）</a></p>
+    <a class="scrmore" href="shuryo/">REGの季節も見る（画像つきの一覧ページ）→</a>
+    <p class="scrcopyt">©Konami Amusement</p>
     <div class="sh"><h2>見えたら押す</h2><small>「〇以上濃厚」だけ計算に使う</small></div>
     <div id="floorGroup">
         <p class="sub">アリスインワンダーランド（ボーナス確定画面・終了画面）</p>
@@ -390,6 +398,7 @@ const pEls = PDEF.map(q => [$(q.n), $(q.k)]);
 function livePct(){
   PDEF.forEach((q, j) => {
     const n = num(pEls[j][0]), k = num(pEls[j][1]);
+    if(q.nfrom){ const f = $('pFrom' + j); if(f) f.textContent = n > 0 ? n : '-'; }
     if(n > 0){
       const r = k / n * 100, arr = readCol('pInput' + j).map(v => v * q.f);
       $('liveP' + j).textContent = `${k}/${n}（${r.toFixed(0)}%）`;
@@ -399,6 +408,7 @@ function livePct(){
   });
 }
 pEls.flat().forEach(el => el.addEventListener('input', livePct));
+setTimeout(livePct, 0);
 function nearLabel(r, arr){
   if(r >= Math.max(...arr)) return `設定${SETS[0]}より重い`;
   if(r <= Math.min(...arr)) return `設定${SETS[N-1]}より軽い`;
@@ -468,7 +478,7 @@ $('calcBtn').addEventListener('click', () => {
   const useA = aCount.value.trim() !== '';
   const g = num(totalG), a = useA ? num(aCount) : 0, useB = HAS_B && bCount.value.trim() !== '', b = useB ? num(bCount) : 0, gb = useB ? num(bG) : 0, useC = HAS_C && cCount.value.trim() !== '', c = useC ? num(cCount) : 0;
   // 「そのうち」だけ先に押した時は、もとの回数も同じ数まで自動で上げる（成功したなら、その回も起きているため）
-  PDEF.forEach((q, j) => { const n = num(pEls[j][0]), k = num(pEls[j][1]); if(k > n && document.activeElement !== pEls[j][0]){ pEls[j][0].value = String(k); } });
+  PDEF.forEach((q, j) => { const n = num(pEls[j][0]), k = num(pEls[j][1]); if(k > n && !q.nfrom && document.activeElement !== pEls[j][0]){ pEls[j][0].value = String(k); } });
   const pUse = PDEF.map((q, j) => { const k = num(pEls[j][1]), n = Math.max(num(pEls[j][0]), k); return { n, k, use: n > 0 || k > 0 }; });
   const xUse = xEls.map((el, j) => ({ k: num(el), use: el.value.trim() !== '', gg: XDEF[j].g ? num(xgEl) : null }));
   const { allow, names } = currentAllow();
@@ -542,7 +552,7 @@ SettiShare.init({"key": "magihallotot", "name": "マジカルハロウィン～T
 </script>
 <script src="../counter.js"></script>
 <script>
-SettiCounter.init({"key": "magihallotot", "name": "マジハロToT", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "artCount", "label": "ART初当り"}, {"id": "bigCount", "label": "BIG", "optional": true}, {"id": "regCount", "label": "REG", "optional": true}, {"id": "coin8", "label": "共通8枚コイン", "optional": true}, {"id": "coin3", "label": "共通3枚コイン", "optional": true}, {"id": "hazure", "label": "ART中ハズレ", "optional": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・ART初当り・BIG・REGは通常時のみ。共通コイン・ハズレはART中に数え、ART中G数とセットで。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "アリワン・獲得枚数表示", "short": "示唆", "optional": true}, "g2": [{"id": "artG", "label": "ART中のG数", "item": "coin8"}, {"id": "artG", "label": "ART中のG数", "item": "coin3"}, {"id": "artG", "label": "ART中のG数", "item": "hazure"}]});
+SettiCounter.init({"key": "magihallotot", "name": "マジハロToT", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "artCount", "label": "ART初当り"}, {"id": "bigCount", "label": "BIG", "optional": true}, {"id": "regCount", "label": "REG", "optional": true}, {"id": "coin8", "label": "共通8枚コイン", "optional": true}, {"id": "coin3", "label": "共通3枚コイン", "optional": true}, {"id": "hazure", "label": "ART中ハズレ", "optional": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・ART初当り・BIG・REGは通常時のみ。共通コイン・ハズレはART中に数え、ART中G数とセットで。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "アリワン・獲得枚数表示", "short": "示唆", "optional": true}, "g2": [{"id": "artG", "label": "ART中のG数", "item": "coin8"}, {"id": "artG", "label": "ART中のG数", "item": "coin3"}, {"id": "artG", "label": "ART中のG数", "item": "hazure"}], "links": [{"href": "shuryo/", "label": "画面系の早見表（アリワン・REGの季節）"}]});
 </script>
 </body>
 </html>

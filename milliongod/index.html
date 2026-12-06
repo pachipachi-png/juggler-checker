@@ -188,10 +188,10 @@
 <div class="lead">
   <b class="h">偶数設定ほど軽い。Z-ZONEは設定5の目印。</b>
   <p>AT（GOD GAME）初当りは設定1と6で1/532.8→1/294.8（約1.81倍）。偶数設定が軽く、奇数設定が重い並び。設定5だけはGG初当り時にZ-ZONEへ昇格しやすい（11.6%、ほかは1〜4%）。5号機の神々の凱旋とは別機種。</p>
-  
+  <a class="scrjump" href="#screens">ユニバプレートの早見表（画像つき）を見る ↓</a>
 </div>
 
-<nav class="jump" aria-label="ページ内の目次"><a href="#mainCard">判別</a><a href="#hints">示唆</a><a href="#gousei">設定差</a><a href="#uchikata">打ち方</a><a href="#guide">解説</a></nav>
+<nav class="jump" aria-label="ページ内の目次"><a href="#mainCard">判別</a><a href="#screens">画面</a><a href="#hints">示唆</a><a href="#gousei">設定差</a><a href="#uchikata">打ち方</a><a href="#guide">解説</a></nav>
 
 <div id="mainCard">
 <div style="margin:0 16px;"><button type="button" data-sc-open></button></div>
@@ -276,6 +276,13 @@
 
 <section id="optionalCard">
   <div id="hints">
+    <div class="sh" id="screens"><h2>ユニバプレート（GG終了時）の早見表</h2><small>黄色＝タップで絞り込み</small></div>
+    <div class="scrgrid">
+        <figure class="scr k-k" data-check="プレート銀" role="button" tabindex="0"><img src="https://images.1geki.jp/machines/slot/l_milliongod_kiseki/l_milliongod_kiseki_ekishou67.png?f=webp" alt="ミリオンゴッド ユニバプレート（GG終了時） 銀プレート（設定3以上濃厚）" loading="lazy" width="280" height="224"><figcaption><span class="sn">銀プレート</span><span class="sm">設定3以上濃厚</span></figcaption></figure>
+    </div>
+    <p class="scrnote">GG終了時に出るプレート。色（銅〜虹）は上のボタンで押せます（画像は銀）。画像の出典：<a href="https://1geki.jp/slot/l_milliongod_kiseki/0/" target="_blank" rel="noopener">1geki（ミリオンゴッド 神々の軌跡 設定判別）</a></p>
+    <a class="scrmore" href="shuryo/">ユニバプレートだけのページ →</a>
+    <p class="scrcopyt">©UNIVERSAL ENTERTAINMENT</p>
     <div class="sh"><h2>見えたら押す</h2><small>「〇以上濃厚」だけ計算に使う</small></div>
     <div id="floorGroup">
         <p class="sub">ユニバプレート（GG終了時）</p>
@@ -419,7 +426,7 @@ const DEC_A = 1, DEC_B = 1, DEC_C = 1, B_G = null;
 const HAS_B = false, HAS_C = false, HAS_CHECKS = true;
 const XDEF = [];
 const XG = null;
-const PDEF = [{"n": "ggFirst", "k": "zzone", "spec": [1.2, 1.0, 4.2, 1.0, 11.6, 1.0], "f": 1, "label": "Z-ZONE昇格"}, {"n": "r3n", "k": "r3w", "spec": [1.2, 10.2, 1.2, 10.2, 1.2, 10.2], "f": 1, "label": "青7 3連"}, {"n": "r4n", "k": "r4w", "spec": [33.2, 50.0, 33.2, 50.0, 33.2, 50.0], "f": 1, "label": "青7 4連"}];
+const PDEF = [{"n": "ggFirst", "k": "zzone", "nfrom": false, "spec": [1.2, 1.0, 4.2, 1.0, 11.6, 1.0], "f": 1, "label": "Z-ZONE昇格"}, {"n": "r3n", "k": "r3w", "nfrom": false, "spec": [1.2, 10.2, 1.2, 10.2, 1.2, 10.2], "f": 1, "label": "青7 3連"}, {"n": "r4n", "k": "r4w", "nfrom": false, "spec": [33.2, 50.0, 33.2, 50.0, 33.2, 50.0], "f": 1, "label": "青7 4連"}];
 const SPEC = { a: [532.8, 420.4, 495.9, 338.4, 455.4, 294.8], b: [1, 1, 1, 1, 1, 1], c: [1, 1, 1, 1, 1, 1], payout: [97.2, 99.1, 102.1, 106.9, 111.7, 114.6] };
 const BET = 3, LABEL_A = "AT初当り", LABEL_B = "", LABEL_C = "";
 const $ = id => document.getElementById(id);
@@ -446,6 +453,7 @@ const pEls = PDEF.map(q => [$(q.n), $(q.k)]);
 function livePct(){
   PDEF.forEach((q, j) => {
     const n = num(pEls[j][0]), k = num(pEls[j][1]);
+    if(q.nfrom){ const f = $('pFrom' + j); if(f) f.textContent = n > 0 ? n : '-'; }
     if(n > 0){
       const r = k / n * 100, arr = readCol('pInput' + j).map(v => v * q.f);
       $('liveP' + j).textContent = `${k}/${n}（${r.toFixed(0)}%）`;
@@ -455,6 +463,7 @@ function livePct(){
   });
 }
 pEls.flat().forEach(el => el.addEventListener('input', livePct));
+setTimeout(livePct, 0);
 function nearLabel(r, arr){
   if(r >= Math.max(...arr)) return `設定${SETS[0]}より重い`;
   if(r <= Math.min(...arr)) return `設定${SETS[N-1]}より軽い`;
@@ -524,7 +533,7 @@ $('calcBtn').addEventListener('click', () => {
   const useA = aCount.value.trim() !== '';
   const g = num(totalG), a = useA ? num(aCount) : 0, useB = HAS_B && bCount.value.trim() !== '', b = useB ? num(bCount) : 0, gb = useB ? num(bG) : 0, useC = HAS_C && cCount.value.trim() !== '', c = useC ? num(cCount) : 0;
   // 「そのうち」だけ先に押した時は、もとの回数も同じ数まで自動で上げる（成功したなら、その回も起きているため）
-  PDEF.forEach((q, j) => { const n = num(pEls[j][0]), k = num(pEls[j][1]); if(k > n && document.activeElement !== pEls[j][0]){ pEls[j][0].value = String(k); } });
+  PDEF.forEach((q, j) => { const n = num(pEls[j][0]), k = num(pEls[j][1]); if(k > n && !q.nfrom && document.activeElement !== pEls[j][0]){ pEls[j][0].value = String(k); } });
   const pUse = PDEF.map((q, j) => { const k = num(pEls[j][1]), n = Math.max(num(pEls[j][0]), k); return { n, k, use: n > 0 || k > 0 }; });
   const xUse = xEls.map((el, j) => ({ k: num(el), use: el.value.trim() !== '', gg: XDEF[j].g ? num(xgEl) : null }));
   const { allow, names } = currentAllow();
@@ -598,7 +607,7 @@ SettiShare.init({"key": "milliongod", "name": "スマスロ ミリオンゴッ�
 </script>
 <script src="../counter.js"></script>
 <script>
-SettiCounter.init({"key": "milliongod", "name": "ミリオンゴッド 神々の軌跡", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "atCount", "label": "AT初当り"}, {"id": "ggFirst", "label": "GG初当り（天井以外）", "optional": true, "group": "GG初当り・Z-ZONE", "rate": false, "defaultOff": true}, {"id": "zzone", "label": "Z-ZONE昇格", "optional": true, "group": "GG初当り・Z-ZONE", "rate": false, "defaultOff": true}, {"id": "r3n", "label": "青7 3連", "optional": true, "group": "青7 3連", "rate": false, "defaultOff": true}, {"id": "r3w", "label": "3連GG", "optional": true, "group": "青7 3連", "rate": false, "defaultOff": true}, {"id": "r4n", "label": "青7 4連", "optional": true, "group": "青7 4連", "rate": false, "defaultOff": true}, {"id": "r4w", "label": "4連GG", "optional": true, "group": "青7 4連", "rate": false, "defaultOff": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・GGは通常時のみ。Z-ZONEは天井以外のGG初当り時の昇格だけ数える。青7連は3連・4連ごとに、その連でGGに当選したか。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "ユニバプレート", "short": "示唆", "optional": true}});
+SettiCounter.init({"key": "milliongod", "name": "ミリオンゴッド 神々の軌跡", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "atCount", "label": "AT初当り"}, {"id": "ggFirst", "label": "GG初当り（天井以外）", "optional": true, "group": "GG初当り・Z-ZONE", "rate": false, "defaultOff": true}, {"id": "zzone", "label": "Z-ZONE昇格", "optional": true, "group": "GG初当り・Z-ZONE", "rate": false, "defaultOff": true}, {"id": "r3n", "label": "青7 3連", "optional": true, "group": "青7 3連", "rate": false, "defaultOff": true}, {"id": "r3w", "label": "3連GG", "optional": true, "group": "青7 3連", "rate": false, "defaultOff": true}, {"id": "r4n", "label": "青7 4連", "optional": true, "group": "青7 4連", "rate": false, "defaultOff": true}, {"id": "r4w", "label": "4連GG", "optional": true, "group": "青7 4連", "rate": false, "defaultOff": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・GGは通常時のみ。Z-ZONEは天井以外のGG初当り時の昇格だけ数える。青7連は3連・4連ごとに、その連でGGに当選したか。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "ユニバプレート", "short": "示唆", "optional": true}, "links": [{"href": "shuryo/", "label": "画面系の早見表（ユニバプレート）"}]});
 </script>
 </body>
 </html>

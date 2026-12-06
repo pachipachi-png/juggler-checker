@@ -34,6 +34,14 @@ m = dict(
   checks=[
     ('ユニバプレート（GG終了時）', 5, [('銅','2,3,4,5,6','プレート銅','2↑'),('銀','3,4,5,6','プレート銀','3↑'),('金','4,5,6','プレート金','4↑'),('花火柄','5,6','プレート花火柄','5↑'),('虹','6','プレート虹','6')]),
   ],
+  screens={'groups': [
+    {'h': 'ユニバプレート（GG終了時）', 'short': 'ユニバプレート', 'inline': True,
+     'src': ('https://1geki.jp/slot/l_milliongod_kiseki/0/', '1geki（ミリオンゴッド 神々の軌跡 設定判別）'),
+     'note': 'GG終了時に出るプレート。色（銅〜虹）は上のボタンで押せます（画像は銀）。',
+     'items': [('https://images.1geki.jp/machines/slot/l_milliongod_kiseki/l_milliongod_kiseki_ekishou67.png?f=webp', '銀プレート', '設定3以上濃厚', 'k', 'プレート銀')]},
+  ], 'page': True,
+  'lead': 'GG終了時のユニバプレートを画像で確認できます。',
+  'copytext': '©UNIVERSAL ENTERTAINMENT'},
   hintlink=('https://1geki.jp/slot/l_milliongod_kiseki/0/', 'ユニバプレートの画面（1geki）'),
   checktitle='ユニバプレート',
   refs=[

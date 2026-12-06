@@ -188,10 +188,10 @@
 <div class="lead">
   <b class="h">初当りが軸。上段ベルとEP直撃で一気に絞れる。</b>
   <p>初当りは設定1と6で1/319.0→1/229.7（約1.39倍）。上段5枚ベルは1回ごとの差は小さいが回数が多く、足すと精度が大きく上がる。ヒドラ目からのエピソードボーナス直撃は1/23560→1/4889（約4.8倍）で、出たら大きく動く。</p>
-  
+  <a class="scrjump" href="#screens">ボーナス終了画面・キャラ紹介・サブ液晶・枚数・トロフィーの早見表（画像つき）を見る ↓</a>
 </div>
 
-<nav class="jump" aria-label="ページ内の目次"><a href="#mainCard">判別</a><a href="#hints">示唆</a><a href="#gousei">設定差</a><a href="#uchikata">打ち方</a><a href="#guide">解説</a></nav>
+<nav class="jump" aria-label="ページ内の目次"><a href="#mainCard">判別</a><a href="#screens">画面</a><a href="#hints">示唆</a><a href="#gousei">設定差</a><a href="#uchikata">打ち方</a><a href="#guide">解説</a></nav>
 
 <div id="mainCard">
 <div style="margin:0 16px;"><button type="button" data-sc-open></button></div>
@@ -302,6 +302,17 @@
 
 <section id="optionalCard">
   <div id="hints">
+    <div class="sh" id="screens"><h2>ボーナス終了画面の早見表</h2><small>黄色＝タップで絞り込み</small></div>
+    <div class="scrgrid">
+        <figure class="scr k-d"><img src="https://images.1geki.jp/images/kimg2/l_bofuri_ekishou104.webp" alt="防振り ボーナス終了画面 メイプル・サリー（デフォルト）" loading="lazy" width="280" height="224"><figcaption><span class="sn">メイプル・サリー</span><span class="sm">デフォルト</span></figcaption></figure>
+        <figure class="scr k-s"><img src="https://images.1geki.jp/images/kimg2/l_bofuri_ekishou105.webp" alt="防振り ボーナス終了画面 マイ・ユイ（メイド）（高設定示唆）" loading="lazy" width="280" height="224"><figcaption><span class="sn">マイ・ユイ（メイド）</span><span class="sm">高設定示唆</span></figcaption></figure>
+        <figure class="scr k-s"><img src="https://images.1geki.jp/images/kimg2/l_bofuri_ekishou106.webp" alt="防振り ボーナス終了画面 ビーチ（高設定示唆（強））" loading="lazy" width="280" height="224"><figcaption><span class="sn">ビーチ</span><span class="sm">高設定示唆（強）</span></figcaption></figure>
+        <figure class="scr k-s"><img src="https://images.1geki.jp/images/kimg2/l_bofuri_ekishou107.webp" alt="防振り ボーナス終了画面 ビーチ2人（夕方）（高設定示唆（極））" loading="lazy" width="280" height="224"><figcaption><span class="sn">ビーチ2人（夕方）</span><span class="sm">高設定示唆（極）</span></figcaption></figure>
+        <figure class="scr k-k" data-check="バニーガール" role="button" tabindex="0"><img src="https://images.1geki.jp/images/kimg2/l_bofuri_ekishou108.webp" alt="防振り ボーナス終了画面 バニーガール（設定4以上濃厚）" loading="lazy" width="280" height="224"><figcaption><span class="sn">バニーガール</span><span class="sm">設定4以上濃厚</span></figcaption></figure>
+    </div>
+    <p class="scrnote">エピソードボーナス・天使ZONE・暴虐ZONE中の終了画面では出ません。メイプルオールスター（5以上）・楓の木ガールズ（6）の画像は上のボタンで押せます。画像の出典：<a href="https://1geki.jp/slot/l_bofuri/0/" target="_blank" rel="noopener">1geki（防振り 設定判別）</a></p>
+    <a class="scrmore" href="shuryo/">キャラ紹介・サブ液晶・枚数・トロフィーも見る（画像つきの一覧ページ）→</a>
+    <p class="scrcopyt">©2020 夕蜜柑・狐印／KADOKAWA／防振り製作委員会 ©Sammy</p>
     <div class="sh"><h2>見えたら押す</h2><small>「〇以上濃厚」だけ計算に使う</small></div>
     <div id="floorGroup">
         <p class="sub">サミートロフィー</p>
@@ -655,7 +666,7 @@ SettiShare.init({"key": "bofuri", "name": "スマスロ 痛いのは嫌なので
 </script>
 <script src="../counter.js"></script>
 <script>
-SettiCounter.init({"key": "bofuri", "name": "防振り", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "hitCount", "label": "初当り"}, {"id": "bellCount", "label": "上段5枚ベル", "optional": true}, {"id": "epCount", "label": "EP直撃", "optional": true}, {"id": "z300n", "label": "300G到達", "optional": true, "group": "ゾーン", "rate": false, "defaultOff": true}, {"id": "z300k", "label": "当選", "optional": true, "group": "ゾーン", "rate": false, "defaultOff": true}, {"id": "bonusEnd", "label": "ボーナス終了", "optional": true, "group": "ボーナス後", "rate": false, "defaultOff": true}, {"id": "betKaku", "label": "BET高確", "optional": true, "group": "ボーナス後", "rate": false, "defaultOff": true}, {"id": "z450n", "label": "450G到達", "optional": true, "group": "ゾーン", "rate": false, "defaultOff": true}, {"id": "z450k", "label": "当選", "optional": true, "group": "ゾーン", "rate": false, "defaultOff": true}, {"id": "z650n", "label": "650G到達", "optional": true, "group": "ゾーン", "rate": false, "defaultOff": true}, {"id": "z650k", "label": "当選", "optional": true, "group": "ゾーン", "rate": false, "defaultOff": true}, {"id": "serifN", "label": "メイプル＋サリー", "optional": true, "group": "サブ液晶", "rate": false, "defaultOff": true}, {"id": "serifK", "label": "メイプル", "optional": true, "group": "サブ液晶", "rate": false, "defaultOff": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・初当り・上段5枚ベル・EP直撃は通常時のみ。初当りはループの1回目だけ。EP直撃は高確率ZONEを経由しないエピソードボーナス当選（中段チェリーからは除く）。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "トロフィー・終了画面・セリフ・キャラ紹介", "short": "示唆", "optional": true}});
+SettiCounter.init({"key": "bofuri", "name": "防振り", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "hitCount", "label": "初当り"}, {"id": "bellCount", "label": "上段5枚ベル", "optional": true}, {"id": "epCount", "label": "EP直撃", "optional": true}, {"id": "z300n", "label": "300G到達", "optional": true, "group": "ゾーン", "rate": false, "defaultOff": true}, {"id": "z300k", "label": "当選", "optional": true, "group": "ゾーン", "rate": false, "defaultOff": true}, {"id": "bonusEnd", "label": "ボーナス終了", "optional": true, "group": "ボーナス後", "rate": false, "defaultOff": true}, {"id": "betKaku", "label": "BET高確", "optional": true, "group": "ボーナス後", "rate": false, "defaultOff": true}, {"id": "z450n", "label": "450G到達", "optional": true, "group": "ゾーン", "rate": false, "defaultOff": true}, {"id": "z450k", "label": "当選", "optional": true, "group": "ゾーン", "rate": false, "defaultOff": true}, {"id": "z650n", "label": "650G到達", "optional": true, "group": "ゾーン", "rate": false, "defaultOff": true}, {"id": "z650k", "label": "当選", "optional": true, "group": "ゾーン", "rate": false, "defaultOff": true}, {"id": "serifN", "label": "メイプル＋サリー", "optional": true, "group": "サブ液晶", "rate": false, "defaultOff": true}, {"id": "serifK", "label": "メイプル", "optional": true, "group": "サブ液晶", "rate": false, "defaultOff": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・初当り・上段5枚ベル・EP直撃は通常時のみ。初当りはループの1回目だけ。EP直撃は高確率ZONEを経由しないエピソードボーナス当選（中段チェリーからは除く）。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "トロフィー・終了画面・セリフ・キャラ紹介", "short": "示唆", "optional": true}, "links": [{"href": "shuryo/", "label": "画面系の早見表（ボーナス終了画面・キャラ紹介・サブ液晶・枚数・トロフィー）"}]});
 </script>
 </body>
 </html>
