@@ -188,10 +188,10 @@
 <div class="lead">
   <b class="h">チャンス目からの直撃と、トロフィーが決め手。</b>
   <p>AT初当りは設定1と6で1/326.5→1/279.7（約1.17倍）しか違わない。差が大きいのは、チャンス目からSC・BIG・REGに直撃する割合（0.8%→3.1%、約3.9倍）。サミートロフィーとマングースの向きも合わせて見る。</p>
-  <p class="warn">AT初当りの設定差が小さい機種です。回数だけでは8000G回してもほとんど見分けられません。チャンス目からの直撃と示唆を合わせて見てください。</p>
+  <p class="warn">AT初当りの設定差が小さい機種です。回数だけでは8000G回してもほとんど見分けられません。チャンス目からの直撃と示唆を合わせて見てください。</p><a class="scrjump" href="#screens">トロフィー・マングース・青サバチャンBGMの早見表（画像つき）を見る ↓</a>
 </div>
 
-<nav class="jump" aria-label="ページ内の目次"><a href="#mainCard">判別</a><a href="#hints">示唆</a><a href="#gousei">設定差</a><a href="#uchikata">打ち方</a><a href="#guide">解説</a></nav>
+<nav class="jump" aria-label="ページ内の目次"><a href="#mainCard">判別</a><a href="#screens">画面</a><a href="#hints">示唆</a><a href="#gousei">設定差</a><a href="#uchikata">打ち方</a><a href="#guide">解説</a></nav>
 
 <div id="mainCard">
 <div style="margin:0 16px;"><button type="button" data-sc-open></button></div>
@@ -263,6 +263,13 @@
 
 <section id="optionalCard">
   <div id="hints">
+    <div class="sh" id="screens"><h2>サミートロフィーの早見表</h2><small>黄色＝タップで絞り込み</small></div>
+    <div class="scrgrid">
+        <figure class="scr k-k" data-check="トロフィーキリン柄" role="button" tabindex="0"><img src="https://images.1geki.jp/machines/slot/l_jyuuou/l_jyuuou_ekishou34.png?f=webp" alt="スマスロ獣王 サミートロフィー キリン柄（設定5以上濃厚）" loading="lazy" width="280" height="224"><figcaption><span class="sn">キリン柄</span><span class="sm">設定5以上濃厚</span></figcaption></figure>
+    </div>
+    <p class="scrnote">初回のサバンナチャンス終了画面などに出ます。銅＝2以上、金＝4以上、キリン柄＝5以上、虹＝6が濃厚（画像はキリン柄）。画像の出典：<a href="https://1geki.jp/slot/l_jyuuou/0/" target="_blank" rel="noopener">1geki（獣王 設定差・終了画面）</a></p>
+    <a class="scrmore" href="shuryo/">マングース・青サバチャンBGMも見る（画像つきの一覧ページ）→</a>
+    <p class="scrcopyt">©Sammy</p>
     <div class="sh"><h2>見えたら押す</h2><small>「〇以上濃厚」だけ計算に使う</small></div>
     <div id="floorGroup">
         <p class="sub">サミートロフィー（初回SC終了画面）</p>
@@ -404,7 +411,7 @@ const DEC_A = 1, DEC_B = 1, DEC_C = 1, B_G = null;
 const HAS_B = false, HAS_C = false, HAS_CHECKS = true;
 const XDEF = [];
 const XG = null;
-const PDEF = [{"n": "chanceMe", "k": "chanceDir", "spec": [0.8, 0.8, 2.3, 2.7, 3.1], "f": 1, "label": "チャ目直撃"}, {"n": "mgBig", "k": "mgLeft", "spec": [60, 40, 40, 60, 50], "f": 1, "label": "マングース左"}];
+const PDEF = [{"n": "chanceMe", "k": "chanceDir", "nfrom": false, "spec": [0.8, 0.8, 2.3, 2.7, 3.1], "f": 1, "label": "チャ目直撃"}, {"n": "mgBig", "k": "mgLeft", "nfrom": false, "spec": [60, 40, 40, 60, 50], "f": 1, "label": "マングース左"}];
 const SPEC = { a: [326.5, 321.6, 295.8, 287.6, 279.7], b: [1, 1, 1, 1, 1], c: [1, 1, 1, 1, 1], payout: [97.8, 98.7, 105.6, 108.6, 114.3] };
 const BET = 3, LABEL_A = "AT初当り", LABEL_B = "", LABEL_C = "";
 const $ = id => document.getElementById(id);
@@ -431,6 +438,7 @@ const pEls = PDEF.map(q => [$(q.n), $(q.k)]);
 function livePct(){
   PDEF.forEach((q, j) => {
     const n = num(pEls[j][0]), k = num(pEls[j][1]);
+    if(q.nfrom){ const f = $('pFrom' + j); if(f) f.textContent = n > 0 ? n : '-'; }
     if(n > 0){
       const r = k / n * 100, arr = readCol('pInput' + j).map(v => v * q.f);
       $('liveP' + j).textContent = `${k}/${n}（${r.toFixed(0)}%）`;
@@ -440,6 +448,7 @@ function livePct(){
   });
 }
 pEls.flat().forEach(el => el.addEventListener('input', livePct));
+setTimeout(livePct, 0);
 function nearLabel(r, arr){
   if(r >= Math.max(...arr)) return `設定${SETS[0]}より重い`;
   if(r <= Math.min(...arr)) return `設定${SETS[N-1]}より軽い`;
@@ -509,7 +518,7 @@ $('calcBtn').addEventListener('click', () => {
   const useA = aCount.value.trim() !== '';
   const g = num(totalG), a = useA ? num(aCount) : 0, useB = HAS_B && bCount.value.trim() !== '', b = useB ? num(bCount) : 0, gb = useB ? num(bG) : 0, useC = HAS_C && cCount.value.trim() !== '', c = useC ? num(cCount) : 0;
   // 「そのうち」だけ先に押した時は、もとの回数も同じ数まで自動で上げる（成功したなら、その回も起きているため）
-  PDEF.forEach((q, j) => { const n = num(pEls[j][0]), k = num(pEls[j][1]); if(k > n && document.activeElement !== pEls[j][0]){ pEls[j][0].value = String(k); } });
+  PDEF.forEach((q, j) => { const n = num(pEls[j][0]), k = num(pEls[j][1]); if(k > n && !q.nfrom && document.activeElement !== pEls[j][0]){ pEls[j][0].value = String(k); } });
   const pUse = PDEF.map((q, j) => { const k = num(pEls[j][1]), n = Math.max(num(pEls[j][0]), k); return { n, k, use: n > 0 || k > 0 }; });
   const xUse = xEls.map((el, j) => ({ k: num(el), use: el.value.trim() !== '', gg: XDEF[j].g ? num(xgEl) : null }));
   const { allow, names } = currentAllow();
@@ -583,7 +592,7 @@ SettiShare.init({"key": "juuou", "name": "スマスロ 獣王", "tags": "#スマ
 </script>
 <script src="../counter.js"></script>
 <script>
-SettiCounter.init({"key": "juuou", "name": "スマスロ獣王", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "atCount", "label": "AT初当り"}, {"id": "chanceMe", "label": "チャンス目", "optional": true, "group": "チャンス目・直撃", "rate": false, "defaultOff": true}, {"id": "chanceDir", "label": "直撃", "optional": true, "group": "チャンス目・直撃", "rate": false, "defaultOff": true}, {"id": "mgBig", "label": "BIG（向きを見た）", "optional": true, "group": "BIG・マングース", "rate": false, "defaultOff": true}, {"id": "mgLeft", "label": "マングース左", "optional": true, "group": "BIG・マングース", "rate": false, "defaultOff": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・ATは通常時のみ（SC後29Gは除く）。チャンス目はSC高確でない時のものだけ。マングースはBIG中ラスト5Gの向き。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "サミートロフィー", "short": "示唆", "optional": true}});
+SettiCounter.init({"key": "juuou", "name": "スマスロ獣王", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "atCount", "label": "AT初当り"}, {"id": "chanceMe", "label": "チャンス目", "optional": true, "group": "チャンス目・直撃", "rate": false, "defaultOff": true}, {"id": "chanceDir", "label": "直撃", "optional": true, "group": "チャンス目・直撃", "rate": false, "defaultOff": true}, {"id": "mgBig", "label": "BIG（向きを見た）", "optional": true, "group": "BIG・マングース", "rate": false, "defaultOff": true}, {"id": "mgLeft", "label": "マングース左", "optional": true, "group": "BIG・マングース", "rate": false, "defaultOff": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・ATは通常時のみ（SC後29Gは除く）。チャンス目はSC高確でない時のものだけ。マングースはBIG中ラスト5Gの向き。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "サミートロフィー", "short": "示唆", "optional": true}, "links": [{"href": "shuryo/", "label": "画面系の早見表（トロフィー・マングース・青サバチャンBGM）"}]});
 </script>
 </body>
 </html>

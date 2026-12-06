@@ -32,6 +32,22 @@ m = dict(
   checks=[
     ('サミートロフィー（初回SC終了画面）', 4, [('銅','2,4,5,6','トロフィー銅','2↑'),('金','4,5,6','トロフィー金','4↑'),('キリン柄','5,6','トロフィーキリン柄','5↑'),('虹','6','トロフィー虹','6')]),
   ],
+  screens={'groups': [
+    {'h': 'サミートロフィー', 'short': 'トロフィー', 'inline': True,
+     'src': ('https://1geki.jp/slot/l_jyuuou/0/', '1geki（獣王 設定差・終了画面）'),
+     'note': '初回のサバンナチャンス終了画面などに出ます。銅＝2以上、金＝4以上、キリン柄＝5以上、虹＝6が濃厚（画像はキリン柄）。',
+     'items': [('https://images.1geki.jp/machines/slot/l_jyuuou/l_jyuuou_ekishou34.png?f=webp', 'キリン柄', '設定5以上濃厚', 'k', 'トロフィーキリン柄')]},
+    {'h': 'BIG中のマングースの向き', 'short': 'マングース',
+     'src': ('https://1geki.jp/slot/l_jyuuou/0/', '1geki（獣王 設定差・終了画面）'),
+     'note': '設定1・5は左向き60%、設定2・4は右向き60%、設定6は半々。回数を重ねて見る示唆です。',
+     'items': [('https://images.1geki.jp/machines/slot/l_jyuuou/l_jyuuou_ekishou53b.png?f=webp', 'マングースの向き', '右向きが多いと偶数寄り', 's', None)]},
+    {'h': '青サバチャン中のBGM', 'short': '青サバチャンBGM',
+     'src': ('https://1geki.jp/slot/l_jyuuou/0/', '1geki（獣王 設定差・終了画面）'),
+     'note': '青いサバンナチャンス中のBGMが「白鳥の湖」なら設定2以上の示唆（強）です。',
+     'items': [('https://images.1geki.jp/machines/slot/l_jyuuou/l_jyuuou_ekishou41.png?f=webp', '青サバチャン（白鳥の湖）', '設定2以上の示唆（強）', 's', None)]},
+  ], 'page': True,
+  'lead': 'サミートロフィー・BIG中のマングースの向き・青サバチャン中のBGMを画像つきでまとめました。',
+  'copytext': '©Sammy'},
   hintlink=('https://nana-press.com/kaiseki/machine/1232/39329/', 'トロフィー・示唆の画面（ななプレス）'),
   checktitle='サミートロフィー',
   refs=[

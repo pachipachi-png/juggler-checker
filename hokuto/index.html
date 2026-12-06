@@ -188,10 +188,10 @@
 <div class="lead">
   <b class="h">BB初当りの差が大きい。設定2と4の間で大きく変わる。</b>
   <p>BB初当りは設定1と6で1/383.4→1/235.1（約1.63倍）で、設定2（1/370.5）と4（1/297.8）の間で大きく変わる。「北斗の拳 転生の章2」とは別の機種で、設定3はない。BB終了後のボイスとレア小役も数えると精度が上がる。</p>
-  
+  <a class="scrjump" href="#screens">トロフィー・獲得枚数・初代演出の早見表（画像つき）を見る ↓</a>
 </div>
 
-<nav class="jump" aria-label="ページ内の目次"><a href="#mainCard">判別</a><a href="#hints">示唆</a><a href="#gousei">設定差</a><a href="#uchikata">打ち方</a><a href="#guide">解説</a></nav>
+<nav class="jump" aria-label="ページ内の目次"><a href="#mainCard">判別</a><a href="#screens">画面</a><a href="#hints">示唆</a><a href="#gousei">設定差</a><a href="#uchikata">打ち方</a><a href="#guide">解説</a></nav>
 
 <div id="mainCard">
 <div style="margin:0 16px;"><button type="button" data-sc-open></button></div>
@@ -250,6 +250,15 @@
 
 <section id="optionalCard">
   <div id="hints">
+    <div class="sh" id="screens"><h2>サミートロフィーの早見表</h2><small>黄色＝タップで絞り込み</small></div>
+    <div class="scrgrid">
+        <figure class="scr k-k" data-check="トロフィー金" role="button" tabindex="0"><img src="https://images.1geki.jp/images/kimg2/s_sma_hokutonoken_ekisho80.webp" alt="スマスロ北斗の拳 サミートロフィー 金（設定4以上濃厚）" loading="lazy" width="280" height="224"><figcaption><span class="sn">金</span><span class="sm">設定4以上濃厚</span></figcaption></figure>
+        <figure class="scr k-k" data-check="トロフィーキリン柄" role="button" tabindex="0"><img src="https://images.1geki.jp/images/kimg2/s_sma_hokutonoken_ekisho81.webp" alt="スマスロ北斗の拳 サミートロフィー キリン柄（設定5以上濃厚）" loading="lazy" width="280" height="224"><figcaption><span class="sn">キリン柄</span><span class="sm">設定5以上濃厚</span></figcaption></figure>
+        <figure class="scr k-k" data-check="トロフィー虹" role="button" tabindex="0"><img src="https://images.1geki.jp/images/kimg2/s_sma_hokutonoken_ekisho82.webp" alt="スマスロ北斗の拳 サミートロフィー 虹（設定6濃厚）" loading="lazy" width="280" height="224"><figcaption><span class="sn">虹</span><span class="sm">設定6濃厚</span></figcaption></figure>
+    </div>
+    <p class="scrnote">BB終了時などに出るサミートロフィー。金以上しか出ません。画像の出典：<a href="https://1geki.jp/slot/s_sma_hokutonoken/0/" target="_blank" rel="noopener">1geki（スマスロ北斗の拳 設定判別）</a></p>
+    <a class="scrmore" href="shuryo/">獲得枚数・初代演出も見る（画像つきの一覧ページ）→</a>
+    <p class="scrcopyt">©武論尊・原哲夫／コアミックス 1983, ©COAMIX 2007 版権許諾証YRA-114 ©Sammy</p>
     <div class="sh"><h2>見えたら押す</h2><small>「〇以上濃厚」だけ計算に使う</small></div>
     <div id="floorGroup">
         <p class="sub">サミートロフィー（金以上だけ出現）</p>
@@ -400,7 +409,7 @@ const DEC_A = 1, DEC_B = 1, DEC_C = 1, B_G = null;
 const HAS_B = false, HAS_C = false, HAS_CHECKS = true;
 const XDEF = [{"id": "wsCount", "spec": [109.0, 108.7, 105.9, 100.7, 98.3], "dec": 1, "label": "弱スイカ", "g": "allG"}, {"id": "ssCount", "spec": [409.6, 404.5, 376.6, 352.3, 337.8], "dec": 1, "label": "強スイカ", "g": "allG"}, {"id": "ccCount", "spec": [210.1, 204.8, 199.8, 195.0, 190.5], "dec": 1, "label": "中段チェリー", "g": "allG"}, {"id": "rmCount", "spec": [16384.0, 13107.2, 10922.7, 9362.3, 8192.0], "dec": 1, "label": "リーチ目", "g": "allG"}];
 const XG = {"id": "allG", "label": "レア役を数えた総G", "gcount": "総回転数（AT中も含む）", "gshare": "総回転", "gbtn": "総G +100", "gmsg": "レア小役を数えていた間の総回転数（AT中も含む）を入れてください。"};
-const PDEF = [{"n": "voiceAll", "k": "voiceHi", "spec": [15.27, 16.78, 25.04, 26.84, 28.68], "f": 1, "label": "ボイス"}];
+const PDEF = [{"n": "voiceAll", "k": "voiceHi", "nfrom": false, "spec": [15.27, 16.78, 25.04, 26.84, 28.68], "f": 1, "label": "ボイス"}];
 const SPEC = { a: [383.4, 370.5, 297.8, 258.7, 235.1], b: [1, 1, 1, 1, 1], c: [1, 1, 1, 1, 1], payout: [98.0, 98.9, 105.7, 110.0, 113.0] };
 const BET = 3, LABEL_A = "BB初当り", LABEL_B = "", LABEL_C = "";
 const $ = id => document.getElementById(id);
@@ -427,6 +436,7 @@ const pEls = PDEF.map(q => [$(q.n), $(q.k)]);
 function livePct(){
   PDEF.forEach((q, j) => {
     const n = num(pEls[j][0]), k = num(pEls[j][1]);
+    if(q.nfrom){ const f = $('pFrom' + j); if(f) f.textContent = n > 0 ? n : '-'; }
     if(n > 0){
       const r = k / n * 100, arr = readCol('pInput' + j).map(v => v * q.f);
       $('liveP' + j).textContent = `${k}/${n}（${r.toFixed(0)}%）`;
@@ -436,6 +446,7 @@ function livePct(){
   });
 }
 pEls.flat().forEach(el => el.addEventListener('input', livePct));
+setTimeout(livePct, 0);
 function nearLabel(r, arr){
   if(r >= Math.max(...arr)) return `設定${SETS[0]}より重い`;
   if(r <= Math.min(...arr)) return `設定${SETS[N-1]}より軽い`;
@@ -505,7 +516,7 @@ $('calcBtn').addEventListener('click', () => {
   const useA = aCount.value.trim() !== '';
   const g = num(totalG), a = useA ? num(aCount) : 0, useB = HAS_B && bCount.value.trim() !== '', b = useB ? num(bCount) : 0, gb = useB ? num(bG) : 0, useC = HAS_C && cCount.value.trim() !== '', c = useC ? num(cCount) : 0;
   // 「そのうち」だけ先に押した時は、もとの回数も同じ数まで自動で上げる（成功したなら、その回も起きているため）
-  PDEF.forEach((q, j) => { const n = num(pEls[j][0]), k = num(pEls[j][1]); if(k > n && document.activeElement !== pEls[j][0]){ pEls[j][0].value = String(k); } });
+  PDEF.forEach((q, j) => { const n = num(pEls[j][0]), k = num(pEls[j][1]); if(k > n && !q.nfrom && document.activeElement !== pEls[j][0]){ pEls[j][0].value = String(k); } });
   const pUse = PDEF.map((q, j) => { const k = num(pEls[j][1]), n = Math.max(num(pEls[j][0]), k); return { n, k, use: n > 0 || k > 0 }; });
   const xUse = xEls.map((el, j) => ({ k: num(el), use: el.value.trim() !== '', gg: XDEF[j].g ? num(xgEl) : null }));
   const { allow, names } = currentAllow();
@@ -579,7 +590,7 @@ SettiShare.init({"key": "hokuto", "name": "スマスロ北斗の拳", "tags": "#
 </script>
 <script src="../counter.js"></script>
 <script>
-SettiCounter.init({"key": "hokuto", "name": "スマスロ北斗", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "bbCount", "label": "BB初当り"}, {"id": "wsCount", "label": "弱スイカ", "optional": true}, {"id": "ssCount", "label": "強スイカ", "optional": true}, {"id": "ccCount", "label": "中段チェリー", "optional": true}, {"id": "rmCount", "label": "リーチ目", "optional": true}, {"id": "voiceAll", "label": "ボイスを確認した回数", "optional": true, "group": "ボイス", "rate": false, "defaultOff": true}, {"id": "voiceHi", "label": "示唆ボイス", "optional": true, "group": "ボイス", "rate": false, "defaultOff": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・BB初当りは通常時のみ。レア小役は総回転数（AT中も含む）とセットで。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "トロフィー・枚数表示・初代演出", "short": "示唆", "optional": true}, "g2": [{"id": "allG", "label": "総回転数（AT中も含む）", "item": "wsCount"}, {"id": "allG", "label": "総回転数（AT中も含む）", "item": "ssCount"}, {"id": "allG", "label": "総回転数（AT中も含む）", "item": "ccCount"}, {"id": "allG", "label": "総回転数（AT中も含む）", "item": "rmCount"}]});
+SettiCounter.init({"key": "hokuto", "name": "スマスロ北斗", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "bbCount", "label": "BB初当り"}, {"id": "wsCount", "label": "弱スイカ", "optional": true}, {"id": "ssCount", "label": "強スイカ", "optional": true}, {"id": "ccCount", "label": "中段チェリー", "optional": true}, {"id": "rmCount", "label": "リーチ目", "optional": true}, {"id": "voiceAll", "label": "ボイスを確認した回数", "optional": true, "group": "ボイス", "rate": false, "defaultOff": true}, {"id": "voiceHi", "label": "示唆ボイス", "optional": true, "group": "ボイス", "rate": false, "defaultOff": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・BB初当りは通常時のみ。レア小役は総回転数（AT中も含む）とセットで。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "トロフィー・枚数表示・初代演出", "short": "示唆", "optional": true}, "g2": [{"id": "allG", "label": "総回転数（AT中も含む）", "item": "wsCount"}, {"id": "allG", "label": "総回転数（AT中も含む）", "item": "ssCount"}, {"id": "allG", "label": "総回転数（AT中も含む）", "item": "ccCount"}, {"id": "allG", "label": "総回転数（AT中も含む）", "item": "rmCount"}], "links": [{"href": "shuryo/", "label": "画面系の早見表（トロフィー・獲得枚数・初代演出）"}]});
 </script>
 </body>
 </html>
