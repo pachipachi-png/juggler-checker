@@ -74,7 +74,8 @@ else:
     ptable_html = pedit_html = ''
 BG = (B or {}).get('gid')  # 2つ目の回数を別のG数で割るとき（例：5枚役は総G、AT初当りは通常時G）
 gq, glab, gshare, gcount = m.get('qg', 'g'), m.get('glab', '総回転'), m.get('gshare', '通常時'), m.get('gcount', '通常時G数')
-setrange = f'設定{SETS[0]}〜{SETS[-1]}' + ('（設定3なし）' if 3 not in SETS else '')
+_miss=[x for x in range(SETS[0],SETS[-1]+1) if x not in SETS]
+setrange = f'設定{SETS[0]}〜{SETS[-1]}' + (('（設定' + '・'.join(map(str,_miss)) + 'なし）') if _miss else '')
 hasChecks = bool(m.get('checks'))
 def esc(s): return s
 chk = ''
