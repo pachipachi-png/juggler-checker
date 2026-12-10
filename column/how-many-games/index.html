@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>設定判別は何G回せばいいのか 機種ごとの目安 | 設定示唆くん</title>
+<meta name="description" content="設定6の台を1000G〜10000G打ったとき、数えた回数だけで「設定4以上が80%以上」と出せる割合を、12機種でシミュレーションしました。何G回せば見えてくるかは機種でまったく違います。">
+<link rel="canonical" href="https://pachipachi-png.com/column/how-many-games/">
+<meta property="og:title" content="設定判別は何G回せばいいのか 機種ごとの目安 | 設定示唆くん">
+<meta property="og:description" content="1000G〜10000Gで見抜ける割合を12機種でシミュレーション。ノーマルは5000G、AT機の多くは1万Gでも半分以下。">
+<meta property="og:image" content="https://pachipachi-png.com/ogp.png">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0f;--panel:#17171b;--line:#2c2c33;--amber:#ffb21e;--text:#ecebe6;--muted:#8d8c94;--red:#ff6b57;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans JP',sans-serif;line-height:1.85;padding:28px 16px 60px}
+.wrap{max-width:600px;margin:0 auto}
+.crumb{font-size:12px;color:var(--muted)} .crumb a{color:var(--muted)}
+h1{font-size:23px;line-height:1.45;margin:10px 0 4px;font-weight:900}
+.upd{font-size:12px;color:var(--muted);margin-bottom:18px}
+.lead{border:1px solid var(--amber);background:#1d1606;padding:14px 16px;margin-bottom:26px}
+.lead b{color:var(--amber);font-size:17px;display:block;margin-bottom:4px}
+.lead p{margin:0;font-size:14px}
+h2{font-size:17px;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--amber)}
+p{font-size:14.5px;margin:0 0 12px}
+.num{color:var(--amber);font-weight:700}
+ul.pts{padding-left:1.2em;margin:0 0 12px;font-size:14.5px} ul.pts li{margin-bottom:4px}
+table.rank{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 8px}
+table.rank th{font-weight:400;color:var(--muted);font-size:12px;text-align:left;border-bottom:1px solid var(--line);padding:4px}
+table.rank td{border-bottom:1px solid var(--line);padding:7px 4px;vertical-align:top}
+td.rk{width:2.2em;color:var(--muted);text-align:right;padding-right:8px}
+td.nm a{color:var(--text);text-decoration:none;font-weight:700} td.nm a:hover{color:var(--amber)}
+td.nm .k{display:block;font-size:11.5px;color:var(--muted);line-height:1.5}
+td.pc{width:30%;position:relative;text-align:right;white-space:nowrap}
+td.pc b{font-size:16px} td.pc i{position:absolute;left:4px;bottom:4px;height:3px;background:var(--amber);max-width:calc(100% - 8px)}
+tr.lo td.pc i,tr.xlo td.pc i{background:#5b5b63} tr.hi td.pc b{color:var(--amber)}
+.note{font-size:12.5px;color:var(--muted)}
+.box{background:var(--panel);border:1px solid var(--line);padding:12px 14px;margin:8px 0 14px;font-size:13.5px}
+a{color:var(--amber)}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--muted)}
+footer a{color:var(--muted);margin-right:12px}
+
+.chart{background:var(--panel);border:1px solid var(--line);padding:10px 8px 6px;margin:8px 0 6px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted);margin:6px 2px 0}
+.leg i{display:inline-block;width:12px;height:3px;margin-right:4px;vertical-align:middle}
+table.g{width:100%;border-collapse:collapse;font-size:12.5px}
+table.g th{font-weight:400;color:var(--muted);font-size:11.5px;border-bottom:1px solid var(--line);padding:4px 3px;text-align:right}
+table.g th:first-child,table.g td.nm{text-align:left}
+table.g td{border-bottom:1px solid var(--line);padding:7px 3px;text-align:right;white-space:nowrap}
+table.g td.nm a{color:var(--text);font-weight:700;text-decoration:none;white-space:normal}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9150472731628445" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZFM94DE8Y3"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZFM94DE8Y3');</script>
+</head>
+<body>
+<div class="wrap">
+<div class="crumb"><a href="../../">設定示唆くん</a> › コラム</div>
+<h1>設定判別は何G回せばいいのか<br>機種ごとの目安</h1>
+<div class="upd">2026年12月10日　設定示唆くん運営</div>
+
+<div class="lead"><b>答えは機種しだい。1000Gで足りる台も、1万Gで足りない台もある。</b><p>設定6の台を1000G〜10000G打って、数えた回数だけで「設定4以上が80%以上」と出せる割合を12機種で計算しました。ノーマルタイプの多くは5000Gで8割前後、AT機の多くは1万G回しても半分に届きません。</p></div>
+
+<h2>この数字の出し方</h2>
+<p>設定6の台を決まったゲーム数だけ打ったと想定し、各機種で公表されている設定6の確率どおりに、ボーナスや初当り、小役を乱数で発生させます。その回数を判別ページと同じ計算に入れて「設定4以上の合計」が80%以上になったかを見る、という作業を1500回ずつくり返しました。入れたのは、その機種の判別ページで数えられる項目すべてです。終了画面などの「〇以上濃厚」の示唆は入れていません。</p>
+<p>前回の<a href="../ease-ranking/">全49機種ランキング</a>は3000Gの1点だけで比べましたが、今回はゲーム数を変えたときの伸び方を見ます。試行回数の関係で、ランキングの値と数%ずれることがあります。</p>
+
+<h2>回すほど伸びる台、伸びない台</h2>
+<div class="chart"><svg viewBox="0 0 340 230" role="img" aria-label="回転数と見抜ける割合" style="width:100%;height:auto;display:block"><line x1="34" x2="330" y1="202.0" y2="202.0" stroke="#2c2c33"/><text x="30" y="206.0" fill="#8d8c94" font-size="10" text-anchor="end">0</text><line x1="34" x2="330" y1="163.6" y2="163.6" stroke="#2c2c33"/><text x="30" y="167.6" fill="#8d8c94" font-size="10" text-anchor="end">20</text><line x1="34" x2="330" y1="125.2" y2="125.2" stroke="#2c2c33"/><text x="30" y="129.2" fill="#8d8c94" font-size="10" text-anchor="end">40</text><line x1="34" x2="330" y1="86.8" y2="86.8" stroke="#2c2c33"/><text x="30" y="90.8" fill="#8d8c94" font-size="10" text-anchor="end">60</text><line x1="34" x2="330" y1="48.4" y2="48.4" stroke="#2c2c33"/><text x="30" y="52.4" fill="#8d8c94" font-size="10" text-anchor="end">80</text><line x1="34" x2="330" y1="10.0" y2="10.0" stroke="#2c2c33"/><text x="30" y="14.0" fill="#8d8c94" font-size="10" text-anchor="end">100</text><text x="34.0" y="220" fill="#8d8c94" font-size="10" text-anchor="middle">1千G</text><text x="99.8" y="220" fill="#8d8c94" font-size="10" text-anchor="middle">3千G</text><text x="165.6" y="220" fill="#8d8c94" font-size="10" text-anchor="middle">5千G</text><text x="264.2" y="220" fill="#8d8c94" font-size="10" text-anchor="middle">8千G</text><text x="330.0" y="220" fill="#8d8c94" font-size="10" text-anchor="end">1万G</text><line x1="34" x2="330" y1="48.4" y2="48.4" stroke="#8d8c94" stroke-dasharray="3 3"/><polyline points="34.0,154.0 66.9,111.8 99.8,73.4 132.7,52.2 165.6,44.6 198.4,35.0 264.2,23.4 330.0,17.7" fill="none" stroke="#ffb21e" stroke-width="2.2"/><polyline points="34.0,175.1 66.9,144.4 99.8,113.7 132.7,90.6 165.6,77.2 198.4,63.8 264.2,42.6 330.0,33.0" fill="none" stroke="#7fd1ff" stroke-width="2.2"/><polyline points="34.0,177.0 66.9,138.6 99.8,109.8 132.7,90.6 165.6,77.2 198.4,65.7 264.2,48.4 330.0,35.0" fill="none" stroke="#9be37a" stroke-width="2.2"/><polyline points="34.0,200.1 66.9,192.4 99.8,179.0 132.7,169.4 165.6,161.7 198.4,150.2 264.2,132.9 330.0,117.5" fill="none" stroke="#e98bff" stroke-width="2.2"/><polyline points="34.0,202.0 66.9,200.1 99.8,194.3 132.7,186.6 165.6,177.0 198.4,171.3 264.2,157.8 330.0,140.6" fill="none" stroke="#ff6b57" stroke-width="2.2"/></svg><div class="leg"><span><i style="background:#ffb21e"></i>ハナビ</span><span><i style="background:#7fd1ff"></i>ジャグラー（マイジャグV）</span><span><i style="background:#9be37a"></i>アカマター</span><span><i style="background:#e98bff"></i>ツインエンジェル2</span><span><i style="background:#ff6b57"></i>番長番付</span></div></div>
+<p class="note">縦軸：設定6の台で「設定4以上80%以上」と出せた割合（%）。点線が80%。</p>
+<p>ハナビ（風鈴を数えた場合）は2000Gで約半分、5000Gで8割を超えます。ジャグラーとアカマターはその少し後ろで、8000G前後で8割に届きます。一方でツインエンジェル2や番長番付は、1万G回しても3〜4割です。回転数を倍にしても、見抜ける割合は倍にはなりません。差が小さい項目しかない機種では、どれだけ回しても伸びがゆるやかです。</p>
+
+<h2>機種ごとの目安</h2>
+<table class="g"><thead><tr><th>機種</th><th>3千G</th><th>5千G</th><th>8千G</th><th>1万G</th><th>80%に届く</th></tr></thead>
+<tbody>
+<tr><td class="nm"><a href="../../monkey/">モンキーターンV</a></td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>1千G</td></tr>
+<tr><td class="nm"><a href="../../hanabi/">ハナビ</a></td><td>67%</td><td>82%</td><td>93%</td><td>96%</td><td>5千G</td></tr>
+<tr><td class="nm"><a href="../../crea-bt/">クレアBT</a></td><td>66%</td><td>82%</td><td>92%</td><td>95%</td><td>5千G</td></tr>
+<tr><td class="nm"><a href="../../ghoul/">東京喰種</a></td><td>55%</td><td>74%</td><td>88%</td><td>93%</td><td>6千G</td></tr>
+<tr><td class="nm"><a href="../../mhsunbreak/">サンブレイク</a></td><td>53%</td><td>72%</td><td>87%</td><td>93%</td><td>8千G</td></tr>
+<tr><td class="nm"><a href="../../akamata/">アカマター</a></td><td>48%</td><td>65%</td><td>80%</td><td>87%</td><td>8千G</td></tr>
+<tr><td class="nm"><a href="../../juggler/">ジャグラー（マイジャグV）</a></td><td>46%</td><td>65%</td><td>83%</td><td>88%</td><td>8千G</td></tr>
+<tr><td class="nm"><a href="../../sencolle6/">戦コレ6</a></td><td>15%</td><td>33%</td><td>49%</td><td>57%</td><td>1万G超</td></tr>
+<tr><td class="nm"><a href="../../twinangel2/">ツインエンジェル2</a></td><td>12%</td><td>21%</td><td>36%</td><td>44%</td><td>1万G超</td></tr>
+<tr><td class="nm"><a href="../../vivy/">Vivy</a></td><td>5%</td><td>18%</td><td>30%</td><td>39%</td><td>1万G超</td></tr>
+<tr><td class="nm"><a href="../../banzuke/">番長番付</a></td><td>4%</td><td>13%</td><td>23%</td><td>32%</td><td>1万G超</td></tr>
+<tr><td class="nm"><a href="../../vvv2/">ヴァルヴレイヴ2</a></td><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>1万G超</td></tr>
+</tbody></table>
+<p class="note">各機種名から判別ページに移動できます。「80%に届く」は表のゲーム数のうち最初に80%を超えたところ。</p>
+
+<h2>なぜこんなに差が出るのか</h2>
+<p>決め手は「差のある項目が、そのゲーム数で何回起きるか」です。モンキーターンVは5枚役に大きな差があり、しかも通常時に何百回も出るので、1000Gでもほぼ見抜けます。ハナビの風鈴やクレアBTのベルは差が1.1倍前後と小さいですが、数百回単位で起きるので回数で効いてきます。</p>
+<p>反対に、初当りしか数える項目がない機種は、3000Gでの当選が10回前後しかありません。差が1.3倍あっても平均の差は2〜3回で、ふつうのブレと区別がつきません。ヴァルヴレイヴ2は初当りの差が約1.04倍しかなく、1万G回しても回数からは判別できません。</p>
+
+<h2>誤判定はどれくらいあるか</h2>
+<p>同じ計算で、設定1の台を8000G打ったときに「設定4以上80%以上」と出てしまう割合も出しました。多くの機種は1%前後で、高めなのはアカマター（約4.5%）とツインエンジェル2（約3.2%）でした。どちらも設定5・6以外の差が小さく、設定1でも上振れすると高設定に見えやすい機種です。</p>
+
+<h2>打つときの目安</h2>
+<ul class="pts">
+<li><b>3000G以内で見えてくる機種</b>（モンキーターンV、クレアBT、ハナビ）：数えた回数をそのまま信じやすい機種です</li>
+<li><b>5000〜8000Gで見えてくる機種</b>（ジャグラー、東京喰種、サンブレイク、アカマター）：午前中の数字だけで決めず、夕方まで数えて判断する機種です</li>
+<li><b>1万Gでも足りない機種</b>（ツインエンジェル2、戦コレ6、Vivy、番長番付、ヴァルヴレイヴ2）：回数は参考にとどめ、終了画面やトロフィーなどの示唆で見る機種です</li>
+</ul>
+<div class="box">注意：この計算は、設定1〜6が同じくらいの割合で入っている前提です。実際のホールは低設定が多いことがほとんどなので、同じ結果でも本当に高設定である割合はこの数字より低くなります。数字は判別の目安で、続行・ヤメを決めるものではありません。</div>
+
+<footer><a href="../../list/">機種一覧</a><a href="../../privacy.html">プライバシーポリシー</a><a href="../../about.html">運営者情報</a><a href="../../contact.html">お問い合わせ</a><br>18歳未満の方は遊技できません。</footer>
+</div>
+</body>
+</html>
