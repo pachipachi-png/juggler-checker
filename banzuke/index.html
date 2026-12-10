@@ -242,6 +242,12 @@
           <label class="tile"><input type="checkbox" data-allow="4,5,6" data-name="AT終了画面 牡丹とサキの舎弟"><span class="tn">牡丹と<br>サキの舎弟</span><span class="tv">4↑</span></label>
           <label class="tile"><input type="checkbox" data-allow="6" data-name="AT終了画面 操と雫"><span class="tn">操と雫</span><span class="tv">6</span></label>
         </div>
+        <p class="sub">番長カード（下2桁50Gで出現）</p>
+        <div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+          <label class="tile"><input type="checkbox" data-allow="4,5,6" data-name="番長カード トドロキング"><span class="tn">トドロキング</span><span class="tv">4↑</span></label>
+          <label class="tile"><input type="checkbox" data-allow="5,6" data-name="番長カード チアリーダー"><span class="tn">チアリーダー</span><span class="tv">5↑</span></label>
+          <label class="tile"><input type="checkbox" data-allow="6" data-name="番長カード 鋼鉄"><span class="tn">鋼鉄</span><span class="tv">6</span></label>
+        </div>
         <p class="sub">番番ゾーン終了時のセリフ</p>
         <div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr));">
           <label class="tile"><input type="checkbox" data-allow="2,3,4,5,6" data-name="番番ゾーン終了 コパンダ"><span class="tn">コパンダ<br>「キュー！」</span><span class="tv">2↑</span></label>
@@ -251,6 +257,8 @@
     </div>
     <p class="floor" id="floorNow">絞り込み：なし</p>
     <ul class="refs">
+        <li>番長カード（下2桁が50Gのときに出る）：舎弟＝デフォルト、牡丹＝偶数の期待度アップ、舞衣＝設定5の期待度アップ、轟＆ライバル＝高設定の期待度アップ（計算には使いません）。トドロキング・チアリーダー・鋼鉄は上のボタンで押せます（ちょんぼりすた・スロベースで一致）</li>
+        <li>コパンダトロフィー：銅＝2以上・銀＝3以上・金＝4以上・稲妻柄＝5以上・虹＝6とちょんぼりすたが掲載（12/10時点で1サイトのみ）。2サイト目で確認できたらボタンにします</li>
         <li>AT終了画面：夕方＝偶数設定の期待度アップ、応援団＝高設定の期待度アップ、舞衣と牡丹＝設定5の期待度アップ。濃厚ではないので計算には使いません（稲妻・星空・花火は設定と関係なし）</li>
         <li>番番ゾーン終了時：舞衣「ゴーゴー！その調子だよ！」＝設定5の期待度アップ（計算には使いません）</li>
         <li>12/3時点ではDMMぱちタウンの「応援団＝4以上濃厚・ビアガール＝6濃厚」で絞り込んでいましたが、ちょんぼりすた・スロベースなど4サイトは応援団を「高設定の期待度アップ」としているため、12/6に多数派へ直しました</li>
@@ -267,7 +275,7 @@
   </details>
 </section>
 
-<div class="memo"><span class="dot">運営メモ 12/7</span><p>12/7導入。数字は解析サイトの公表値です。12/6に示唆を見直し、AT終了画面は「牡丹とサキの舎弟＝4以上」「操と雫＝6」、番番ゾーン終了時のセリフ3種を絞り込みに使うようにしました（ちょんぼりすた・スロベースで一致）。トロフィーは実戦の情報がそろってから足します。</p></div>
+<div class="memo"><span class="dot">運営メモ 12/10</span><p>12/7導入。数字は解析サイトの公表値です。12/6に示唆を見直し、AT終了画面は「牡丹とサキの舎弟＝4以上」「操と雫＝6」、番番ゾーン終了時のセリフ3種を絞り込みに使うようにしました（ちょんぼりすた・スロベースで一致）。トロフィーは実戦の情報がそろってから足します。12/10に番長カード（トドロキング＝4以上・チアリーダー＝5以上・鋼鉄＝6）を足しました。</p></div>
 
 <section id="know">
   <div class="sh"><h2>先に知っておくこと</h2></div>
@@ -547,7 +555,7 @@ SettiShare.init({"key": "banzuke", "name": "L押忍！番長番付", "tags": "#�
 </script>
 <script src="../counter.js"></script>
 <script>
-SettiCounter.init({"key": "banzuke", "name": "押忍！番長番付", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "atCount", "label": "AT初当り"}, {"id": "czCount", "label": "CZ", "optional": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・AT初当り・CZは通常時のみ。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "AT終了画面・番番ゾーン", "short": "示唆", "optional": true}});
+SettiCounter.init({"key": "banzuke", "name": "押忍！番長番付", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "atCount", "label": "AT初当り"}, {"id": "czCount", "label": "CZ", "optional": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・AT初当り・CZは通常時のみ。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "AT終了画面・番番ゾーン・番長カード", "short": "示唆", "optional": true}});
 </script>
 </body>
 </html>
