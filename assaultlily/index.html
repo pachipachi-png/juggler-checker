@@ -235,9 +235,37 @@
 
 <section id="optionalCard">
   <div id="hints">
-    <div class="sh"><h2>示唆</h2><small>まだ未公表</small></div>
-    <div id="floorGroup"></div>
-    <p class="floor" id="floorNow" style="font-size:13px;color:var(--text);">終了画面やエンディング中のPUSHボタン（ボイス・色）に設定示唆があるとされていますが、導入前の時点で中身はまだ公表されていません。分かりしだい押せるボタンを足します。</p>
+    <div class="sh"><h2>見えたら押す</h2><small>「〇以上濃厚」だけ計算に使う</small></div>
+    <div id="floorGroup">
+        <p class="sub">獲得枚数表示（AT終了時）</p>
+        <div class="tiles" style="grid-template-columns:repeat(4,minmax(0,1fr));">
+          <label class="tile"><input type="checkbox" data-allow="2,3,4,5,6" data-name="獲得枚数表示 246"><span class="tn">246</span><span class="tv">2↑</span></label>
+          <label class="tile"><input type="checkbox" data-allow="4,5,6" data-name="獲得枚数表示 456"><span class="tn">456</span><span class="tv">4↑</span></label>
+          <label class="tile"><input type="checkbox" data-allow="5,6" data-name="獲得枚数表示 555"><span class="tn">555</span><span class="tv">5↑</span></label>
+          <label class="tile"><input type="checkbox" data-allow="6" data-name="獲得枚数表示 666"><span class="tn">666</span><span class="tv">6</span></label>
+        </div>
+        <p class="sub">AT終了画面の枠</p>
+        <div class="tiles" style="grid-template-columns:repeat(4,minmax(0,1fr));">
+          <label class="tile"><input type="checkbox" data-allow="2,3,4,5,6" data-name="AT終了画面 紫枠"><span class="tn">紫枠</span><span class="tv">2↑</span></label>
+          <label class="tile"><input type="checkbox" data-allow="4,5,6" data-name="AT終了画面 金枠"><span class="tn">金枠</span><span class="tv">4↑</span></label>
+          <label class="tile"><input type="checkbox" data-allow="5,6" data-name="AT終了画面 アサルトリリィ柄枠"><span class="tn">アサルト<br>リリィ柄枠</span><span class="tv">5↑</span></label>
+          <label class="tile"><input type="checkbox" data-allow="6" data-name="AT終了画面 虹枠"><span class="tn">虹枠</span><span class="tv">6</span></label>
+        </div>
+        <p class="sub">50Gごとのアイテム</p>
+        <div class="tiles" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+          <label class="tile"><input type="checkbox" data-allow="2,3,4,5,6" data-name="50Gアイテム 黒"><span class="tn">黒</span><span class="tv">2↑</span></label>
+          <label class="tile"><input type="checkbox" data-allow="6" data-name="50Gアイテム 虹"><span class="tn">虹</span><span class="tv">6</span></label>
+        </div>
+    </div>
+    <p class="floor" id="floorNow">絞り込み：なし</p>
+    <ul class="refs">
+        <li>獲得枚数表示の246は、DMMぱちタウンが「偶数濃厚」、P-WORLDが「2以上濃厚」と書き方が分かれています。このツールでは広いほう（2以上）で計算しています</li>
+        <li>AT終了画面の枠：青枠1＝奇数、青枠2＝偶数、赤枠1〜3＝高設定の期待度アップ（弱・中・強）。濃厚ではないので計算には使いません。紫・金・柄・虹の枠はDMMぱちタウンの掲載で、P-WORLDは調査中です</li>
+        <li>50Gごとのアイテム：青・黄＝天井否定（弱・強）、緑・赤・紫＝天井まで残り300G・200G・100G。黒・虹はDMMぱちタウンの掲載です</li>
+        <li>アイキャッチ：楓＝偶数（弱）、二水＝奇数（弱）、神琳＝偶数かつ高設定（弱）、雨嘉＝奇数かつ高設定（弱）、鶴紗・ミリアム＝リフレインor高設定（中・強）</li>
+        <li>ボーナス終了画面：パターン2・3＝高設定の期待度アップ（弱・強）</li>
+    </ul>
+    <a class="outlink ref-out" data-sec="settei" href="https://p-town.dmm.com/machines/5147" target="_blank" rel="noopener">終了画面・アイテムの一覧（DMMぱちタウン） ↗</a>
   </div>
   <details style="margin-top:16px;">
     <summary>期待差枚の計算条件</summary>
@@ -249,7 +277,7 @@
   </details>
 </section>
 
-<div class="memo"><span class="dot">運営メモ 12/3</span><p>導入前なので、数字は解析サイトの公表値です（ちょんぼりすた・スロベースで一致）。ボーナスを含めた初当りは差が小さく、ATの回数と重なるので計算には使っていません。示唆と、高設定ほど優遇とされる項目の数値は導入後に足します。</p></div>
+<div class="memo"><span class="dot">運営メモ 12/12</span><p>獲得枚数表示・AT終了画面・50Gアイテムの示唆を足しました。枚数表示はDMMぱちタウン・P-WORLDで一致。終了画面の枠とアイテムはDMMぱちタウンの掲載で、P-WORLDは調査中です。246は偶数濃厚か2以上濃厚かでサイトが分かれているので、広いほうで計算しています。</p></div>
 
 <section id="know">
   <div class="sh"><h2>先に知っておくこと</h2></div>
@@ -258,6 +286,7 @@
       <li><b>初当り</b>（ボーナス・AT合算）1/273.4→1/220.6（約1.24倍）。差が小さいので参考</li>
       <li>AT機。純増は約3.5枚/G。ボーナスが4回続けてATに入らないと、5回目はRUSH濃厚のエピソードボーナスになる（ボーナススルー救済）</li>
       <li><b>天井</b>：ボーナス間800G＋α、AT間1400G＋α。設定変更後はボーナス間300G＋α、スルー回数は最大3回に短縮</li>
+      <li><b>示唆</b>：獲得枚数表示（456・555・666）、AT終了画面の枠、50Gごとのアイテムで設定の下限が分かる</li>
       <li>規定ゲーム数でのAT選択、スルー救済への到達、引き戻し、レア役からの天上ノ庭・AT直撃は高設定ほど優遇とされていますが、数値は未公表です</li>
   </ul>
 </section>
@@ -298,8 +327,8 @@
     <details class="guide-more"><style>.guide-more>summary{list-style:none;cursor:pointer;display:block;margin:4px 0 2px;padding:9px 0;text-align:center;font-size:13.5px;font-weight:700;color:var(--teal);border:1px solid var(--line);border-radius:8px;}.guide-more>summary::-webkit-details-marker{display:none;}.guide-more .gm-c{display:none;}.guide-more[open]>summary .gm-o{display:none;}.guide-more[open]>summary .gm-c{display:inline;}.guide-more[open]>summary{margin-top:12px;}details.guide-more>summary::before,details.guide-more[open]>summary::before{content:none;}</style><summary><span class="gm-o">続きを読む ▼</span><span class="gm-c">閉じる ▲</span></summary>
     <h3>3000Gでどこまで分かるか</h3>
     <p>通常時3000Gでの平均は、AT初当りが設定1で約7.2回、設定6で約10.1回です。差は3回ほどで、ふつうのブレに埋もれやすい数です。このツールと同じ計算で、設定6の台を打ったときに「設定4以上の合計が80％以上」になる割合をシミュレーションすると、3000Gで約9％、5000Gで約19％でした。設定1の台が3000Gで同じ結果になる割合は1％未満です。回数だけで高設定と決めるのは難しい機種です。</p>
-    <h3>示唆は導入後に</h3>
-    <p>終了画面には複数のパターンがあり、エンディング中にレア役を引いてPUSHボタンを押すとボイスとボタンの色が出るとされていますが、導入前の時点では中身が公表されていません。規定ゲーム数でのAT選択やスルー救済への到達、引き戻しなども高設定ほど優遇とされていますが、数値は出ていません。分かりしだい、押せるボタンや数える項目を足します。</p>
+    <h3>回数より示唆が頼り</h3>
+    <p>回数の差が小さいぶん、示唆の出番が大きい機種です。AT終了時の獲得枚数表示は456で4以上、555で5以上、666で6が濃厚。AT終了画面の枠は紫で2以上、金で4以上、アサルトリリィ柄で5以上、虹で6が濃厚とされています。50Gごとに出るアイテムも、黒なら2以上、虹なら6が濃厚です。青枠は奇数・偶数、赤枠は高設定の期待度アップ止まりなので、濃厚系が出ないあいだは回数と合わせて見てください。</p>
     <h3>天井と使い方のコツ</h3>
     <p>天井はボーナス間800G＋α、AT間1400G＋αで、設定変更後はボーナス間が300G＋αに短くなります。ATやボーナスのあとは、引き戻しのステージを30Gほど見てからやめるのが基本です。回転数は通常時だけを数え、AT・ボーナス中のゲーム数は含めないでください。期待差枚は各設定の機械割を確率で重み付けした値で、閉店までの残り時間が短いほど小さくなります。</p>
     </details>
@@ -312,7 +341,7 @@
       <thead><tr><th>設定</th><th>AT初当り</th><th>機械割%</th></tr></thead>
       <tbody id="specBody"></tbody>
     </table>
-    <p class="note">解析サイトの公開値（2026年12月3日時点。2026年12月7日導入予定）。初当り・AT初当り・機械割・天井はちょんぼりすた・スロベースで一致。</p>
+    <p class="note">解析サイトの公開値（2026年12月12日時点）。初当り・AT初当り・機械割・天井はちょんぼりすた・スロベースで一致。示唆はDMMぱちタウン（12/11）・P-WORLD（12/5）。</p>
   </details>
 </section>
 
@@ -336,7 +365,7 @@
 <script>
 const SETS = [1, 2, 3, 4, 5, 6], N = SETS.length, HI = SETS.map(s => s >= 4);
 const DEC_A = 1, DEC_B = 1, DEC_C = 1, B_G = null;
-const HAS_B = false, HAS_C = false, HAS_CHECKS = false;
+const HAS_B = false, HAS_C = false, HAS_CHECKS = true;
 const XDEF = [];
 const XG = null;
 const PDEF = [];
@@ -516,11 +545,11 @@ document.querySelectorAll('a.ref-out').forEach(a => a.addEventListener('click', 
 </script>
 <script src="../share.js"></script>
 <script>
-SettiShare.init({"key": "assaultlily", "name": "Lアサルトリリィ", "tags": "#アサルトリリィ #設定示唆くん", "boxes": [{"id": "main", "btn": "calcBtn", "wrap": "pieWrap", "legend": "legend", "after": "evOutput", "label": "判別", "title": "判別結果をシェア", "xLabel": "𝕏でシェア", "fields": [{"id": "totalG", "q": "g", "label": "通常時", "unit": "G"}, {"id": "atCount", "q": "at", "label": "AT初当り", "unit": "回", "rateOf": "totalG"}]}]});
+SettiShare.init({"key": "assaultlily", "name": "Lアサルトリリィ", "tags": "#アサルトリリィ #設定示唆くん", "boxes": [{"id": "main", "btn": "calcBtn", "wrap": "pieWrap", "legend": "legend", "after": "evOutput", "label": "判別", "title": "判別結果をシェア", "xLabel": "𝕏でシェア", "fields": [{"id": "totalG", "q": "g", "label": "通常時", "unit": "G"}, {"id": "atCount", "q": "at", "label": "AT初当り", "unit": "回", "rateOf": "totalG"}]}], "hints": "#floorGroup input[type=checkbox]"});
 </script>
 <script src="../counter.js"></script>
 <script>
-SettiCounter.init({"key": "assaultlily", "name": "アサルトリリィ", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "atCount", "label": "AT初当り"}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・AT初当りは通常時のみ。"});
+SettiCounter.init({"key": "assaultlily", "name": "アサルトリリィ", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "atCount", "label": "AT初当り"}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・AT初当りは通常時のみ。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "示唆", "short": "示唆", "optional": true}});
 </script>
 </body>
 </html>
