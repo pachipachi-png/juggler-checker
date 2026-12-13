@@ -136,7 +136,8 @@ _parts = [_span(A, decA)] + ([_span(B, decB)] if B else []) + ([_span(C, decC)] 
 def _tag(tg):
     t = _plain(tg)
     if t.endswith('↑'): return '設定' + t[:-1] + '以上濃厚'
-    if '否定' in t or '?' in t: return t
+    if '?' in t: return t
+    if '否定' in t: return t if t.startswith('設定') else '設定' + t
     if t == '偶数': return '偶数設定濃厚'
     if t.isdigit(): return '設定' + t + '濃厚'
     return t + '濃厚'
