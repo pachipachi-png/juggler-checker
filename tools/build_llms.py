@@ -25,7 +25,22 @@ out += ['', '## 終了画面・アイキャッチなどの示唆一覧（画像�
 out += ['', '## サイトについて', '',
         f'- [判別の仕組み]({B}howto.html): 計算方法と注意点',
         f'- [機種一覧]({B}list/)',
-        f'- [運営者情報]({B}about.html)', '',
+        f'- [運営者情報]({B}about.html)',
+        f'- [全機種の設定差の要点（テキスト）]({B}llms-full.txt)', '',
         '注意：示唆の出方は店舗のカスタムで変わることがあります。「確定」ではなく「濃厚」と表記しています。18歳未満の方は遊技できません。', '']
 open('llms.txt', 'w', encoding='utf-8').write('\n'.join(out))
 print('llms.txt', len(M), 'machines,', len(gal), 'galleries')
+
+# llms-full.txt：各機種ページの「設定差の要点」（ページ内の .facts）をまとめたもの
+full = ['# 設定示唆くん：機種別の設定差の要点', '', '> 各機種ページの「設定差・機械割」欄の要点を文章でまとめたものです。数値は解析サイトの公表値（2サイト以上で一致したもの）。詳しい表・出典・時点は各ページにあります。', '']
+nf = 0
+for x in M:
+    f = x['path'] + 'index.html'
+    if not os.path.exists(f): continue
+    t = re.search(r'<section class="facts"[^>]*><p>(.*?)</p></section>', open(f, encoding='utf-8').read())
+    if not t: continue
+    full += [f"## {x['name']}", '', f"{B}{x['path']}", '', re.sub(r'<[^>]+>', '', t.group(1)).replace('&amp;', '&'), '']
+    nf += 1
+full += ['注意：示唆の出方は店舗のカスタムで変わることがあります。「確定」ではなく「濃厚」と表記しています。18歳未満の方は遊技できません。', '']
+open('llms-full.txt', 'w', encoding='utf-8').write('\n'.join(full))
+print('llms-full.txt', nf, 'machines')

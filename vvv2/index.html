@@ -41,6 +41,8 @@
   .lead{margin:0 16px;padding:12px 14px;background:#1b1a17;border-top:3px solid var(--amber);font-size:13.5px;}
   .lead b.h{display:block;color:var(--amber);font-size:15.5px;font-weight:800;margin-bottom:2px;}
   .lead p{margin:0;}
+  .facts{margin:0 0 10px;padding:0;font-size:12px;line-height:1.7;color:var(--muted);}
+  .facts p{margin:0;}
   .scrjump{display:block;margin-top:10px;padding:9px 10px;border:1px solid var(--amber);border-radius:4px;color:var(--amber);font-weight:700;font-size:13.5px;text-decoration:none;text-align:center;}
   .lead .warn{margin-top:8px;padding-top:8px;border-top:1px dashed #3a3730;font-size:12px;color:var(--muted);}
   .jump{display:flex;gap:0;margin:14px 16px 0;border:1px solid var(--line);}
@@ -336,6 +338,7 @@
 
 <section id="gousei">
   <div class="sh"><h2>設定差・機械割</h2></div>
+  <section class="facts" aria-label="設定差の要点"><p>Lパチスロ 革命機ヴァルヴレイヴ2（SANKYO）の設定差：初当り（ボーナス・AT）は設定1の1/476.0から設定6の1/456.0（約1.04倍）。機械割は97.7%（設定1）〜114.9%（設定6）。濃厚の示唆はCZ・ボーナス終了画面：紫枠ショーコ＆サキ＝設定2以上濃厚、銀枠ピノ＆プルー＝設定4以上濃厚、金枠全員集合＝設定6濃厚／AT終了画面・ラウンド開始画面：AT終了ディスプレイあり＝設定6濃厚、ラウンド開始200年後のサキ＝設定4以上濃厚、ラウンド開始リーゼロッテ＝設定6濃厚／マギウスマーク（天国も濃厚）：4個＝設定4以上濃厚、5個＝設定5以上濃厚、6個＝設定6濃厚／ATの上乗せゲーム数（ゾロ目）：+22G＝設定2以上濃厚、+44G＝設定4以上濃厚、+66G＝設定6濃厚／獲得枚数表示（AT中）：456枚OVER＝設定4以上濃厚、555枚OVER＝設定5以上濃厚、666枚OVER＝設定6濃厚／ハラキリチャレンジ中の夢夢ちゃん：ピース・群（ハラキリドライブも濃厚）＝設定4以上濃厚。設定3はありません。</p></section>
   <table class="t">
     <thead><tr><th>設定</th><th>初当り（ボーナス・AT）</th><th>機械割</th></tr></thead>
     <tbody>
@@ -431,7 +434,7 @@ const DEC_A = 1, DEC_B = 1, DEC_C = 1, B_G = null;
 const HAS_B = false, HAS_C = false, HAS_CHECKS = true;
 const XDEF = [];
 const XG = null;
-const PDEF = [{"n": "barCount", "k": "barAt", "spec": [3, 4, 5, 6, 7], "f": 0, "label": "BAR直撃"}, {"n": "bafCount", "k": "bafMan", "spec": [45, 55, 55, 45, 55], "f": 0, "label": "バッフェ"}];
+const PDEF = [{"n": "barCount", "k": "barAt", "nfrom": false, "spec": [3, 4, 5, 6, 7], "f": 0, "label": "BAR直撃"}, {"n": "bafCount", "k": "bafMan", "nfrom": false, "spec": [45, 55, 55, 45, 55], "f": 0, "label": "バッフェ"}];
 const SPEC = { a: [476, 473, 464, 459, 456], b: [1, 1, 1, 1, 1], c: [1, 1, 1, 1, 1], payout: [97.7, 99.3, 104.7, 110.8, 114.9] };
 const BET = 3, LABEL_A = "初当り（ボーナス・AT）", LABEL_B = "", LABEL_C = "";
 const $ = id => document.getElementById(id);
@@ -458,6 +461,7 @@ const pEls = PDEF.map(q => [$(q.n), $(q.k)]);
 function livePct(){
   PDEF.forEach((q, j) => {
     const n = num(pEls[j][0]), k = num(pEls[j][1]);
+    if(q.nfrom){ const f = $('pFrom' + j); if(f) f.textContent = n > 0 ? n : '-'; }
     if(n > 0){
       const r = k / n * 100, arr = readCol('pInput' + j).map(v => v * q.f);
       $('liveP' + j).textContent = `${k}/${n}（${r.toFixed(0)}%）`;
@@ -467,6 +471,7 @@ function livePct(){
   });
 }
 pEls.flat().forEach(el => el.addEventListener('input', livePct));
+setTimeout(livePct, 0);
 function nearLabel(r, arr){
   if(r >= Math.max(...arr)) return `設定${SETS[0]}より重い`;
   if(r <= Math.min(...arr)) return `設定${SETS[N-1]}より軽い`;
@@ -536,7 +541,7 @@ $('calcBtn').addEventListener('click', () => {
   const useA = aCount.value.trim() !== '';
   const g = num(totalG), a = useA ? num(aCount) : 0, useB = HAS_B && bCount.value.trim() !== '', b = useB ? num(bCount) : 0, gb = useB ? num(bG) : 0, useC = HAS_C && cCount.value.trim() !== '', c = useC ? num(cCount) : 0;
   // 「そのうち」だけ先に押した時は、もとの回数も同じ数まで自動で上げる（成功したなら、その回も起きているため）
-  PDEF.forEach((q, j) => { const n = num(pEls[j][0]), k = num(pEls[j][1]); if(k > n && document.activeElement !== pEls[j][0]){ pEls[j][0].value = String(k); } });
+  PDEF.forEach((q, j) => { const n = num(pEls[j][0]), k = num(pEls[j][1]); if(k > n && !q.nfrom && document.activeElement !== pEls[j][0]){ pEls[j][0].value = String(k); } });
   const pUse = PDEF.map((q, j) => { const k = num(pEls[j][1]), n = Math.max(num(pEls[j][0]), k); return { n, k, use: n > 0 || k > 0 }; });
   const xUse = xEls.map((el, j) => ({ k: num(el), use: el.value.trim() !== '', gg: XDEF[j].g ? num(xgEl) : null }));
   const { allow, names } = currentAllow();

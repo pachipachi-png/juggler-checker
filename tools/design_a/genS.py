@@ -14,9 +14,19 @@ css = re.search(r'<style>(.*?)</style>', parent, re.S).group(1)
 short, full = m['short'], m['full']
 url = f'https://pachipachi-png.com/{key}/shuryo/'
 NM = SCR.names(S)
-title = S.get('ptitle', f'{short} {NM}の示唆一覧（画像つき）| 設定示唆くん')
+_alias = f"（{S['alias']}）" if S.get('alias') else ''
+title = S.get('ptitle', f'{short}{_alias} {NM}の意味・設定示唆一覧（画像つき）| 設定示唆くん')
 h1 = S.get('ph1', f'{short}<br>{NM}の示唆一覧')
-desc = S.get('pdesc', f'{full}の{NM}を画像つきで一覧にしました。設定の濃厚パターンや示唆、モード・状態の示唆と、判別ツールで使える示唆の一覧もまとめています。')
+# 説明文：画面の名前と意味を、濃厚系→その他の順に数件並べる（検索で「〇〇 アイキャッチ チャンスB」などの答えが見えるように）
+def _pl(t): return re.sub(r'<[^>]+>', '', str(t)).strip()
+_its = [it for gr in S['groups'] for it in gr['items'] if len(it) > 3 and _pl(it[2])]
+_its = [it for it in _its if it[3] == 'k'] + [it for it in _its if it[3] != 'k']
+_ex = ''
+for it in _its:
+    piece = f"{_pl(it[1])}＝{_pl(it[2])}"
+    if len(_ex) + len(piece) > 95: break
+    _ex += ('、' if _ex else '') + piece
+desc = S.get('pdesc', f'{full}{_alias}の{NM}の意味を画像つきで一覧に。' + (_ex + 'など。' if _ex else '') + '判別ツールで使える濃厚示唆もまとめています。')
 gallery = SCR.block(S, short, '', only_inline=False, link=False, hid='gallery')
 # 文字の一覧（濃厚系のボタン群をそのまま表に）
 rows = ''

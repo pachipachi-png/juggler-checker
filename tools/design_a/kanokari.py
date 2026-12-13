@@ -37,7 +37,7 @@ m = dict(
                        ('https://images.1geki.jp/machines/slot/l_kanokari/l_kanokari_ekishou93.png?f=webp', 'チャンスC', '次回かのかりボーナスのチャンス', 'm', None)],
              'inline': True}],
  'copytext': '©宮島礼吏／講談社　©宮島礼吏・講談社／「彼女、お借りします」製作委員会　©宮島礼吏・講談社／「彼女、お借りします」製作委員会2022',
- 'page': True,
+ 'page': True, 'ptitle': 'かのかり アイキャッチ（チャンスA・B・C）の意味・設定示唆一覧（画像つき）| 設定示唆くん',
  'lead': 'ボーナス終了画面の枠は、赤＝2以上・紫＝4以上・銀＝5以上・金＝6が濃厚（上の判別ボタンで押せます）。ここではアイキャッチ（次回ボーナスの示唆）の画像を載せています。'},
   hintlink=('https://nana-press.com/kaiseki/machine/1221/38778/', '終了画面・キャラ紹介の画像（ななプレス）'),
   checktitle='終了画面・cm・枚数・ボイス・キャラ紹介',

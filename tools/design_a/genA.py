@@ -124,6 +124,26 @@ if XG: ctap += f'''<button type="button" data-add="{XG['id']}" data-n="100">{XG.
 crate += ''.join(f'''<span>{x['btn']} <b id="liveX{j}">―</b><small id="liveX{j}Note"></small></span>''' for j, x in enumerate(X))
 cellcols = 2 if (BG or C or X) else (3 if B else 2)
 tapcols = 3 if (BG or C or X) else (4 if B else 3)
+# 要点（AI・検索向けに設定差と濃厚示唆を文章で。データから自動で作る）
+import re as _re
+def _plain(t): return _re.sub(r'<[^>]+>', '', t).replace('　', '')
+def _fmt(v, d): return f'{v:.{d}f}'
+def _span(x, d):
+    a, b = x['spec'][0], x['spec'][-1]
+    r = max(a, b) / min(a, b)
+    return f"{_plain(x['label'])}は設定{SETS[0]}の1/{_fmt(a, d)}から設定{SETS[-1]}の1/{_fmt(b, d)}（約{r:.2f}倍）"
+_parts = [_span(A, decA)] + ([_span(B, decB)] if B else []) + ([_span(C, decC)] if C else []) + [_span(x, x.get('dec', 1)) for x in X]
+def _tag(tg):
+    t = _plain(tg)
+    if t.endswith('↑'): return '設定' + t[:-1] + '以上濃厚'
+    if '否定' in t or '?' in t: return t
+    if t == '偶数': return '偶数設定濃厚'
+    if t.isdigit(): return '設定' + t + '濃厚'
+    return t + '濃厚'
+_hint = '／'.join(_plain(g) + '：' + '、'.join(_plain(lb) + '＝' + _tag(tg) for lb, al, nm, tg in items) for g, cols, items in m.get('checks', []))
+_nos = '・'.join(str(x) for x in range(1, 7) if x not in SETS)
+facts_txt = f"{m['full']}（{m['maker']}）の設定差：" + '、'.join(_parts) + f"。機械割は{m['payout'][0]:.1f}%（設定{SETS[0]}）〜{m['payout'][-1]:.1f}%（設定{SETS[-1]}）。" + (f"濃厚の示唆は{_hint}。" if _hint else '設定示唆はまだ公表されていません。') + (f"設定{_nos}はありません。" if _nos else '')
+facts_html = '<section class="facts" aria-label="設定差の要点"><p>' + facts_txt + '</p></section>'
 newtag_html = f'''    <span class="new" style="font-weight:800;">{m['newtag']}</span>\n''' if m.get('newtag') else ''
 img_html = f'''<img src="{m['img'][0]}" width="140" height="{round(140*397/260)}" alt="{m['img'][2]}">''' if m.get('img') else ''
 warn_html = f'''<p class="warn">{m['warn']}</p>''' if m.get('warn') else ''
@@ -188,6 +208,8 @@ html = f'''<!DOCTYPE html>
   .lead{{margin:0 16px;padding:12px 14px;background:#1b1a17;border-top:3px solid var(--amber);font-size:13.5px;}}
   .lead b.h{{display:block;color:var(--amber);font-size:15.5px;font-weight:800;margin-bottom:2px;}}
   .lead p{{margin:0;}}
+  .facts{{margin:0 0 10px;padding:0;font-size:12px;line-height:1.7;color:var(--muted);}}
+  .facts p{{margin:0;}}
   .scrjump{{display:block;margin-top:10px;padding:9px 10px;border:1px solid var(--amber);border-radius:4px;color:var(--amber);font-weight:700;font-size:13.5px;text-decoration:none;text-align:center;}}
   .lead .warn{{margin-top:8px;padding-top:8px;border-top:1px dashed #3a3730;font-size:12px;color:var(--muted);}}
   .jump{{display:flex;gap:0;margin:14px 16px 0;border:1px solid var(--line);}}
@@ -387,6 +409,7 @@ html = f'''<!DOCTYPE html>
 
 <section id="gousei">
   <div class="sh"><h2>設定差・機械割</h2></div>
+  {facts_html}
   <table class="t">
     <thead><tr><th>設定</th><th>{A['label']}</th>{th_b}<th>機械割</th></tr></thead>
     <tbody>

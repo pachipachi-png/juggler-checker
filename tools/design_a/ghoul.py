@@ -69,7 +69,7 @@ m = dict(
                        ('https://images.1geki.jp/machines/slot/l_tokyoghoul/l_tokyoghoul_ekishou106.png?f=webp', '喰種化（黒背景）神代利世', '連続演出の復活濃厚', 'm', None)],
              'inline': False}],
  'copyimg': 'https://images.1geki.jp/images/kimg2/l_tokyoghoul_copyright00.webp',
- 'page': True,
+ 'page': True, 'alias': '東京グール',
  'lead': 'AT終了画面は、神代利世＝設定1否定、金枠の金木研＆霧嶋董香＝4以上、虹枠のあんていく全員集合＝6が濃厚。アイキャッチの画像も載せています。'},
   hintlink=('https://1geki.jp/slot/l_tokyoghoul/0/', '終了画面・カードの画像（1geki）'),
   checktitle='終了画面・トロフィー・カード・招待状',
