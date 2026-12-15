@@ -237,14 +237,23 @@
 
 <section id="optionalCard">
   <div id="hints">
-    <div class="sh"><h2>示唆</h2><small>まだ未公表</small></div>
-    <div id="floorGroup"></div>
-    <p class="floor" id="floorNow" style="font-size:13px;color:var(--text);">MB中のボイスに設定示唆があるとされていますが、導入前の時点で中身はまだ公表されていません。分かりしだい押せるボタンを足します。</p>
+    <div class="sh"><h2>見えたら押す</h2><small>「〇以上濃厚」だけ計算に使う</small></div>
+    <div id="floorGroup">
+        <p class="sub">サミートロフィー（ボーナス終了後）</p>
+        <div class="tiles" style="grid-template-columns:repeat(5,minmax(0,1fr));">
+          <label class="tile"><input type="checkbox" data-allow="2,3,4,5,6" data-name="サミートロフィー 銅"><span class="tn">銅</span><span class="tv">2↑</span></label>
+          <label class="tile"><input type="checkbox" data-allow="3,4,5,6" data-name="サミートロフィー 銀"><span class="tn">銀</span><span class="tv">3↑</span></label>
+          <label class="tile"><input type="checkbox" data-allow="4,5,6" data-name="サミートロフィー 金"><span class="tn">金</span><span class="tv">4↑</span></label>
+          <label class="tile"><input type="checkbox" data-allow="5,6" data-name="サミートロフィー キリン柄"><span class="tn">キリン柄</span><span class="tv">5↑</span></label>
+          <label class="tile"><input type="checkbox" data-allow="6" data-name="サミートロフィー 虹"><span class="tn">虹</span><span class="tv">6</span></label>
+        </div>
+    </div>
+    <p class="floor" id="floorNow">絞り込み：なし</p>
     <ul class="refs">
-        <li>サミートロフィー（ボーナス終了後）：銅＝2以上・銀＝3以上・金＝4以上・キリン柄＝5以上・虹＝6とちょんぼりすたが掲載（12/10時点で1サイトのみ）。2サイト目で確認できたらボタンにします</li>
         <li>ボーナス後のサブ液晶タッチボイス：奇数設定の期待度アップ・偶数設定の期待度アップ、ARTストック1個以上・2個以上の示唆があるとちょんぼりすたが掲載（12/10時点）。濃厚ではないので計算には使いません</li>
         <li>ART最上階（赤）はボーナス濃厚、60階（オレンジ）はボーナス期待度約50%で、設定の示唆ではありません</li>
     </ul>
+    <a class="outlink ref-out" data-sec="settei" href="https://chonborista.com/slot/sammy-slot/270149/" target="_blank" rel="noopener">サミートロフィーの一覧（ちょんぼりすた） ↗</a>
   </div>
   <details style="margin-top:16px;">
     <summary>期待差枚の計算条件</summary>
@@ -256,7 +265,7 @@
   </details>
 </section>
 
-<div class="memo"><span class="dot">運営メモ 11/24</span><p>導入前なので、数字は解析サイトの公表値です（ちょんぼりすた・ななプレスで一致）。機械割は通常の値で、完全攻略時は約1.5%上がります（99.4〜110.8%）。MB中のボイスの示唆と小役確率は導入後に足します。</p></div>
+<div class="memo"><span class="dot">運営メモ 12/16</span><p>サミートロフィー（銅2以上〜虹6）がちょんぼりすた・スロベースで一致したのでボタンにしました。MB中のボイスの示唆はまだ中身が出ていません。数字はちょんぼりすた・ななプレスで一致。機械割は通常の値で、完全攻略時は約1.5%上がります（99.4〜110.8%）。</p></div>
 
 <section id="know">
   <div class="sh"><h2>先に知っておくこと</h2></div>
@@ -271,7 +280,7 @@
 
 <section id="gousei">
   <div class="sh"><h2>設定差・機械割</h2></div>
-  <section class="facts" aria-label="設定差の要点"><p>スマスロ 快盗天使ツインエンジェル2（サミー）の設定差：BIGは設定1の1/273.1から設定6の1/243.6（約1.12倍）、MBは設定1の1/448.9から設定6の1/331.0（約1.36倍）。機械割は97.9%（設定1）〜109.0%（設定6）。設定示唆はまだ公表されていません。</p></section>
+  <section class="facts" aria-label="設定差の要点"><p>スマスロ 快盗天使ツインエンジェル2（サミー）の設定差：BIGは設定1の1/273.1から設定6の1/243.6（約1.12倍）、MBは設定1の1/448.9から設定6の1/331.0（約1.36倍）。機械割は97.9%（設定1）〜109.0%（設定6）。濃厚の示唆はサミートロフィー（ボーナス終了後）：銅＝設定2以上濃厚、銀＝設定3以上濃厚、金＝設定4以上濃厚、キリン柄＝設定5以上濃厚、虹＝設定6濃厚。</p></section>
   <table class="t">
     <thead><tr><th>設定</th><th>BIG</th><th>MB</th><th>機械割</th></tr></thead>
     <tbody>
@@ -350,7 +359,7 @@
 <script>
 const SETS = [1, 2, 3, 4, 5, 6], N = SETS.length, HI = SETS.map(s => s >= 4);
 const DEC_A = 1, DEC_B = 1, DEC_C = 1, B_G = null;
-const HAS_B = true, HAS_C = false, HAS_CHECKS = false;
+const HAS_B = true, HAS_C = false, HAS_CHECKS = true;
 const XDEF = [];
 const XG = null;
 const PDEF = [];
@@ -530,11 +539,11 @@ document.querySelectorAll('a.ref-out').forEach(a => a.addEventListener('click', 
 </script>
 <script src="../share.js"></script>
 <script>
-SettiShare.init({"key": "twinangel2", "name": "スマスロ 快盗天使ツインエンジェル2", "tags": "#ツインエンジェル #設定示唆くん", "boxes": [{"id": "main", "btn": "calcBtn", "wrap": "pieWrap", "legend": "legend", "after": "evOutput", "label": "判別", "title": "判別結果をシェア", "xLabel": "𝕏でシェア", "fields": [{"id": "totalG", "q": "g", "label": "総回転", "unit": "G"}, {"id": "bbCount", "q": "bb", "label": "BIG", "unit": "回", "rateOf": "totalG"}, {"id": "mbCount", "q": "mb", "label": "MB", "unit": "回", "rateOf": "totalG"}]}]});
+SettiShare.init({"key": "twinangel2", "name": "スマスロ 快盗天使ツインエンジェル2", "tags": "#ツインエンジェル #設定示唆くん", "boxes": [{"id": "main", "btn": "calcBtn", "wrap": "pieWrap", "legend": "legend", "after": "evOutput", "label": "判別", "title": "判別結果をシェア", "xLabel": "𝕏でシェア", "fields": [{"id": "totalG", "q": "g", "label": "総回転", "unit": "G"}, {"id": "bbCount", "q": "bb", "label": "BIG", "unit": "回", "rateOf": "totalG"}, {"id": "mbCount", "q": "mb", "label": "MB", "unit": "回", "rateOf": "totalG"}]}], "hints": "#floorGroup input[type=checkbox]"});
 </script>
 <script src="../counter.js"></script>
 <script>
-SettiCounter.init({"key": "twinangel2", "name": "ツインエンジェル2", "g": {"id": "totalG", "label": "総回転数"}, "counts": [{"id": "bbCount", "label": "BIG"}, {"id": "mbCount", "label": "MB", "optional": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "総回転・BIG・MBはデータカウンターの数字（ART中のゲーム数は含めない）。"});
+SettiCounter.init({"key": "twinangel2", "name": "ツインエンジェル2", "g": {"id": "totalG", "label": "総回転数"}, "counts": [{"id": "bbCount", "label": "BIG"}, {"id": "mbCount", "label": "MB", "optional": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "総回転・BIG・MBはデータカウンターの数字（ART中のゲーム数は含めない）。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "トロフィー", "short": "示唆", "optional": true}});
 </script>
 </body>
 </html>
