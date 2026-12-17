@@ -41,6 +41,14 @@
   .lead{margin:0 16px;padding:12px 14px;background:#1b1a17;border-top:3px solid var(--amber);font-size:13.5px;}
   .lead b.h{display:block;color:var(--amber);font-size:15.5px;font-weight:800;margin-bottom:2px;}
   .lead p{margin:0;}
+  .pcats{margin:4px 0 10px;}
+  .pcrow{display:grid;grid-template-columns:minmax(0,1fr) 72px 64px;gap:8px;align-items:center;margin:0 0 6px;}
+  .pcrow label{margin:0;font-size:13px;line-height:1.35;}
+  .pcrow input{width:100%;background:var(--led-bg);border:1px solid var(--amber-dim);color:var(--amber);font-family:'DotGothic16',monospace;font-size:20px;text-align:right;padding:6px 8px;border-radius:3px;}
+  .pcrow input::placeholder{color:#5a4316;}
+  .pcrow button{height:40px;background:#26262a;color:var(--text);border:1px solid #3a3a3e;border-radius:4px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;}
+  .pcrow button:active{background:#34343a;}
+  .pcrow label{color:var(--text);}
   .ptog{display:flex;gap:8px;align-items:center;margin:8px 2px 0;font-size:13px;color:var(--muted);}
   .ptog input{width:18px;height:18px;margin:0;}
   .facts{margin:0 0 10px;padding:0;font-size:12px;line-height:1.7;color:var(--muted);}
@@ -487,6 +495,10 @@ function livePct(){
   });
 }
 pEls.flat().forEach(el => el.addEventListener('input', livePct));
+// 種類ごとの欄を手で直した時は、合計と「そのうち」を種類の合計に合わせる
+PDEF.forEach((q, j) => { const cs = [...document.querySelectorAll('.pcat' + j)]; if(!cs.length) return;
+  cs.forEach(el => el.addEventListener('change', () => { let n = 0, k = 0; cs.forEach(c => { const v = num(c), kd = c.dataset.kind; if(kd === 'n' || kd === 'k') n += v; if(kd === 'k') k += v; }); pEls[j][0].value = n || ''; pEls[j][1].value = k || ''; pEls[j][1].dispatchEvent(new Event('input', { bubbles: true })); }));
+});
 setTimeout(livePct, 0);
 function nearLabel(r, arr){
   if(r >= Math.max(...arr)) return `設定${SETS[0]}より重い`;
@@ -511,6 +523,7 @@ document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click',
   const step = b.dataset.add.split(',').map(id => { const el = $(id), before = el.value; el.value = num(el) + Number(b.dataset.n); return [el, before]; });
   undo.push(step); if(undo.length > 50) undo.shift();
   step.forEach(([el]) => el.dispatchEvent(new Event('input', { bubbles: true })));
+  if(b.dataset.check){ const c = [...document.querySelectorAll('#floorGroup input[type=checkbox]')].find(x => x.dataset.name === b.dataset.check); if(c && !c.checked) c.click(); }
 }));
 $('undoBtn').addEventListener('click', () => {
   const u = undo.pop(); if(!u) return;

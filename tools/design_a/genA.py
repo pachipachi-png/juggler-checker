@@ -38,15 +38,18 @@ def _pblock():
   </div>
 '''
             continue
-        if q.get('cats'):  # 種類ごとに数える（例：男・女・景之 弱/中/強）。タップで種類と合計（と「そのうち」）に同時に足す
-            cols = q.get('catcols', 3)
-            cells = ''.join(f'''<div><label for="{c[0]}">{c[1]}</label><input type="number" id="{c[0]}" class="pcat{j}" data-k="{1 if c[2] else 0}" inputmode="numeric" placeholder="-"></div>''' for c in q['cats'])
-            taps = ''.join(f'''<button type="button" data-add="{c[0]},{q['n']['id']}{(',' + q['k']['id']) if c[2] else ''}" data-n="1">{c[1]} +1</button>''' for c in q['cats'])
+        if q.get('cats'):  # 種類ごとに数える。1行＝名前・回数・+1。kind: 'n'＝合計に足す、'k'＝合計と「そのうち」に足す、'x'＝どちらにも足さない（4つ目に示唆のdata-nameがあれば、押すとそのボタンにもチェック）
+            def _kind(c): return c[2] if isinstance(c[2], str) else ('k' if c[2] else 'n')
+            rows = ''
+            for c in q['cats']:
+                kd = _kind(c)
+                adds = c[0] + ((',' + q['n']['id']) if kd in ('n', 'k') else '') + ((',' + q['k']['id']) if kd == 'k' else '')
+                chk = f' data-check="{c[3]}"' if len(c) > 3 and c[3] else ''
+                rows += f'''<div class="pcrow"><label for="{c[0]}">{c[1]}</label><input type="number" id="{c[0]}" class="pcat{j}" data-kind="{kd}" inputmode="numeric" placeholder="-"><button type="button" data-add="{adds}" data-n="1"{chk}>+1</button></div>'''
             h += f'''  <div class="pcard">
     <p class="pt">{q['title']}</p>
     <p class="pr">{q['rule']}</p>
-    <div class="cells" style="grid-template-columns:repeat({cols},minmax(0,1fr));">{cells}</div>
-    <div class="taps" style="grid-template-columns:repeat({cols},minmax(0,1fr));">{taps}</div>
+    <div class="pcats">{rows}</div>
     <div class="cells" style="grid-template-columns:repeat(2,minmax(0,1fr));">
       <div><label for="{q['n']['id']}">{q['n']['label']}</label><input type="number" id="{q['n']['id']}" inputmode="numeric" placeholder="-"></div>
       <div><label for="{q['k']['id']}">{q['k']['label']}</label><input type="number" id="{q['k']['id']}" inputmode="numeric" placeholder="-"></div>
@@ -228,6 +231,14 @@ html = f'''<!DOCTYPE html>
   .lead{{margin:0 16px;padding:12px 14px;background:#1b1a17;border-top:3px solid var(--amber);font-size:13.5px;}}
   .lead b.h{{display:block;color:var(--amber);font-size:15.5px;font-weight:800;margin-bottom:2px;}}
   .lead p{{margin:0;}}
+  .pcats{{margin:4px 0 10px;}}
+  .pcrow{{display:grid;grid-template-columns:minmax(0,1fr) 72px 64px;gap:8px;align-items:center;margin:0 0 6px;}}
+  .pcrow label{{margin:0;font-size:13px;line-height:1.35;}}
+  .pcrow input{{width:100%;background:var(--led-bg);border:1px solid var(--amber-dim);color:var(--amber);font-family:'DotGothic16',monospace;font-size:20px;text-align:right;padding:6px 8px;border-radius:3px;}}
+  .pcrow input::placeholder{{color:#5a4316;}}
+  .pcrow button{{height:40px;background:#26262a;color:var(--text);border:1px solid #3a3a3e;border-radius:4px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;}}
+  .pcrow button:active{{background:#34343a;}}
+  .pcrow label{{color:var(--text);}}
   .ptog{{display:flex;gap:8px;align-items:center;margin:8px 2px 0;font-size:13px;color:var(--muted);}}
   .ptog input{{width:18px;height:18px;margin:0;}}
   .facts{{margin:0 0 10px;padding:0;font-size:12px;line-height:1.7;color:var(--muted);}}
@@ -515,7 +526,7 @@ function livePct(){{
 pEls.flat().forEach(el => el.addEventListener('input', livePct));
 // 種類ごとの欄を手で直した時は、合計と「そのうち」を種類の合計に合わせる
 PDEF.forEach((q, j) => {{ const cs = [...document.querySelectorAll('.pcat' + j)]; if(!cs.length) return;
-  cs.forEach(el => el.addEventListener('change', () => {{ let n = 0, k = 0; cs.forEach(c => {{ const v = num(c); n += v; if(c.dataset.k === '1') k += v; }}); pEls[j][0].value = n || ''; pEls[j][1].value = k || ''; pEls[j][1].dispatchEvent(new Event('input', {{ bubbles: true }})); }}));
+  cs.forEach(el => el.addEventListener('change', () => {{ let n = 0, k = 0; cs.forEach(c => {{ const v = num(c), kd = c.dataset.kind; if(kd === 'n' || kd === 'k') n += v; if(kd === 'k') k += v; }}); pEls[j][0].value = n || ''; pEls[j][1].value = k || ''; pEls[j][1].dispatchEvent(new Event('input', {{ bubbles: true }})); }}));
 }});
 setTimeout(livePct, 0);
 function nearLabel(r, arr){{
@@ -541,6 +552,7 @@ document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click',
   const step = b.dataset.add.split(',').map(id => {{ const el = $(id), before = el.value; el.value = num(el) + Number(b.dataset.n); return [el, before]; }});
   undo.push(step); if(undo.length > 50) undo.shift();
   step.forEach(([el]) => el.dispatchEvent(new Event('input', {{ bubbles: true }})));
+  if(b.dataset.check){{ const c = [...document.querySelectorAll('#floorGroup input[type=checkbox]')].find(x => x.dataset.name === b.dataset.check); if(c && !c.checked) c.click(); }}
 }}));
 $('undoBtn').addEventListener('click', () => {{
   const u = undo.pop(); if(!u) return;

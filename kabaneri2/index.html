@@ -41,6 +41,14 @@
   .lead{margin:0 16px;padding:12px 14px;background:#1b1a17;border-top:3px solid var(--amber);font-size:13.5px;}
   .lead b.h{display:block;color:var(--amber);font-size:15.5px;font-weight:800;margin-bottom:2px;}
   .lead p{margin:0;}
+  .pcats{margin:4px 0 10px;}
+  .pcrow{display:grid;grid-template-columns:minmax(0,1fr) 72px 64px;gap:8px;align-items:center;margin:0 0 6px;}
+  .pcrow label{margin:0;font-size:13px;line-height:1.35;}
+  .pcrow input{width:100%;background:var(--led-bg);border:1px solid var(--amber-dim);color:var(--amber);font-family:'DotGothic16',monospace;font-size:20px;text-align:right;padding:6px 8px;border-radius:3px;}
+  .pcrow input::placeholder{color:#5a4316;}
+  .pcrow button{height:40px;background:#26262a;color:var(--text);border:1px solid #3a3a3e;border-radius:4px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;}
+  .pcrow button:active{background:#34343a;}
+  .pcrow label{color:var(--text);}
   .ptog{display:flex;gap:8px;align-items:center;margin:8px 2px 0;font-size:13px;color:var(--muted);}
   .ptog input{width:18px;height:18px;margin:0;}
   .facts{margin:0 0 10px;padding:0;font-size:12px;line-height:1.7;color:var(--muted);}
@@ -240,14 +248,11 @@
   </div>
   <div class="pcard">
     <p class="pt">キャラ紹介の男女比</p>
-    <p class="pr">カバネリボーナス中のキャラ紹介で、女性（無名・菖蒲・鰍＆侑那）か男性（生駒・来栖・景之）が出たら「キャラ紹介」。女性だったら「女性」も押す。美馬は数えず、下の示唆で押す。</p>
+    <p class="pr">カバネリボーナス中のキャラ紹介で出たキャラの行の「+1」を押す。美馬は押すと示唆のボタンにもチェックが入ります（男女の割合には入れません）。</p>
+    <div class="pcats"><div class="pcrow"><label for="cMan">男（生駒・来栖・景之）</label><input type="number" id="cMan" class="pcat1" data-kind="n" inputmode="numeric" placeholder="-"><button type="button" data-add="cMan,charaN" data-n="1">+1</button></div><div class="pcrow"><label for="cWoman">女（無名・菖蒲・鰍＆侑那）</label><input type="number" id="cWoman" class="pcat1" data-kind="k" inputmode="numeric" placeholder="-"><button type="button" data-add="cWoman,charaN,charaF" data-n="1">+1</button></div><div class="pcrow"><label for="cMima">美馬（4以上）</label><input type="number" id="cMima" class="pcat1" data-kind="x" inputmode="numeric" placeholder="-"><button type="button" data-add="cMima" data-n="1" data-check="美馬">+1</button></div></div>
     <div class="cells" style="grid-template-columns:repeat(2,minmax(0,1fr));">
       <div><label for="charaN">キャラ紹介（男女）</label><input type="number" id="charaN" inputmode="numeric" placeholder="-"></div>
       <div><label for="charaF">そのうち女性</label><input type="number" id="charaF" inputmode="numeric" placeholder="-"></div>
-    </div>
-    <div class="taps" style="grid-template-columns:repeat(2,minmax(0,1fr));">
-      <button type="button" data-add="charaN" data-n="1">キャラ紹介 +1</button>
-      <button type="button" data-add="charaF" data-n="1">女性 +1</button>
     </div>
     <div class="rates dot"><span>女性キャラ <b id="liveP1">―</b><small id="livePNote1"></small></span></div>
   </div>
@@ -266,9 +271,8 @@
   </div>
   <div class="pcard">
     <p class="pt">逆押しサンド目のボイス（景之の割合）</p>
-    <p class="pr">カバネリボーナス中の逆押しカットインで目押しに成功し、ボイスが出たら、その種類のボタンを押す（合計と景之は自動で増える）。景之は「なぜ言わなかった」＝弱、「ヒトか、カバネか」＝中、「今年は最後かな」＝強。男・女はランプ（男＝下・女＝上）でも分かる。無名の設定2以上ボイスとボイスなしは数えず、下の示唆のボタンで押す。</p>
-    <div class="cells" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div><label for="vMan">男</label><input type="number" id="vMan" class="pcat3" data-k="0" inputmode="numeric" placeholder="-"></div><div><label for="vWoman">女</label><input type="number" id="vWoman" class="pcat3" data-k="0" inputmode="numeric" placeholder="-"></div><div><label for="vKgW">景之（弱）</label><input type="number" id="vKgW" class="pcat3" data-k="1" inputmode="numeric" placeholder="-"></div><div><label for="vKgM">景之（中）</label><input type="number" id="vKgM" class="pcat3" data-k="1" inputmode="numeric" placeholder="-"></div><div><label for="vKgS">景之（強）</label><input type="number" id="vKgS" class="pcat3" data-k="1" inputmode="numeric" placeholder="-"></div></div>
-    <div class="taps" style="grid-template-columns:repeat(3,minmax(0,1fr));"><button type="button" data-add="vMan,voiceN" data-n="1">男 +1</button><button type="button" data-add="vWoman,voiceN" data-n="1">女 +1</button><button type="button" data-add="vKgW,voiceN,voiceK" data-n="1">景之（弱） +1</button><button type="button" data-add="vKgM,voiceN,voiceK" data-n="1">景之（中） +1</button><button type="button" data-add="vKgS,voiceN,voiceK" data-n="1">景之（強） +1</button></div>
+    <p class="pr">カバネリボーナス中の逆押しカットインで目押しに成功したら、出たボイスの行の「+1」を押す。男・女はランプ（男＝下・女＝上）でも分かる。無名とボイスなしは押すと示唆のボタンにもチェックが入ります（割合の計算には入れません）。</p>
+    <div class="pcats"><div class="pcrow"><label for="vMan">男</label><input type="number" id="vMan" class="pcat3" data-kind="n" inputmode="numeric" placeholder="-"><button type="button" data-add="vMan,voiceN" data-n="1">+1</button></div><div class="pcrow"><label for="vWoman">女</label><input type="number" id="vWoman" class="pcat3" data-kind="n" inputmode="numeric" placeholder="-"><button type="button" data-add="vWoman,voiceN" data-n="1">+1</button></div><div class="pcrow"><label for="vKgW">景之「なぜ言わなかった…」（弱）</label><input type="number" id="vKgW" class="pcat3" data-kind="k" inputmode="numeric" placeholder="-"><button type="button" data-add="vKgW,voiceN,voiceK" data-n="1">+1</button></div><div class="pcrow"><label for="vKgM">景之「ヒトか、カバネか」（中）</label><input type="number" id="vKgM" class="pcat3" data-kind="k" inputmode="numeric" placeholder="-"><button type="button" data-add="vKgM,voiceN,voiceK" data-n="1">+1</button></div><div class="pcrow"><label for="vKgS">景之「今年は最後かな」（強）</label><input type="number" id="vKgS" class="pcat3" data-kind="k" inputmode="numeric" placeholder="-"><button type="button" data-add="vKgS,voiceN,voiceK" data-n="1">+1</button></div><div class="pcrow"><label for="vMumei">無名「普通じゃないね」（2以上）</label><input type="number" id="vMumei" class="pcat3" data-kind="x" inputmode="numeric" placeholder="-"><button type="button" data-add="vMumei" data-n="1" data-check="無名の特殊ボイス">+1</button></div><div class="pcrow"><label for="vNone">ボイスなし（5以上）</label><input type="number" id="vNone" class="pcat3" data-kind="x" inputmode="numeric" placeholder="-"><button type="button" data-add="vNone" data-n="1" data-check="ボイスなし">+1</button></div></div>
     <div class="cells" style="grid-template-columns:repeat(2,minmax(0,1fr));">
       <div><label for="voiceN">ボイス合計</label><input type="number" id="voiceN" inputmode="numeric" placeholder="-"></div>
       <div><label for="voiceK">そのうち景之</label><input type="number" id="voiceK" inputmode="numeric" placeholder="-"></div>
@@ -445,6 +449,7 @@
   <div class="sh"><h2>カバネリ海門決戦の設定判別の考え方と数えるコツ</h2></div>
     <h3>初当り・下段ベル・キャラ紹介</h3>
     <p>スマスロ 甲鉄城のカバネリ 海門決戦のボーナス初当りは、設定1が1/254.2、設定6が1/195.1で約1.3倍の差があり、設定3（1/239.6）と設定4（1/214.0）の間で大きく変わります。ベルが下段にそろう下段ベルは設定1が1/121.1、設定6が1/99.1（約1.2倍）で、出現が多いので数えるほど効いてきます。カバネリボーナス中のキャラ紹介は、偶数設定ほど女性キャラが多く出る作りです。</p>
+    <details class="guide-more"><style>.guide-more>summary{list-style:none;cursor:pointer;display:block;margin:4px 0 2px;padding:9px 0;text-align:center;font-size:13.5px;font-weight:700;color:var(--teal);border:1px solid var(--line);border-radius:8px;}.guide-more>summary::-webkit-details-marker{display:none;}.guide-more .gm-c{display:none;}.guide-more[open]>summary .gm-o{display:none;}.guide-more[open]>summary .gm-c{display:inline;}.guide-more[open]>summary{margin-top:12px;}details.guide-more>summary::before,details.guide-more[open]>summary::before{content:none;}</style><summary><span class="gm-o">続きを読む ▼</span><span class="gm-c">閉じる ▲</span></summary>
     <h3>3000Gでどれくらい差が出る？</h3>
     <p>通常時を3000G回したときのボーナス初当りの平均は、設定1で約11.8回、設定6で約15.4回です。このツールと同じ計算で、設定6の台を打ったときに「設定4以上の合計が80％以上」になる割合をシミュレーションすると、ボーナス初当りだけでは3000Gで約10％でした。下段ベルとキャラ紹介の男女比を足すと、3000Gで約29％、5000Gで約47％、8000Gで約66％まで上がります（裏景之STと周期は入れていない値です）。設定1の台で同じ結果になってしまう割合は1％前後です。</p>
     <h3>裏景之STと周期</h3>
@@ -453,6 +458,7 @@
     <p>サミートロフィーは銅＝2以上〜虹＝6、ST終了画面の無名＆菖蒲（水着）は6、通常時のおみくじは小吉＝2以上、中吉＝4以上、大吉＝6が濃厚です。来栖の刀は設定2・3否定、無名のけん玉は設定1・3否定。キャラ紹介の美馬は4以上、カバネリアタックの上乗せ表示+44は4以上、+55は5以上、+66は6が濃厚です。見えたら押して計算し直してください。</p>
     <h3>数えるときのコツ</h3>
     <p>ボーナス初当りは通常時から当たった最初のボーナス（駿城ボーナス・エピソードボーナス）を1回と数え、ST中のカバネリボーナスは含めません。回転数は通常時だけです。下段ベルは通常時もボーナス・ST中も数え、分母は数えていた間の総回転数にします。設定変更後（朝一）やST駆け抜け後は天井が996Gから596Gに短くなるので、その直後の初当りは軽く出やすい点に注意してください。</p>
+    </details>
 </section>
 
 <section id="specCard">
@@ -532,7 +538,7 @@ function livePct(){
 pEls.flat().forEach(el => el.addEventListener('input', livePct));
 // 種類ごとの欄を手で直した時は、合計と「そのうち」を種類の合計に合わせる
 PDEF.forEach((q, j) => { const cs = [...document.querySelectorAll('.pcat' + j)]; if(!cs.length) return;
-  cs.forEach(el => el.addEventListener('change', () => { let n = 0, k = 0; cs.forEach(c => { const v = num(c); n += v; if(c.dataset.k === '1') k += v; }); pEls[j][0].value = n || ''; pEls[j][1].value = k || ''; pEls[j][1].dispatchEvent(new Event('input', { bubbles: true })); }));
+  cs.forEach(el => el.addEventListener('change', () => { let n = 0, k = 0; cs.forEach(c => { const v = num(c), kd = c.dataset.kind; if(kd === 'n' || kd === 'k') n += v; if(kd === 'k') k += v; }); pEls[j][0].value = n || ''; pEls[j][1].value = k || ''; pEls[j][1].dispatchEvent(new Event('input', { bubbles: true })); }));
 });
 setTimeout(livePct, 0);
 function nearLabel(r, arr){
@@ -558,6 +564,7 @@ document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click',
   const step = b.dataset.add.split(',').map(id => { const el = $(id), before = el.value; el.value = num(el) + Number(b.dataset.n); return [el, before]; });
   undo.push(step); if(undo.length > 50) undo.shift();
   step.forEach(([el]) => el.dispatchEvent(new Event('input', { bubbles: true })));
+  if(b.dataset.check){ const c = [...document.querySelectorAll('#floorGroup input[type=checkbox]')].find(x => x.dataset.name === b.dataset.check); if(c && !c.checked) c.click(); }
 }));
 $('undoBtn').addEventListener('click', () => {
   const u = undo.pop(); if(!u) return;
