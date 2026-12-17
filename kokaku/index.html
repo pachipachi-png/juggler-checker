@@ -41,6 +41,8 @@
   .lead{margin:0 16px;padding:12px 14px;background:#1b1a17;border-top:3px solid var(--amber);font-size:13.5px;}
   .lead b.h{display:block;color:var(--amber);font-size:15.5px;font-weight:800;margin-bottom:2px;}
   .lead p{margin:0;}
+  .ptog{display:flex;gap:8px;align-items:center;margin:8px 2px 0;font-size:13px;color:var(--muted);}
+  .ptog input{width:18px;height:18px;margin:0;}
   .facts{margin:0 0 10px;padding:0;font-size:12px;line-height:1.7;color:var(--muted);}
   .facts p{margin:0;}
   .scrjump{display:block;margin-top:10px;padding:9px 10px;border:1px solid var(--amber);border-radius:4px;color:var(--amber);font-weight:700;font-size:13.5px;text-decoration:none;text-align:center;}
@@ -531,7 +533,7 @@ const DEC_A = 1, DEC_B = 1, DEC_C = 1, B_G = null;
 const HAS_B = true, HAS_C = false, HAS_CHECKS = true;
 const XDEF = [{"id": "dirCount", "spec": [10676.6, 9795.3, 7732.7, 6127.5, 5247.7, 4473.0], "dec": 1, "label": "AT直撃（殲滅ZONE白〜紫）", "g": null}];
 const XG = null;
-const PDEF = [{"n": "gN", "k": "gK", "nfrom": false, "spec": [20.0, 20.4, 22.1, 25.1, 27.5, 30.4], "f": 1, "label": "緑CZ成功"}, {"n": "rN", "k": "rK", "nfrom": false, "spec": [55.0, 55.4, 56.7, 58.5, 60.4, 61.7], "f": 1, "label": "赤CZ成功"}, {"n": "bN", "k": "bK", "nfrom": false, "spec": [3.8, 3.8, 4.6, 5.4, 7.5, 9.6], "f": 1, "label": "青CZ成功"}, {"n": "tN", "k": "tK", "nfrom": false, "spec": [30.0, 32.9, 37.5, 41.7, 45.8, 48.3], "f": 1, "label": "タチコマ"}, {"n": "atCount", "k": "sK", "nfrom": true, "spec": [3.3, 4.6, 5.8, 7.1, 8.3, 9.6], "f": 1, "label": "ストック"}, {"n": "vN", "k": "vK", "nfrom": false, "spec": [5.7, 6.1, 6.9, 9.0, 10.1, 10.6], "f": 1, "label": "視覚HACK"}, {"n": "uN", "k": "uK", "nfrom": false, "spec": [12.5, 13.3, 14.2, 15.0, 30.0, 40.0], "f": 1, "label": "裏AT"}];
+const PDEF = [{"n": "gN", "k": "gK", "nfrom": false, "spec": [20.0, 20.4, 22.1, 25.1, 27.5, 30.4], "f": 1, "label": "緑CZ成功", "tog": false}, {"n": "rN", "k": "rK", "nfrom": false, "spec": [55.0, 55.4, 56.7, 58.5, 60.4, 61.7], "f": 1, "label": "赤CZ成功", "tog": false}, {"n": "bN", "k": "bK", "nfrom": false, "spec": [3.8, 3.8, 4.6, 5.4, 7.5, 9.6], "f": 1, "label": "青CZ成功", "tog": false}, {"n": "tN", "k": "tK", "nfrom": false, "spec": [30.0, 32.9, 37.5, 41.7, 45.8, 48.3], "f": 1, "label": "タチコマ", "tog": false}, {"n": "atCount", "k": "sK", "nfrom": true, "spec": [3.3, 4.6, 5.8, 7.1, 8.3, 9.6], "f": 1, "label": "ストック", "tog": false}, {"n": "vN", "k": "vK", "nfrom": false, "spec": [5.7, 6.1, 6.9, 9.0, 10.1, 10.6], "f": 1, "label": "視覚HACK", "tog": false}, {"n": "uN", "k": "uK", "nfrom": false, "spec": [12.5, 13.3, 14.2, 15.0, 30.0, 40.0], "f": 1, "label": "裏AT", "tog": false}];
 const SPEC = { a: [336.3, 332.0, 319.6, 298.7, 285.8, 278.0], b: [238.0, 236.3, 231.7, 220.9, 214.0, 210.1], c: [1, 1, 1, 1, 1, 1], payout: [97.9, 98.7, 100.8, 104.9, 109.3, 112.2] };
 const BET = 3, LABEL_A = "AT初当り", LABEL_B = "CZ", LABEL_C = "";
 const $ = id => document.getElementById(id);
@@ -639,7 +641,7 @@ $('calcBtn').addEventListener('click', () => {
   const g = num(totalG), a = useA ? num(aCount) : 0, useB = HAS_B && bCount.value.trim() !== '', b = useB ? num(bCount) : 0, gb = useB ? num(bG) : 0, useC = HAS_C && cCount.value.trim() !== '', c = useC ? num(cCount) : 0;
   // 「そのうち」だけ先に押した時は、もとの回数も同じ数まで自動で上げる（成功したなら、その回も起きているため）
   PDEF.forEach((q, j) => { const n = num(pEls[j][0]), k = num(pEls[j][1]); if(k > n && !q.nfrom && document.activeElement !== pEls[j][0]){ pEls[j][0].value = String(k); } });
-  const pUse = PDEF.map((q, j) => { const k = num(pEls[j][1]), n = Math.max(num(pEls[j][0]), k); return { n, k, use: n > 0 || k > 0 }; });
+  const pUse = PDEF.map((q, j) => { const k = num(pEls[j][1]), n = Math.max(num(pEls[j][0]), k); const t = $('pTog' + j); return { n, k, use: (n > 0 || k > 0) && (!q.tog || (t && t.checked)) }; });
   const xUse = xEls.map((el, j) => ({ k: num(el), use: el.value.trim() !== '', gg: XDEF[j].g ? num(xgEl) : null }));
   const { allow, names } = currentAllow();
   const needG = useA || useC || xUse.some(x => x.use && x.gg === null) || (useB && !B_G);

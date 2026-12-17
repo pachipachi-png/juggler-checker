@@ -41,6 +41,8 @@
   .lead{margin:0 16px;padding:12px 14px;background:#1b1a17;border-top:3px solid var(--amber);font-size:13.5px;}
   .lead b.h{display:block;color:var(--amber);font-size:15.5px;font-weight:800;margin-bottom:2px;}
   .lead p{margin:0;}
+  .ptog{display:flex;gap:8px;align-items:center;margin:8px 2px 0;font-size:13px;color:var(--muted);}
+  .ptog input{width:18px;height:18px;margin:0;}
   .facts{margin:0 0 10px;padding:0;font-size:12px;line-height:1.7;color:var(--muted);}
   .facts p{margin:0;}
   .scrjump{display:block;margin-top:10px;padding:9px 10px;border:1px solid var(--amber);border-radius:4px;color:var(--amber);font-weight:700;font-size:13.5px;text-decoration:none;text-align:center;}
@@ -488,7 +490,7 @@ const DEC_A = 1, DEC_B = 1, DEC_C = 1, B_G = null;
 const HAS_B = true, HAS_C = true, HAS_CHECKS = true;
 const XDEF = [];
 const XG = null;
-const PDEF = [{"n": "z300n", "k": "z300k", "nfrom": false, "spec": [40.0, 42.1, 42.1, 47.5, 48.8, 50.0], "f": 1, "label": "300G"}, {"n": "bonusEnd", "k": "betKaku", "nfrom": false, "spec": [2.5, 5.0, 5.4, 7.9, 9.6, 10.4], "f": 1, "label": "BET高確"}, {"n": "z450n", "k": "z450k", "nfrom": false, "spec": [18.3, 20.4, 20.8, 25.8, 29.2, 30.4], "f": 1, "label": "450G"}, {"n": "z650n", "k": "z650k", "nfrom": false, "spec": [10.0, 10.4, 10.8, 17.9, 19.2, 23.3], "f": 1, "label": "650G"}, {"n": "serifN", "k": "serifK", "nfrom": false, "spec": [50.0, 57.0, 43.0, 57.5, 42.5, 58.0], "f": 1, "label": "セリフ"}];
+const PDEF = [{"n": "z300n", "k": "z300k", "nfrom": false, "spec": [40.0, 42.1, 42.1, 47.5, 48.8, 50.0], "f": 1, "label": "300G", "tog": false}, {"n": "bonusEnd", "k": "betKaku", "nfrom": false, "spec": [2.5, 5.0, 5.4, 7.9, 9.6, 10.4], "f": 1, "label": "BET高確", "tog": false}, {"n": "z450n", "k": "z450k", "nfrom": false, "spec": [18.3, 20.4, 20.8, 25.8, 29.2, 30.4], "f": 1, "label": "450G", "tog": false}, {"n": "z650n", "k": "z650k", "nfrom": false, "spec": [10.0, 10.4, 10.8, 17.9, 19.2, 23.3], "f": 1, "label": "650G", "tog": false}, {"n": "serifN", "k": "serifK", "nfrom": false, "spec": [50.0, 57.0, 43.0, 57.5, 42.5, 58.0], "f": 1, "label": "セリフ", "tog": false}];
 const SPEC = { a: [319.0, 309.8, 307.1, 266.8, 257.1, 229.7], b: [18.3, 18.3, 18.3, 17.9, 17.3, 16.6], c: [23560, 17029, 14743, 6902, 5663, 4889], payout: [97.9, 98.8, 100.5, 105.9, 109.5, 113.0] };
 const BET = 3, LABEL_A = "初当り", LABEL_B = "上段5枚ベル", LABEL_C = "EP直撃";
 const $ = id => document.getElementById(id);
@@ -596,7 +598,7 @@ $('calcBtn').addEventListener('click', () => {
   const g = num(totalG), a = useA ? num(aCount) : 0, useB = HAS_B && bCount.value.trim() !== '', b = useB ? num(bCount) : 0, gb = useB ? num(bG) : 0, useC = HAS_C && cCount.value.trim() !== '', c = useC ? num(cCount) : 0;
   // 「そのうち」だけ先に押した時は、もとの回数も同じ数まで自動で上げる（成功したなら、その回も起きているため）
   PDEF.forEach((q, j) => { const n = num(pEls[j][0]), k = num(pEls[j][1]); if(k > n && !q.nfrom && document.activeElement !== pEls[j][0]){ pEls[j][0].value = String(k); } });
-  const pUse = PDEF.map((q, j) => { const k = num(pEls[j][1]), n = Math.max(num(pEls[j][0]), k); return { n, k, use: n > 0 || k > 0 }; });
+  const pUse = PDEF.map((q, j) => { const k = num(pEls[j][1]), n = Math.max(num(pEls[j][0]), k); const t = $('pTog' + j); return { n, k, use: (n > 0 || k > 0) && (!q.tog || (t && t.checked)) }; });
   const xUse = xEls.map((el, j) => ({ k: num(el), use: el.value.trim() !== '', gg: XDEF[j].g ? num(xgEl) : null }));
   const { allow, names } = currentAllow();
   const needG = useA || useC || xUse.some(x => x.use && x.gg === null) || (useB && !B_G);

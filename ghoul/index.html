@@ -41,6 +41,8 @@
   .lead{margin:0 16px;padding:12px 14px;background:#1b1a17;border-top:3px solid var(--amber);font-size:13.5px;}
   .lead b.h{display:block;color:var(--amber);font-size:15.5px;font-weight:800;margin-bottom:2px;}
   .lead p{margin:0;}
+  .ptog{display:flex;gap:8px;align-items:center;margin:8px 2px 0;font-size:13px;color:var(--muted);}
+  .ptog input{width:18px;height:18px;margin:0;}
   .facts{margin:0 0 10px;padding:0;font-size:12px;line-height:1.7;color:var(--muted);}
   .facts p{margin:0;}
   .scrjump{display:block;margin-top:10px;padding:9px 10px;border:1px solid var(--amber);border-radius:4px;color:var(--amber);font-weight:700;font-size:13.5px;text-decoration:none;text-align:center;}
@@ -465,7 +467,7 @@ const DEC_A = 1, DEC_B = 1, DEC_C = 1, B_G = "allG";
 const HAS_B = true, HAS_C = true, HAS_CHECKS = true;
 const XDEF = [{"id": "rpDir", "spec": [28460.6, 24453.5, 18093.0, 12019.5, 8615.4, 7036.8], "dec": 1, "label": "リプレイからのAT直撃", "g": null}, {"id": "rizeCount", "spec": [2079.1, 1906.5, 1722.8, 1478.9, 1226.6, 1074.9], "dec": 1, "label": "大喰いの利世", "g": null}, {"id": "ebCount", "spec": [6620.2, 5879.7, 5114.5, 4062.5, 3166.7, 2639.5], "dec": 1, "label": "エピソードB", "g": null}, {"id": "remCount", "spec": [300.5, 295.1, 287.6, 276.7, 262.7, 251.2], "dec": 1, "label": "レミニセンス", "g": null}];
 const XG = null;
-const PDEF = [{"n": "atCount", "k": "urK", "nfrom": true, "spec": [1.1, 1.32, 1.63, 2.19, 2.85, 3.32], "f": 2, "label": "裏AT"}, {"n": "atEnd", "k": "pullBack", "nfrom": false, "spec": [7.81, 7.81, 9.38, 10.94, 12.5, 15.23], "f": 1, "label": "引き戻し"}];
+const PDEF = [{"n": "atCount", "k": "urK", "nfrom": true, "spec": [1.1, 1.32, 1.63, 2.19, 2.85, 3.32], "f": 2, "label": "裏AT", "tog": false}, {"n": "atEnd", "k": "pullBack", "nfrom": false, "spec": [7.81, 7.81, 9.38, 10.94, 12.5, 15.23], "f": 1, "label": "引き戻し", "tog": false}];
 const SPEC = { a: [394.4, 380.5, 357.0, 325.9, 291.2, 261.3], b: [1260.3, 1213.6, 1170.3, 1129.9, 1092.3, 1024.0], c: [28460.6, 24453.5, 18093.0, 12019.5, 8615.4, 7036.8], payout: [97.5, 99.0, 101.6, 105.6, 110.3, 114.9] };
 const BET = 3, LABEL_A = "AT初当り", LABEL_B = "下段リプ", LABEL_C = "AT直撃";
 const $ = id => document.getElementById(id);
@@ -573,7 +575,7 @@ $('calcBtn').addEventListener('click', () => {
   const g = num(totalG), a = useA ? num(aCount) : 0, useB = HAS_B && bCount.value.trim() !== '', b = useB ? num(bCount) : 0, gb = useB ? num(bG) : 0, useC = HAS_C && cCount.value.trim() !== '', c = useC ? num(cCount) : 0;
   // 「そのうち」だけ先に押した時は、もとの回数も同じ数まで自動で上げる（成功したなら、その回も起きているため）
   PDEF.forEach((q, j) => { const n = num(pEls[j][0]), k = num(pEls[j][1]); if(k > n && !q.nfrom && document.activeElement !== pEls[j][0]){ pEls[j][0].value = String(k); } });
-  const pUse = PDEF.map((q, j) => { const k = num(pEls[j][1]), n = Math.max(num(pEls[j][0]), k); return { n, k, use: n > 0 || k > 0 }; });
+  const pUse = PDEF.map((q, j) => { const k = num(pEls[j][1]), n = Math.max(num(pEls[j][0]), k); const t = $('pTog' + j); return { n, k, use: (n > 0 || k > 0) && (!q.tog || (t && t.checked)) }; });
   const xUse = xEls.map((el, j) => ({ k: num(el), use: el.value.trim() !== '', gg: XDEF[j].g ? num(xgEl) : null }));
   const { allow, names } = currentAllow();
   const needG = useA || useC || xUse.some(x => x.use && x.gg === null) || (useB && !B_G);

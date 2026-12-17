@@ -41,6 +41,8 @@
   .lead{margin:0 16px;padding:12px 14px;background:#1b1a17;border-top:3px solid var(--amber);font-size:13.5px;}
   .lead b.h{display:block;color:var(--amber);font-size:15.5px;font-weight:800;margin-bottom:2px;}
   .lead p{margin:0;}
+  .ptog{display:flex;gap:8px;align-items:center;margin:8px 2px 0;font-size:13px;color:var(--muted);}
+  .ptog input{width:18px;height:18px;margin:0;}
   .facts{margin:0 0 10px;padding:0;font-size:12px;line-height:1.7;color:var(--muted);}
   .facts p{margin:0;}
   .scrjump{display:block;margin-top:10px;padding:9px 10px;border:1px solid var(--amber);border-radius:4px;color:var(--amber);font-weight:700;font-size:13.5px;text-decoration:none;text-align:center;}
@@ -443,7 +445,7 @@ const DEC_A = 1, DEC_B = 1, DEC_C = 1, B_G = null;
 const HAS_B = true, HAS_C = true, HAS_CHECKS = true;
 const XDEF = [{"id": "shinon", "spec": [18091.8, 14160.5, 14390.8, 8498.0, 4723.3, 3415.7], "dec": 1, "label": "詩乃モードのAT直撃", "g": null}, {"id": "endCount", "spec": [20177.5, 17579.1, 17586.3, 13784.5, 11459.0, 7077.2], "dec": 1, "label": "確定CZ", "g": null}, {"id": "chanceB", "spec": [1057.0, 993.0, 936.2, 885.6, 840.2, 799.2], "dec": 1, "label": "強チャ目B", "g": null}];
 const XG = null;
-const PDEF = [{"n": "seN", "k": "seK", "nfrom": false, "spec": [6.0, 6.5, 6.6, 7.7, 11.3, 13.1], "f": 1, "label": "セット継続"}, {"n": "czFail", "k": "itemGet", "nfrom": false, "spec": [20.3, 21.1, 21.9, 22.7, 25.0, 30.1], "f": 1, "label": "アイテム獲得"}];
+const PDEF = [{"n": "seN", "k": "seK", "nfrom": false, "spec": [6.0, 6.5, 6.6, 7.7, 11.3, 13.1], "f": 1, "label": "セット継続", "tog": false}, {"n": "czFail", "k": "itemGet", "nfrom": false, "spec": [20.3, 21.1, 21.9, 22.7, 25.0, 30.1], "f": 1, "label": "アイテム獲得", "tog": false}];
 const SPEC = { a: [238.4, 232.3, 232.7, 218.9, 225.2, 191.7], b: [386.2, 364.3, 368.1, 326.8, 340.6, 269.6], c: [18091.8, 14160.5, 14390.8, 8498.0, 4723.3, 3415.7], payout: [97.6, 98.8, 100.2, 105.3, 110.4, 114.9] };
 const BET = 3, LABEL_A = "CZ", LABEL_B = "AT初当り", LABEL_C = "AT直撃";
 const $ = id => document.getElementById(id);
@@ -551,7 +553,7 @@ $('calcBtn').addEventListener('click', () => {
   const g = num(totalG), a = useA ? num(aCount) : 0, useB = HAS_B && bCount.value.trim() !== '', b = useB ? num(bCount) : 0, gb = useB ? num(bG) : 0, useC = HAS_C && cCount.value.trim() !== '', c = useC ? num(cCount) : 0;
   // 「そのうち」だけ先に押した時は、もとの回数も同じ数まで自動で上げる（成功したなら、その回も起きているため）
   PDEF.forEach((q, j) => { const n = num(pEls[j][0]), k = num(pEls[j][1]); if(k > n && !q.nfrom && document.activeElement !== pEls[j][0]){ pEls[j][0].value = String(k); } });
-  const pUse = PDEF.map((q, j) => { const k = num(pEls[j][1]), n = Math.max(num(pEls[j][0]), k); return { n, k, use: n > 0 || k > 0 }; });
+  const pUse = PDEF.map((q, j) => { const k = num(pEls[j][1]), n = Math.max(num(pEls[j][0]), k); const t = $('pTog' + j); return { n, k, use: (n > 0 || k > 0) && (!q.tog || (t && t.checked)) }; });
   const xUse = xEls.map((el, j) => ({ k: num(el), use: el.value.trim() !== '', gg: XDEF[j].g ? num(xgEl) : null }));
   const { allow, names } = currentAllow();
   const needG = useA || useC || xUse.some(x => x.use && x.gg === null) || (useB && !B_G);

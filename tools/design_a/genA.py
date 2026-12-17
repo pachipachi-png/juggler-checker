@@ -50,7 +50,8 @@ def _pblock():
       <button type="button" data-add="{q['k']['id']}" data-n="1">{q['k']['btn']} +1</button>
     </div>
     <div class="rates dot"><span>{q['short']} <b id="liveP{j}">―</b><small id="livePNote{j}"></small></span></div>
-  </div>
+''' + (f'''    <label class="ptog"><input type="checkbox" id="pTog{j}"> {q['toggle']}</label>
+''' if q.get('toggle') else '') + f'''  </div>
 '''
     h += f'''  <p class="hint">{m.get('phint', '')}</p>\n</div>'''
     return h
@@ -209,6 +210,8 @@ html = f'''<!DOCTYPE html>
   .lead{{margin:0 16px;padding:12px 14px;background:#1b1a17;border-top:3px solid var(--amber);font-size:13.5px;}}
   .lead b.h{{display:block;color:var(--amber);font-size:15.5px;font-weight:800;margin-bottom:2px;}}
   .lead p{{margin:0;}}
+  .ptog{{display:flex;gap:8px;align-items:center;margin:8px 2px 0;font-size:13px;color:var(--muted);}}
+  .ptog input{{width:18px;height:18px;margin:0;}}
   .facts{{margin:0 0 10px;padding:0;font-size:12px;line-height:1.7;color:var(--muted);}}
   .facts p{{margin:0;}}
   .scrjump{{display:block;margin-top:10px;padding:9px 10px;border:1px solid var(--amber);border-radius:4px;color:var(--amber);font-weight:700;font-size:13.5px;text-decoration:none;text-align:center;}}
@@ -455,7 +458,7 @@ const DEC_A = {decA}, DEC_B = {decB}, DEC_C = {decC}, B_G = {json.dumps(BG)};
 const HAS_B = {'true' if B else 'false'}, HAS_C = {'true' if C else 'false'}, HAS_CHECKS = {'true' if hasChecks else 'false'};
 const XDEF = {json.dumps([dict(id=x['id'], spec=x['spec'], dec=x.get('dec', 1), label=x['label'], g=x.get('g')) for x in X], ensure_ascii=False)};
 const XG = {json.dumps(XG or None, ensure_ascii=False)};
-const PDEF = {json.dumps([dict(n=q['n'].get('same') or q['n']['id'], k=q['k']['id'], nfrom=bool(q['n'].get('same')), spec=q['spec'], f=q.get('f', 1), label=q['short']) for q in P], ensure_ascii=False)};
+const PDEF = {json.dumps([dict(n=q['n'].get('same') or q['n']['id'], k=q['k']['id'], nfrom=bool(q['n'].get('same')), spec=q['spec'], f=q.get('f', 1), label=q['short'], tog=bool(q.get('toggle'))) for q in P], ensure_ascii=False)};
 const SPEC = {{ a: {json.dumps(A['spec'])}, b: {json.dumps(BB['spec'])}, c: {json.dumps(CC['spec'])}, payout: {json.dumps(m['payout'])} }};
 const BET = 3, LABEL_A = {json.dumps(A['label'], ensure_ascii=False)}, LABEL_B = {json.dumps(BB['label'], ensure_ascii=False)}, LABEL_C = {json.dumps(CC['label'], ensure_ascii=False)};
 const $ = id => document.getElementById(id);
@@ -563,7 +566,7 @@ $('calcBtn').addEventListener('click', () => {{
   const g = num(totalG), a = useA ? num(aCount) : 0, useB = HAS_B && bCount.value.trim() !== '', b = useB ? num(bCount) : 0, gb = useB ? num(bG) : 0, useC = HAS_C && cCount.value.trim() !== '', c = useC ? num(cCount) : 0;
   // 「そのうち」だけ先に押した時は、もとの回数も同じ数まで自動で上げる（成功したなら、その回も起きているため）
   PDEF.forEach((q, j) => {{ const n = num(pEls[j][0]), k = num(pEls[j][1]); if(k > n && !q.nfrom && document.activeElement !== pEls[j][0]){{ pEls[j][0].value = String(k); }} }});
-  const pUse = PDEF.map((q, j) => {{ const k = num(pEls[j][1]), n = Math.max(num(pEls[j][0]), k); return {{ n, k, use: n > 0 || k > 0 }}; }});
+  const pUse = PDEF.map((q, j) => {{ const k = num(pEls[j][1]), n = Math.max(num(pEls[j][0]), k); const t = $('pTog' + j); return {{ n, k, use: (n > 0 || k > 0) && (!q.tog || (t && t.checked)) }}; }});
   const xUse = xEls.map((el, j) => ({{ k: num(el), use: el.value.trim() !== '', gg: XDEF[j].g ? num(xgEl) : null }}));
   const {{ allow, names }} = currentAllow();
   const needG = useA || useC || xUse.some(x => x.use && x.gg === null) || (useB && !B_G);
