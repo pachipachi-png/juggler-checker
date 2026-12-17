@@ -38,6 +38,24 @@ def _pblock():
   </div>
 '''
             continue
+        if q.get('cats'):  # 種類ごとに数える（例：男・女・景之 弱/中/強）。タップで種類と合計（と「そのうち」）に同時に足す
+            cols = q.get('catcols', 3)
+            cells = ''.join(f'''<div><label for="{c[0]}">{c[1]}</label><input type="number" id="{c[0]}" class="pcat{j}" data-k="{1 if c[2] else 0}" inputmode="numeric" placeholder="-"></div>''' for c in q['cats'])
+            taps = ''.join(f'''<button type="button" data-add="{c[0]},{q['n']['id']}{(',' + q['k']['id']) if c[2] else ''}" data-n="1">{c[1]} +1</button>''' for c in q['cats'])
+            h += f'''  <div class="pcard">
+    <p class="pt">{q['title']}</p>
+    <p class="pr">{q['rule']}</p>
+    <div class="cells" style="grid-template-columns:repeat({cols},minmax(0,1fr));">{cells}</div>
+    <div class="taps" style="grid-template-columns:repeat({cols},minmax(0,1fr));">{taps}</div>
+    <div class="cells" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+      <div><label for="{q['n']['id']}">{q['n']['label']}</label><input type="number" id="{q['n']['id']}" inputmode="numeric" placeholder="-"></div>
+      <div><label for="{q['k']['id']}">{q['k']['label']}</label><input type="number" id="{q['k']['id']}" inputmode="numeric" placeholder="-"></div>
+    </div>
+    <div class="rates dot"><span>{q['short']} <b id="liveP{j}">―</b><small id="livePNote{j}"></small></span></div>
+''' + (f'''    <label class="ptog"><input type="checkbox" id="pTog{j}"> {q['toggle']}</label>
+''' if q.get('toggle') else '') + f'''  </div>
+'''
+            continue
         h += f'''  <div class="pcard">
     <p class="pt">{q['title']}</p>
     <p class="pr">{q['rule']}</p>
@@ -495,6 +513,10 @@ function livePct(){{
   }});
 }}
 pEls.flat().forEach(el => el.addEventListener('input', livePct));
+// 種類ごとの欄を手で直した時は、合計と「そのうち」を種類の合計に合わせる
+PDEF.forEach((q, j) => {{ const cs = [...document.querySelectorAll('.pcat' + j)]; if(!cs.length) return;
+  cs.forEach(el => el.addEventListener('change', () => {{ let n = 0, k = 0; cs.forEach(c => {{ const v = num(c); n += v; if(c.dataset.k === '1') k += v; }}); pEls[j][0].value = n || ''; pEls[j][1].value = k || ''; pEls[j][1].dispatchEvent(new Event('input', {{ bubbles: true }})); }}));
+}});
 setTimeout(livePct, 0);
 function nearLabel(r, arr){{
   if(r >= Math.max(...arr)) return `設定${{SETS[0]}}より重い`;
