@@ -21,7 +21,8 @@ def names(S):
     for g in groups(S):
         if g.get('short', g['h']) not in out:
             out.append(g.get('short', g['h']))
-    return '・'.join(out)
+    # 長くなりすぎないよう、4つ以上は先頭3つ＋「など」
+    return '・'.join(out) if len(out) <= 3 else '・'.join(out[:3]) + 'など'
 
 
 def cards(g, short, link=True):
@@ -49,7 +50,8 @@ def block(S, short, page_link='', only_inline=False, link=True, hid='screens'):
     <p class="scrnote">{g.get('note', '')}画像の出典：<a href="{g['src'][0]}" target="_blank" rel="noopener">{g['src'][1]}</a></p>
 '''
     if page_link:
-        more = '・'.join(g.get('short', g['h']) for g in hidden)
+        _hs = [g.get('short', g['h']) for g in hidden]
+        more = '・'.join(_hs) if len(_hs) <= 3 else '・'.join(_hs[:3]) + 'など'
         txt = f'{more}も見る（画像つきの一覧ページ）→' if more else f'{names(S)}だけのページ →'
         out += f'    <a class="scrmore" href="{page_link}">{txt}</a>\n'
     if S.get('copytext'):

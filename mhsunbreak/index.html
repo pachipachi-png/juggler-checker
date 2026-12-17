@@ -190,7 +190,7 @@
 <div class="lead">
   <b class="h">AT初当りに、ブレイクゾーンと直撃を足す。</b>
   <p>AT初当りは設定1と6で1/349.9→1/242.3（約1.44倍）。CZのブレイクゾーンは1/111.4→1/95.8（約1.16倍）と差は小さいが回数が多い。アイルー福引は約2.3倍、猛焔一閃の直撃は約3.8倍の差があり、出たら大きく動く。</p>
-  <a class="scrjump" href="#screens">AT終了画面・アイキャッチの早見表（画像つき）を見る ↓</a>
+  <a class="scrjump" href="#screens">AT終了画面・アイキャッチ・トロフィーなどの早見表（画像つき）を見る ↓</a>
 </div>
 
 <nav class="jump" aria-label="ページ内の目次"><a href="#mainCard">判別</a><a href="#screens">画面</a><a href="#hints">示唆</a><a href="#gousei">設定差</a><a href="#uchikata">打ち方</a><a href="#guide">解説</a></nav>
@@ -268,7 +268,7 @@
         <figure class="scr k-s"><img src="https://images.1geki.jp/machines/slot/l_mh_sun/l_mh_sun_ekishou114.png?f=webp" alt="モンハンサンブレイク AT終了画面 チッチェ＋オトモ2匹（高設定の期待度アップ（強））" loading="lazy" width="280" height="224"><figcaption><span class="sn">チッチェ＋オトモ2匹</span><span class="sm">高設定の期待度アップ（強）</span></figcaption></figure>
     </div>
     <p class="scrnote">AT終了時に出る画面です。画像の出典：<a href="https://1geki.jp/slot/l_mh_sun/6/" target="_blank" rel="noopener">1geki（サンブレイク AT終了画面）</a></p>
-    <a class="scrmore" href="shuryo/">アイキャッチも見る（画像つきの一覧ページ）→</a>
+    <a class="scrmore" href="shuryo/">アイキャッチ・トロフィー・枚数表示なども見る（画像つきの一覧ページ）→</a>
     <img class="scrcopy" src="https://images.1geki.jp/machines/slot/l_mh_sun/l_mh_sun_copyright.png?f=webp" alt="コピーライト表記" loading="lazy">
     <div class="sh"><h2>見えたら押す</h2><small>「〇以上濃厚」だけ計算に使う</small></div>
     <div id="floorGroup">
@@ -326,7 +326,7 @@
   </details>
 </section>
 
-<div class="memo"><span class="dot">運営メモ 11/22</span><p>猛焔一閃（AT直撃）の回数を入れられるようにしました（設定1 1/16281.7→設定6 1/4263.1、約3.8倍）。</p></div>
+<div class="memo"><span class="dot">運営メモ 12/17</span><p>画像つき早見表に、トロフィー・枚数表示・スタンプと、チッチェのセリフ・オトモ潜水艇などの通常時演出を足しました（/mhsunbreak/shuryo/）。11/22：猛焔一閃（AT直撃）の回数を入れられるようにしました（設定1 1/16281.7→設定6 1/4263.1、約3.8倍）。</p></div>
 
 <section id="know">
   <div class="sh"><h2>先に知っておくこと</h2></div>
@@ -624,7 +624,7 @@ SettiShare.init({"key": "mhsunbreak", "name": "スマスロ モンスターハ�
 </script>
 <script src="../counter.js"></script>
 <script>
-SettiCounter.init({"key": "mhsunbreak", "name": "モンハン サンブレイク", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "atCount", "label": "AT初当り"}, {"id": "bzCount", "label": "ブレイクゾーン", "optional": true}, {"id": "mkCount", "label": "猛焔一閃の直撃", "optional": true}, {"id": "moen", "label": "猛焔一閃（AT直撃）", "optional": true}, {"id": "fkCount", "label": "アイルー福引", "optional": true}, {"id": "cycCz", "label": "周期到達でCZ", "optional": true, "group": "周期到達・CZの種類", "rate": false, "defaultOff": true}, {"id": "cycFk", "label": "周期CZ→福引", "optional": true, "group": "周期到達・CZの種類", "rate": false, "defaultOff": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・AT・ブレイクゾーン・福引・直撃は通常時のみ。猛焔一閃の直撃はレア役からのブレイクゾーン当選時にATへ直撃したもの。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "トロフィー・終了画面・枚数表示・スタンプ", "short": "示唆", "optional": true}, "links": [{"href": "shuryo/", "label": "画面系の早見表（AT終了画面・アイキャッチ）"}]});
+SettiCounter.init({"key": "mhsunbreak", "name": "モンハン サンブレイク", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "atCount", "label": "AT初当り"}, {"id": "bzCount", "label": "ブレイクゾーン", "optional": true}, {"id": "mkCount", "label": "猛焔一閃の直撃", "optional": true}, {"id": "moen", "label": "猛焔一閃（AT直撃）", "optional": true}, {"id": "fkCount", "label": "アイルー福引", "optional": true}, {"id": "cycCz", "label": "周期到達でCZ", "optional": true, "group": "周期到達・CZの種類", "rate": false, "defaultOff": true}, {"id": "cycFk", "label": "周期CZ→福引", "optional": true, "group": "周期到達・CZの種類", "rate": false, "defaultOff": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・AT・ブレイクゾーン・福引・直撃は通常時のみ。猛焔一閃の直撃はレア役からのブレイクゾーン当選時にATへ直撃したもの。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "トロフィー・終了画面・枚数表示・スタンプ", "short": "示唆", "optional": true}, "links": [{"href": "shuryo/", "label": "画面系の早見表（AT終了画面・アイキャッチ・トロフィーなど）"}]});
 </script>
 </body>
 </html>

@@ -13,7 +13,10 @@ parent = open(f'{key}/index.html', encoding='utf-8').read()
 css = re.search(r'<style>(.*?)</style>', parent, re.S).group(1)
 short, full = m['short'], m['full']
 url = f'https://pachipachi-png.com/{key}/shuryo/'
-NM = SCR.names(S)
+_nms = []
+for _g in SCR.groups(S):
+    if _g.get('short', _g['h']) not in _nms: _nms.append(_g.get('short', _g['h']))
+NM = '・'.join(_nms[:5])  # タイトルは5つまで（リンク文は screens.names で3つまで）
 _alias = f"（{S['alias']}）" if S.get('alias') else ''
 title = S.get('ptitle', f'{short}{_alias} {NM}の意味・設定示唆一覧（画像つき）| 設定示唆くん')
 h1 = S.get('ph1', f'{short}<br>{NM}の示唆一覧')
