@@ -1,8 +1,8 @@
 // 設定示唆くん 機種一覧の描画（トップ index.html と 全機種一覧 list/index.html で共通）
 // machines.js を先に読み込むこと。tools/build_lists.js も同じ関数で静的HTMLを作る。
 (function (root) {
-  var NEW_DAYS = 7;    // 導入日からこの日数までは「新台」（2026-11-01 オーナー指示で21→7日。過ぎたら「よく見られている台」へ）
-  var SOON_DAYS = 7;   // 導入日のこの日数前から「導入予定」として新台に出す（2026-11-01 14→7日）
+  var NEW_DAYS = 14;   // 導入日からこの日数までは「新台」（2026-11-01 21→7日、2026-12-17 オーナー指示で14日。過ぎたら「よく見られている台」へ）
+  var SOON_DAYS = 1;   // 導入日のこの日数前から「導入予定」として新台に出す（2026-11-01 14→7日、2026-12-17 オーナー「バジは早すぎ」で前日から）
   var HOT_MAX = 10;    // トップの「話題の機種」の表示数
 
   function norm(str) {
@@ -98,7 +98,13 @@
   function renderTop(today) {
     var all = ready();
     var news = all.filter(function (m) { return isNew(m, today); })
-      .sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : (a.hot || 99) - (b.hot || 99); });
+      // 導入済み（新しい順）→ 導入予定（近い順）。導入前の台が先頭に来ないように（2026-12-17 オーナー指示）
+      .sort(function (a, b) {
+        var fa = days(a, today) < 0, fb = days(b, today) < 0;
+        if (fa !== fb) return fa ? 1 : -1;
+        if (fa) return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.hot || 99) - (b.hot || 99);
+        return a.date < b.date ? 1 : a.date > b.date ? -1 : (a.hot || 99) - (b.hot || 99);
+      });
     var old = all.filter(function (m) { return !isNew(m, today); });
     var rest = collapse(old.filter(function (m) { return m.pin; }).concat(old.filter(function (m) { return !m.pin; })));
     var easy = all.filter(function (m) { return stars(m) >= 4; })
