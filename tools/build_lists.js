@@ -26,6 +26,15 @@ ls = put(ls, 'JUMP', l.jump);
 ls = put(ls, 'EASE', '\n' + l.byEase + '\n');
 ls = put(ls, 'LIST', '\n' + l.body + '\n');
 fs.writeFileSync(path.join(R, 'list/index.html'), ls);
+// スマホに古い machines.js / lists.js が残って新しい機種が出ないことがあるので、中身のハッシュを ?v= に付ける（2026-12-17）
+const crypto = require('crypto');
+const hv = f => crypto.createHash('md5').update(fs.readFileSync(path.join(R, f))).digest('hex').slice(0, 8);
+const vm_ = hv('machines.js'), vl_ = hv('lists.js');
+for (const f of ['index.html', 'list/index.html']) {
+  let h = fs.readFileSync(path.join(R, f), 'utf8');
+  h = h.replace(/(src="(?:\.\.\/)?machines\.js)(\?v=[0-9a-f]+)?"/, '$1?v=' + vm_ + '"').replace(/(src="(?:\.\.\/)?lists\.js)(\?v=[0-9a-f]+)?"/, '$1?v=' + vl_ + '"');
+  fs.writeFileSync(path.join(R, f), h);
+}
 console.log('基準日', day, '新台', t.newCount, '全', t.total);
 // 各機種ページ下の「ほかの機種の設定判別」リンクも作り直す
 require('./build_related.js');
