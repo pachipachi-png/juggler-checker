@@ -343,10 +343,10 @@
  },
  "zegapain/": {
   "name": "ゼーガペインETR",
-  "req3000": 11,
-  "all3000": 11,
-  "all5000": 24,
-  "false1": 0.9,
+  "req3000": 4,
+  "all3000": 23,
+  "all5000": 37,
+  "false1": 1.2,
   "lv": "hard"
  },
  "izabancho/": {

@@ -53,7 +53,7 @@
 - [L真打吉宗](https://pachipachi-png.com/shinuchi-yoshimune/): AT初当り＋CZ、AT終了画面・真BBボイス・獲得枚数表示で絞り込み（判別のしやすさ：普通／効く項目：CZの柳生（約2.4倍）＋AT初当り。示唆が決め手）
 - [L押忍！番長番付](https://pachipachi-png.com/banzuke/): 2026年12月7日導入の新台。AT初当り・CZと、AT終了画面・番番ゾーンのセリフの示唆で判別。偶数設定が軽い並び。機械割・天井つき（判別のしやすさ：しにくい／効く項目：AT初当り（約1.34倍）・CZ（約1.15倍）。AT終了画面・番番ゾーンのセリフが決め手）
 - [スマスロ 快盗天使ツインエンジェル2](https://pachipachi-png.com/twinangel2/): 2026年12月7日導入の新台。BIGとMB（設定4から一気に軽い）とサミートロフィーで判別。機械割・打ち方つき（判別のしやすさ：普通／効く項目：MB（約1.36倍・設定3と4の間に段差））
-- [スマスロ ゼーガペインETR](https://pachipachi-png.com/zegapain/): 2026年12月7日導入の新台。ボーナス初当り（約1.30倍）とCZで判別。機械割・打ち方つき（判別のしやすさ：普通／効く項目：ボーナス初当り（約1.30倍）＋CZ）
+- [スマスロ ゼーガペインETR](https://pachipachi-png.com/zegapain/): 2026年12月7日導入の新台。ボーナス初当り（約1.30倍）・CZ・エピソード（約4.1倍）で判別。天井・やめどき・サブ液晶の示唆つき（判別のしやすさ：普通／効く項目：ボーナス初当り（約1.30倍）＋CZ・エピソード（約4.1倍））
 - [Lいざ！番長](https://pachipachi-png.com/izabancho/): 上段ベル（共通ベルA）とBB直撃が効く。AT終了画面・絶頂決戦の楽曲変化でも絞り込み（判別のしやすさ：しやすい／効く項目：上段ベル（約1.29倍）＋BB直撃（約3.5倍））
 - [Lアサルトリリィ](https://pachipachi-png.com/assaultlily/): 2026年12月7日導入の新台。AT初当り（約1.41倍）と、ナミちゃんトロフィー・獲得枚数表示・AT終了画面・EDボイスなどの示唆で判別。機械割・天井つき（判別のしやすさ：しにくい／効く項目：AT初当り（約1.41倍）。示唆は未公表）
 - [Lアカマター](https://pachipachi-png.com/akamata/): 2026年12月7日導入の新台。SBB（約1.52倍）・RB・BBとテンパイボイスで判別。設定3なし。機械割・天井つき（判別のしやすさ：普通／効く項目：SBB（約1.52倍）・RB（約1.31倍）・BB（約1.19倍））
@@ -93,6 +93,7 @@
 - [スマスロ攻殻機動隊 CZ終了画面・AT終了画面・アイキャッチの意味・設定示唆一覧（画像つき）| 設定示唆くん](https://pachipachi-png.com/kokaku/shuryo/)
 - [真打吉宗 AT終了画面の意味・設定示唆一覧（画像つき）| 設定示唆くん](https://pachipachi-png.com/shinuchi-yoshimune/shuryo/)
 - [番長番付 AT終了画面・番長カード・写真の意味・設定示唆一覧（画像つき）| 設定示唆くん](https://pachipachi-png.com/banzuke/shuryo/)
+- [ゼーガペインETR エピソード・サブ液晶の意味・設定示唆一覧（画像つき）| 設定示唆くん](https://pachipachi-png.com/zegapain/shuryo/)
 - [いざ番長 AT終了画面の意味・設定示唆一覧（画像つき）| 設定示唆くん](https://pachipachi-png.com/izabancho/shuryo/)
 - [アサルトリリィ AT終了画面・枚数表示・チケット・アイキャッチ・ボーナス終了画面の意味・設定示唆一覧（画像つき）| 設定示唆くん](https://pachipachi-png.com/assaultlily/shuryo/)
 

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ゼーガペインETR 設定判別ツール｜スマスロ ゼーガペイン（ボーナス・CZ初当り・機械割・打ち方） | 設定示唆くん</title>
-<meta name="description" content="回転数とボーナス・CZ（シズノ覚醒ゾーン）の初当り回数を入れるだけで設定1〜6の確率を計算。スマスロ ゼーガペインETR（山佐ネクスト・2026年12月7日導入）の無料の設定判別ツール。機械割の一覧・打ち方・やめどきつき。">
+<title>ゼーガペインETR 設定判別ツール｜スマスロ ゼーガペイン（ボーナス・CZ初当り・エピソード・機械割） | 設定示唆くん</title>
+<meta name="description" content="回転数とボーナス・CZ（シズノ覚醒ゾーン）初当り・エピソードの回数を入れて設定1〜6の確率を計算。スマスロ ゼーガペインETR（山佐ネクスト・2026年12月7日導入）の無料ツール。天井・やめどき・サブ液晶の示唆つき。">
 <link rel="canonical" href="https://pachipachi-png.com/zegapain/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="設定示唆くん">
@@ -182,45 +182,44 @@
 <header class="hero">
   <img src="machine.webp" width="140" height="214" alt="スマスロ ゼーガペインETRの筐体">
   <div>
-    <span class="new" style="font-weight:800;">12/7 NEW</span>
     <h1>スマスロ<br>ゼーガペインETR</h1>
     <p>山佐ネクスト／2026年12月7日導入<br>ボーナス 1/323.9〜1/248.8・CZ 1/159.4〜1/136.0<br>機械割 97.5〜112.5%</p>
   </div>
 </header>
 
 <div class="lead">
-  <b class="h">ボーナス初当りで見る。CZは足して確かめる。</b>
-  <p>ボーナス初当りは設定1の1/323.9から設定6の1/248.8まで約1.30倍の差。CZ（シズノ覚醒ゾーン）は1/159.4→1/136.0で約1.17倍と小さめだが、回数が多いぶん一緒に入れると精度が上がる。</p>
-  
+  <b class="h">ボーナス初当りで見て、エピソードで確かめる。</b>
+  <p>ボーナス初当りは設定1の1/323.9から設定6の1/248.8まで約1.30倍。CZ（シズノ覚醒ゾーン）は1/159.4→1/136.0で約1.17倍と小さめだが回数が多い。通常時のエピソードは1/28150→1/6834と約4.1倍で、1回でも引けば高設定寄りに大きく傾く。</p>
+  <a class="scrjump" href="#screens">エピソード・サブ液晶の早見表（画像つき）を見る ↓</a>
 </div>
 
-<nav class="jump" aria-label="ページ内の目次"><a href="#mainCard">判別</a><a href="#hints">示唆</a><a href="#gousei">設定差</a><a href="#uchikata">打ち方</a><a href="#guide">解説</a></nav>
+<nav class="jump" aria-label="ページ内の目次"><a href="#mainCard">判別</a><a href="#screens">画面</a><a href="#hints">示唆</a><a href="#gousei">設定差</a><a href="#uchikata">打ち方</a><a href="#guide">解説</a></nav>
 
 <div id="mainCard">
 <div style="margin:0 16px;"><button type="button" data-sc-open></button></div>
 <div class="data">
   <div class="data-h"><span class="dot">DATA</span><small>通常時だけ数える</small></div>
-  <div class="cells" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+  <div class="cells" style="grid-template-columns:repeat(2,minmax(0,1fr));">
     <div><label for="totalG">通常時G</label><input type="number" id="totalG" inputmode="numeric" placeholder="0"></div>
     <div><label for="bnCount">ボーナス初当り</label><input type="number" id="bnCount" inputmode="numeric" placeholder="0"></div>
     
     <div><label for="czCount">CZ（シズノ覚醒ゾーン）</label><input type="number" id="czCount" inputmode="numeric" placeholder="-"></div>
-    
+    <div><label for="epCount">エピソード</label><input type="number" id="epCount" inputmode="numeric" placeholder="-"></div>
   </div>
-  <div class="taps" style="grid-template-columns:repeat(4,minmax(0,1fr));">
+  <div class="taps" style="grid-template-columns:repeat(3,minmax(0,1fr));">
     <button type="button" data-add="totalG" data-n="100">+100G</button>
     <button type="button" data-add="bnCount" data-n="1">ボーナス +1</button>
     
     <button type="button" data-add="czCount" data-n="1">CZ +1</button>
-    
+    <button type="button" data-add="epCount" data-n="1">EP +1</button>
     <button type="button" class="undo" id="undoBtn">1つ戻す</button>
   </div>
   <div class="rates dot">
     <span>ボーナス <b id="liveA">―</b><small id="liveANote"></small></span>
     <span>CZ <b id="liveB">―</b><small id="liveBNote"></small></span>
-    
+    <span>EP <b id="liveC">―</b><small id="liveCNote"></small></span>
   </div>
-  <p class="hint">G数・回数は<b>通常時</b>で数えます。ボーナス初当りは通常時から当たったボーナスの回数で、ゼーガシステム中・AT中のボーナスは数えません。CZはシズノ覚醒ゾーンに入った回数です。CZが空欄ならボーナスだけで計算します。</p>
+  <p class="hint">G数・回数は<b>通常時</b>で数えます。ボーナス初当りは通常時から当たったボーナスの回数で、ゼーガシステム中・AT中のボーナスは数えません。CZはシズノ覚醒ゾーンの回数。エピソードは通常時にエピソード（ボーナス＋ゼーガバースト濃厚）が出た回数です。</p>
 </div>
 
 <button class="judge" id="calcBtn" style="display:none;">判別する</button>
@@ -237,6 +236,18 @@
 
 <section id="optionalCard">
   <div id="hints">
+    <div class="sh" id="screens"><h2>エピソード（通常時）の早見表</h2><small>画像で確認</small></div>
+    <div class="scrgrid">
+        <figure class="scr k-d"><img src="https://images.1geki.jp/machines/slot/l_zegapain3/l_zegapain3_ekishou60.png?f=webp" alt="ゼーガペインETR エピソード（通常時） エピソード01・エンタングル（基本パターン）" loading="lazy" width="280" height="224"><figcaption><span class="sn">エピソード01・エンタングル</span><span class="sm">基本パターン</span></figcaption></figure>
+        <figure class="scr k-s"><img src="https://images.1geki.jp/machines/slot/l_zegapain3/l_zegapain3_ekishou61.png?f=webp" alt="ゼーガペインETR エピソード（通常時） エピソード06・幻体（設定2・4・6で出やすい）" loading="lazy" width="280" height="224"><figcaption><span class="sn">エピソード06・幻体</span><span class="sm">設定2・4・6で出やすい</span></figcaption></figure>
+        <figure class="scr k-s"><img src="https://images.1geki.jp/machines/slot/l_zegapain3/l_zegapain3_ekishou62.png?f=webp" alt="ゼーガペインETR エピソード（通常時） エピソード09・ウェットダメージ（設定3・5で出やすい）" loading="lazy" width="280" height="224"><figcaption><span class="sn">エピソード09・ウェットダメージ</span><span class="sm">設定3・5で出やすい</span></figcaption></figure>
+        <figure class="scr k-s"><img src="https://images.1geki.jp/machines/slot/l_zegapain3/l_zegapain3_ekishou63.png?f=webp" alt="ゼーガペインETR エピソード（通常時） エピソード11・残るまぼろし（設定4・6で出やすい）" loading="lazy" width="280" height="224"><figcaption><span class="sn">エピソード11・残るまぼろし</span><span class="sm">設定4・6で出やすい</span></figcaption></figure>
+        <figure class="scr k-s"><img src="https://images.1geki.jp/machines/slot/l_zegapain3/l_zegapain3_ekishou64.png?f=webp" alt="ゼーガペインETR エピソード（通常時） エピソード20・イェル、シズノ（設定5で出やすい）" loading="lazy" width="280" height="224"><figcaption><span class="sn">エピソード20・イェル、シズノ</span><span class="sm">設定5で出やすい</span></figcaption></figure>
+        <figure class="scr k-s"><img src="https://images.1geki.jp/machines/slot/l_zegapain3/l_zegapain3_ekishou65.png?f=webp" alt="ゼーガペインETR エピソード（通常時） エピソード26・森羅万象・前編（設定6で出やすい）" loading="lazy" width="280" height="224"><figcaption><span class="sn">エピソード26・森羅万象・前編</span><span class="sm">設定6で出やすい</span></figcaption></figure>
+    </div>
+    <p class="scrnote">通常時にエピソードが出るとボーナス＋ゼーガバースト濃厚。当選率は設定1の1/28150→設定6の1/6834。ゼーガ目から出れば高設定濃厚。回数はツールの「エピソード」に入れてください。画像の出典：<a href="https://1geki.jp/slot/l_zegapain3/0/" target="_blank" rel="noopener">1geki（ゼーガペインETR 設定差・終了画面）</a></p>
+    <a class="scrmore" href="shuryo/">サブ液晶も見る（画像つきの一覧ページ）→</a>
+    <p class="scrcopyt">©サンライズ・プロジェクトゼーガ ©サンライズ・プロジェクトゼーガADP ©サンライズ ©Bandai Namco Sevens Inc. ©YAMASA NEXT</p>
     <div class="sh"><h2>見えたら押す</h2><small>「〇以上濃厚」だけ計算に使う</small></div>
     <div id="floorGroup">
         <p class="sub">ケロットトロフィー（導入前の掲載）</p>
@@ -250,12 +261,12 @@
     </div>
     <p class="floor" id="floorNow">絞り込み：なし</p>
     <ul class="refs">
-        <li>ケロットトロフィーは12/2にちょんぼりすた・やんちゃプレスに載った内容です（山佐系の機種と同じ並び）。導入前で根拠は示されていないので、導入後にもう一度確かめます</li>
-        <li>通常時のエピソード当選率：設定1 1/28150、2 1/18766、4 1/9025、5 1/7778、6 1/6834（設定3の1/18766は1gekiのみ）。3000Gでは0〜1回の出来事なので計算には使いませんが、引けたら高設定のヒントです</li>
-        <li>ボーナス終了画面（10種類）とリール右のメダルにも示唆があるとされていますが、中身は調査中です（12/10時点）</li>
-        <li>サブ液晶のキャラが同じキャラで続いたら、ゼーガシステムのレベル4以上か設定2以上が濃厚とちょんぼりすたが掲載（12/14、1サイトのみなのでボタンにしていません）</li>
-        <li>設定変更時のCZスルー規定回数の振り分け：1回4.7%・2回7.8%・3回25.0%・5回62.5%（ちょんぼりすた、1サイトのみ）</li>
-        <li>エピソードの種類（期待度アップ止まり）：06＝偶数、09＝設定3・5、11＝設定4・6、20＝設定5、26＝設定6の期待度アップ（ちょんぼりすた）</li>
+        <li>ケロットトロフィーは導入前（12/2）にちょんぼりすた・やんちゃプレスに載った内容で、ちょんぼりすたは導入後も「出現すれば設定2以上濃厚」と掲載しています（色ごとの一覧は山佐系の機種と同じ並び）</li>
+        <li>エピソードの種類：06・幻体＝設定2・4・6、09・ウェットダメージ＝設定3・5、11・残るまぼろし＝設定4・6、20・イェル、シズノ＝設定5、26・森羅万象・前編＝設定6で出やすい（1geki・ちょんぼりすた。出やすさの示唆なので計算には使いません）</li>
+        <li>ゼーガ目からエピソードや成功濃厚のシズノ覚醒ゾーンが出れば高設定濃厚。ボーナス間天井以外での成功濃厚CZも高設定の期待度アップ（1geki・ちょんぼりすた）</li>
+        <li>サブ液晶（下2桁50Gで表示）に同じキャラが続いたら、ゼーガシステムのレベル4以上か設定2以上が濃厚（1geki・ちょんぼりすた）。どちらか分からないのでボタンにはしていません。枠色はゼーガシステムのレベルとCZスルーの残り回数の示唆です</li>
+        <li>ボーナス終了画面（10種類）とリール右のメダルにも示唆があるとされていますが、中身は調査中です（12/16時点）</li>
+        <li>設定変更時のCZスルー規定回数の振り分け：1回4.7%・2回7.8%・3回25.0%・5回62.5%（ちょんぼりすた）</li>
     </ul>
     <a class="outlink ref-out" data-sec="settei" href="https://chonborista.com/slot/yamasa-slot/268290/" target="_blank" rel="noopener">ケロットトロフィー（ちょんぼりすた） ↗</a>
   </div>
@@ -269,34 +280,34 @@
   </details>
 </section>
 
-<div class="memo"><span class="dot">運営メモ 12/3</span><p>導入前なので、数字は解析サイトの公表値です（ちょんぼりすた・ななプレスで一致）。12/3にケロットトロフィーを足しましたが、導入前の掲載なので導入後に確かめ直します。12/6に天井と通常時エピソードの当選率（参考）を足しました。ボーナス終了画面の示唆は導入後に足します。</p></div>
+<div class="memo"><span class="dot">運営メモ 12/17</span><p>導入後の情報で作り直しました。エピソード当選率（設定1の1/28150→設定6の1/6834）を数える項目に足し、天井・やめどき・サブ液晶の示唆を新しくしました。ボーナス終了画面の示唆はまだ調査中です。設定3のエピソード当選率は1gekiの値（ちょんぼりすたは設定2と同じ欄）。</p></div>
 
 <section id="know">
   <div class="sh"><h2>先に知っておくこと</h2></div>
   <ul class="list">
       <li><b>ボーナス初当り</b> 1/323.9→1/248.8（約1.30倍）。設定3（1/296.0）から4（1/276.8）・5（1/256.9）にかけて軽くなる</li>
       <li><b>CZ（シズノ覚醒ゾーン）</b> 1/159.4→1/136.0（約1.17倍）</li>
-      <li>CZは10G制で、突破するたびに報酬がボーナス→ゼーガアタック→AT「ゼーガバースト」→セブンインパクトと上がる</li>
-      <li>ボーナス後は必ずゼーガシステム（継続率25%・70%・85%）へ。上位AT「ゼーガバースト是我」は純増約7.0枚/G</li>
-      <li><b>天井</b>はボーナス・AT間831G＋α、設定変更後は599G＋α（ちょんぼりすた・パチマガ）。やめどきはゼーガシステム終了後、ステージを確認してから（夕方は高確、北極デフテラは超高確の示唆）</li>
+      <li><b>エピソード</b> 1/28150→1/6834（約4.1倍）。ボーナス＋ゼーガバースト濃厚の大当たり。めったに出ないが、出れば強い</li>
+      <li><b>天井</b>：ボーナス間831G＋α（成功濃厚のCZ）、CZ間は最大400G＋α（200・300・400Gから抽選）。設定変更時はボーナス間599G＋α・CZ間最大200G＋αに短縮。液晶のG数はCZ間なので、ボーナス間はデータカウンターで見る</li>
+      <li><b>やめどき</b>：ボーナス後はゼーガシステムの終了を確認してから。CZ失敗後は泣きの1G＋数G間のステージ移行の煽りを見てから（失敗後にゼーガシステムへ行くことがある）</li>
   </ul>
 </section>
 
 <section id="gousei">
   <div class="sh"><h2>設定差・機械割</h2></div>
-  <section class="facts" aria-label="設定差の要点"><p>スマスロ ゼーガペインETR（山佐ネクスト）の設定差：ボーナス初当りは設定1の1/323.9から設定6の1/248.8（約1.30倍）、CZ（シズノ覚醒ゾーン）は設定1の1/159.4から設定6の1/136.0（約1.17倍）。機械割は97.5%（設定1）〜112.5%（設定6）。濃厚の示唆はケロットトロフィー（導入前の掲載）：銅＝設定2以上濃厚、銀＝設定3以上濃厚、金＝設定4以上濃厚、ケロット柄＝設定5以上濃厚、虹＝設定6濃厚。</p></section>
+  <section class="facts" aria-label="設定差の要点"><p>スマスロ ゼーガペインETR（山佐ネクスト）の設定差：ボーナス初当りは設定1の1/323.9から設定6の1/248.8（約1.30倍）、CZ（シズノ覚醒ゾーン）は設定1の1/159.4から設定6の1/136.0（約1.17倍）、エピソードは設定1の1/28150から設定6の1/6834（約4.12倍）。機械割は97.5%（設定1）〜112.5%（設定6）。濃厚の示唆はケロットトロフィー（導入前の掲載）：銅＝設定2以上濃厚、銀＝設定3以上濃厚、金＝設定4以上濃厚、ケロット柄＝設定5以上濃厚、虹＝設定6濃厚。</p></section>
   <table class="t">
-    <thead><tr><th>設定</th><th>ボーナス初当り</th><th>CZ（シズノ覚醒ゾーン）</th><th>機械割</th></tr></thead>
+    <thead><tr><th>設定</th><th>ボーナス初当り</th><th>CZ（シズノ覚醒ゾーン）</th><th>エピソード</th><th>機械割</th></tr></thead>
     <tbody>
-        <tr><td>1</td><td>323.9</td><td>159.4</td><td>97.5</td></tr>
-        <tr><td>2</td><td>313.6</td><td>156.8</td><td>98.8</td></tr>
-        <tr><td>3</td><td>296.0</td><td>150.1</td><td>100.7</td></tr>
-        <tr class="hi"><td>4</td><td>276.8</td><td>144.9</td><td>104.5</td></tr>
-        <tr class="hi"><td>5</td><td>256.9</td><td>138.9</td><td>109.4</td></tr>
-        <tr class="hi"><td>6</td><td>248.8</td><td>136.0</td><td>112.5</td></tr>
+        <tr><td>1</td><td>323.9</td><td>159.4</td><td>28150</td><td>97.5</td></tr>
+        <tr><td>2</td><td>313.6</td><td>156.8</td><td>18766</td><td>98.8</td></tr>
+        <tr><td>3</td><td>296.0</td><td>150.1</td><td>18766</td><td>100.7</td></tr>
+        <tr class="hi"><td>4</td><td>276.8</td><td>144.9</td><td>9025</td><td>104.5</td></tr>
+        <tr class="hi"><td>5</td><td>256.9</td><td>138.9</td><td>7778</td><td>109.4</td></tr>
+        <tr class="hi"><td>6</td><td>248.8</td><td>136.0</td><td>6834</td><td>112.5</td></tr>
     </tbody>
   </table>
-  <p class="note">確率は「1/〇〇」の分母。ボーナス・CZ初当り・機械割はちょんぼりすた・ななプレスで一致（機械割の幅はDMMぱちタウンとも一致）。50枚あたり約32G（設定1）。小役確率は全設定共通です（ちょんぼりすた）。</p>
+  <p class="note">確率は「1/〇〇」の分母。ボーナス・CZ初当り・機械割はちょんぼりすた・ななプレス・1gekiで一致（機械割の幅はDMMぱちタウンとも一致）。エピソード当選率は1geki・ちょんぼりすたで一致。50枚あたり約32G（設定1）。小役確率は全設定共通です。</p>
 </section>
 
 <section id="uchikata">
@@ -320,14 +331,14 @@
 <section id="guide" class="guide">
   <div class="sh"><h2>ゼーガペインETRの設定判別の考え方と数えるコツ</h2></div>
     <h3>ボーナス初当りで見る機種</h3>
-    <p>スマスロ ゼーガペインETRで導入前に公表されている設定差は、ボーナス初当り・CZ（シズノ覚醒ゾーン）初当り・機械割です。判別の中心はボーナス初当りで、設定1の1/323.9から設定6の1/248.8まで約1.30倍の差があります。CZは1/159.4→1/136.0で約1.17倍と差は小さめですが、回数が多いので一緒に入れると判別の精度が上がります。</p>
+    <p>スマスロ ゼーガペインETRでいちばん使いやすい設定差はボーナス初当りで、設定1の1/323.9から設定6の1/248.8まで約1.30倍です。設定3（1/296.0）から設定4（1/276.8）・設定5（1/256.9）にかけて軽くなるので、1gekiは「1/280を切るかどうか」を設定4以上の目安にしています。CZ（シズノ覚醒ゾーン）は1/159.4→1/136.0と約1.17倍で差は小さめですが、回数が多いぶん一緒に入れると判別の助けになります。</p>
     <details class="guide-more"><style>.guide-more>summary{list-style:none;cursor:pointer;display:block;margin:4px 0 2px;padding:9px 0;text-align:center;font-size:13.5px;font-weight:700;color:var(--teal);border:1px solid var(--line);border-radius:8px;}.guide-more>summary::-webkit-details-marker{display:none;}.guide-more .gm-c{display:none;}.guide-more[open]>summary .gm-o{display:none;}.guide-more[open]>summary .gm-c{display:inline;}.guide-more[open]>summary{margin-top:12px;}details.guide-more>summary::before,details.guide-more[open]>summary::before{content:none;}</style><summary><span class="gm-o">続きを読む ▼</span><span class="gm-c">閉じる ▲</span></summary>
+    <h3>エピソードは1回で効く</h3>
+    <p>通常時のエピソードは、設定1が1/28150、設定6が1/6834と約4.1倍の差があります。3000Gではどの設定でも0〜1回の出来事ですが、引いた時の重みは大きく、このツールに1回入れるだけで高設定寄りに大きく傾きます。エピソードの種類（06・09・11・20・26）は奇数・偶数や高設定の出やすさを示唆するので、参考に見てください。ゼーガ目からエピソードや成功濃厚のCZが出た時は高設定濃厚です。</p>
     <h3>3000Gでどこまで分かるか</h3>
-    <p>通常時3000Gでの平均は、ボーナス初当りが設定1で約9.3回、設定6で約12.1回、CZが約18.8回と約22.1回です。このツールと同じ計算で、設定6の台を打ったときに「設定4以上の合計が80％以上」になる割合をシミュレーションすると、ボーナスとCZを両方入れて3000Gで約11％、5000Gで約24％でした。設定1の台が3000Gで同じ結果になる割合は約1％です。短い時間では偏りが大きいので、示唆が公表されたら合わせて見てください。</p>
-    <h3>ゲームの流れ</h3>
-    <p>通常時はレア役や100Gごとの抽選でCZ「シズノ覚醒ゾーン」（10G）を目指します。CZは突破するたびに報酬が上がり、Lv1がボーナス、Lv2がゼーガアタック、Lv3がAT「ゼーガバースト」、Lv4がセブンインパクトです。ボーナス後は必ずゼーガシステム（継続率25%・70%・85%）に入り、バトルに勝つとATに期待できます。セブンインパクト是我からは上位AT「ゼーガバースト是我」（純増約7.0枚/G）に進みます。</p>
-    <h3>使い方のコツ</h3>
-    <p>回転数とボーナス・CZの回数は通常時だけで数え、ゼーガシステム中やAT中のものは入れないでください。天井はボーナス・AT間831G＋α、設定変更後は599G＋αです。やめどきはゼーガシステム終了後にステージを確認してからで、夕方は高確、北極デフテラは超高確、月光はCZ前兆の示唆とされています。CZ失敗直後のヤメは避けてください。期待差枚は各設定の機械割を確率で重み付けした値です。</p>
+    <p>通常時3000Gでの平均は、ボーナス初当りが設定1で約9.3回、設定6で約12.1回、CZが約18.8回と約22.1回です。このツールと同じ計算で、設定6の台を打ったときに「設定4以上の合計が80％以上」になる割合は、ボーナスだけで3000G約4％、CZ・エピソードも入れて3000G約23％、5000G約37％でした。設定1の台が3000Gで同じ結果になる割合は約1％です。回数だけで決めるのは難しく、トロフィーやエピソードが出た時に一気に絞れます。</p>
+    <h3>天井とやめどきの注意</h3>
+    <p>天井はボーナス間831G＋α（成功濃厚のシズノ覚醒ゾーン）とCZ間最大400G＋αの2つです。液晶に出ているゲーム数はCZ間なので、ボーナス間のゲーム数はデータカウンターで確かめてください。設定変更時はボーナス間599G＋α・CZ間最大200G＋αに短縮されます。CZに失敗した直後はゼーガシステムへ移ることがあるので、泣きの1G とステージを見てからやめるのが基本です。</p>
     </details>
 </section>
 
@@ -335,10 +346,10 @@
   <details>
     <summary>計算に使う設定差を見る・編集する</summary>
     <table class="t" style="margin-top:8px;">
-      <thead><tr><th>設定</th><th>ボーナス初当り</th><th>CZ（シズノ覚醒ゾーン）</th><th>機械割%</th></tr></thead>
+      <thead><tr><th>設定</th><th>ボーナス初当り</th><th>CZ（シズノ覚醒ゾーン）</th><th>エピソード</th><th>機械割%</th></tr></thead>
       <tbody id="specBody"></tbody>
     </table>
-    <p class="note">解析サイトの公開値（2026年11月26日時点。2026年12月7日導入予定）。ボーナス・CZ・機械割はちょんぼりすた（11/18更新）・ななプレスで一致。</p>
+    <p class="note">解析サイトの公開値（2026年12月17日時点）。ボーナス・CZ・機械割はちょんぼりすた（12/16更新）・ななプレス・1geki（12/7更新）で一致。エピソード当選率は1geki・ちょんぼりすたで一致。</p>
   </details>
 </section>
 
@@ -361,13 +372,13 @@
 
 <script>
 const SETS = [1, 2, 3, 4, 5, 6], N = SETS.length, HI = SETS.map(s => s >= 4);
-const DEC_A = 1, DEC_B = 1, DEC_C = 1, B_G = null;
-const HAS_B = true, HAS_C = false, HAS_CHECKS = true;
+const DEC_A = 1, DEC_B = 1, DEC_C = 0, B_G = null;
+const HAS_B = true, HAS_C = true, HAS_CHECKS = true;
 const XDEF = [];
 const XG = null;
 const PDEF = [];
-const SPEC = { a: [323.9, 313.6, 296.0, 276.8, 256.9, 248.8], b: [159.4, 156.8, 150.1, 144.9, 138.9, 136.0], c: [1, 1, 1, 1, 1, 1], payout: [97.5, 98.8, 100.7, 104.5, 109.4, 112.5] };
-const BET = 3, LABEL_A = "ボーナス初当り", LABEL_B = "CZ（シズノ覚醒ゾーン）", LABEL_C = "";
+const SPEC = { a: [323.9, 313.6, 296.0, 276.8, 256.9, 248.8], b: [159.4, 156.8, 150.1, 144.9, 138.9, 136.0], c: [28150, 18766, 18766, 9025, 7778, 6834], payout: [97.5, 98.8, 100.7, 104.5, 109.4, 112.5] };
+const BET = 3, LABEL_A = "ボーナス初当り", LABEL_B = "CZ（シズノ覚醒ゾーン）", LABEL_C = "エピソード";
 const $ = id => document.getElementById(id);
 const specBody = $('specBody');
 for(let s=0; s<N; s++){
@@ -383,7 +394,7 @@ if(pBody) for(let s=0; s<N; s++){
 }
 const readCol = cls => [...document.querySelectorAll('.' + cls)].map(el => parseFloat(el.value) || 1);
 const totalG = $('totalG'), aCount = $("bnCount"), bCount = $("czCount") || { value: '', addEventListener(){}, dispatchEvent(){} };
-const cCount = $("_noC") || { value: '', addEventListener(){}, dispatchEvent(){} };
+const cCount = $("epCount") || { value: '', addEventListener(){}, dispatchEvent(){} };
 const num = el => Math.max(parseFloat(el.value) || 0, 0);
 const bG = B_G ? $(B_G) : totalG;
 const xEls = XDEF.map(x => $(x.id));
@@ -490,7 +501,7 @@ $('calcBtn').addEventListener('click', () => {
   const mx = Math.max(...ll), w = ll.map(v => v === -Infinity ? 0 : Math.exp(v - mx)), sum = w.reduce((x, y) => x + y, 0), post = w.map(x => x / sum);
   const exp = post.reduce((acc, p, i) => acc + p*SETS[i], 0);
   clearTimeout(judgeTimer);
-  judgeTimer = setTimeout(() => { if(Date.now() - judgeLast < 60000) return; judgeLast = Date.now(); if (typeof gtag === 'function') gtag('event', 'judge_run', { machine: "zegapain", has_a: useA, has_b: useB, hints: names.length }); }, 3000);
+  judgeTimer = setTimeout(() => { if(Date.now() - judgeLast < 60000) return; judgeLast = Date.now(); if (typeof gtag === 'function') gtag('event', 'judge_run', { machine: "zegapain", has_a: useA, has_b: useB, has_c: useC, hints: names.length }); }, 3000);
   const top = Math.max(...post), best = post.indexOf(top), hi = post.reduce((x, p, i) => x + (HI[i] ? p : 0), 0);
   $('legend').innerHTML = post.map((p, i) => `<div class="legend-row${HI[i] ? ' hi' : ''}${allow.has(SETS[i]) ? '' : ' cut'}"><span class="sl">設定${SETS[i]}</span><span class="track"><span class="swatch" style="width:${top > 0 ? (p/top*100).toFixed(1) : 0}%;"></span></span><span class="pct">${(p*100).toFixed(1)}%</span></div>`).join('');
   $('pieWrap').style.display = 'block';
@@ -542,11 +553,11 @@ document.querySelectorAll('a.ref-out').forEach(a => a.addEventListener('click', 
 </script>
 <script src="../share.js"></script>
 <script>
-SettiShare.init({"key": "zegapain", "name": "スマスロ ゼーガペインETR", "tags": "#ゼーガペイン #設定示唆くん", "boxes": [{"id": "main", "btn": "calcBtn", "wrap": "pieWrap", "legend": "legend", "after": "evOutput", "label": "判別", "title": "判別結果をシェア", "xLabel": "𝕏でシェア", "fields": [{"id": "totalG", "q": "g", "label": "通常時", "unit": "G"}, {"id": "bnCount", "q": "bn", "label": "ボーナス初当り", "unit": "回", "rateOf": "totalG"}, {"id": "czCount", "q": "cz", "label": "CZ（シズノ覚醒ゾーン）", "unit": "回", "rateOf": "totalG"}]}], "hints": "#floorGroup input[type=checkbox]"});
+SettiShare.init({"key": "zegapain", "name": "スマスロ ゼーガペインETR", "tags": "#ゼーガペイン #設定示唆くん", "boxes": [{"id": "main", "btn": "calcBtn", "wrap": "pieWrap", "legend": "legend", "after": "evOutput", "label": "判別", "title": "判別結果をシェア", "xLabel": "𝕏でシェア", "fields": [{"id": "totalG", "q": "g", "label": "通常時", "unit": "G"}, {"id": "bnCount", "q": "bn", "label": "ボーナス初当り", "unit": "回", "rateOf": "totalG"}, {"id": "czCount", "q": "cz", "label": "CZ（シズノ覚醒ゾーン）", "unit": "回", "rateOf": "totalG"}, {"id": "epCount", "q": "ep", "label": "エピソード", "unit": "回", "rateOf": "totalG"}]}], "hints": "#floorGroup input[type=checkbox]"});
 </script>
 <script src="../counter.js"></script>
 <script>
-SettiCounter.init({"key": "zegapain", "name": "ゼーガペインETR", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "bnCount", "label": "ボーナス初当り"}, {"id": "czCount", "label": "CZ（シズノ覚醒ゾーン）", "optional": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・ボーナス・CZは通常時のみ。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "ケロットトロフィー", "short": "示唆", "optional": true}});
+SettiCounter.init({"key": "zegapain", "name": "ゼーガペインETR", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "bnCount", "label": "ボーナス初当り"}, {"id": "czCount", "label": "CZ（シズノ覚醒ゾーン）", "optional": true}, {"id": "epCount", "label": "エピソード", "optional": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・ボーナス・CZ・エピソードは通常時のみ。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "ケロットトロフィー", "short": "示唆", "optional": true}, "links": [{"href": "shuryo/", "label": "画面系の早見表（エピソード・サブ液晶）"}]});
 </script>
 </body>
 </html>
