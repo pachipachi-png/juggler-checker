@@ -3,206 +3,177 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>沖ドキBLACK 設定判別・チェリーBの見分け方・初当り確率 | 設定示唆くん</title>
-<meta name="description" content="沖ドキ！BLACK（沖ドキブラック）の設定判別ツール。総回転数・初当り・チェリーBの回数で設定1・2・3・5・6の可能性を計算。いちばん効くチェリーBの見分け方を図解。AT中の伸び・スイカ・確役など設定差の有無、機械割の一覧と打ち方もまとめています。">
+<title>沖ドキ！BLACK 設定判別ツール｜初当り・チェリーBの見分け方・機械割・打ち方 | 設定示唆くん</title>
+<meta name="description" content="沖ドキ！BLACK（ミズホ）の設定判別ツール。総回転数と初当り・チェリーBの回数から設定1・2・3・5・6の可能性を計算します。初当りの差は約1.19倍と小さく、チェリーB（約1.31倍）がいちばん効く機種。チェリーA・Bの見分け方、機械割の一覧と打ち方つき。">
 <link rel="canonical" href="https://pachipachi-png.com/okidoki-black/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="設定示唆くん">
-<meta property="og:title" content="沖ドキBLACK 設定判別・チェリーBの見分け方 | 設定示唆くん">
-<meta property="og:description" content="初当りとチェリーBで設定1・2・3・5・6を判別。チェリーBの形を図解。機械割の一覧と打ち方つき。">
+<meta property="og:title" content="沖ドキ！BLACK 設定判別 | 設定示唆くん">
+<meta property="og:description" content="初当りとチェリーBで設定1・2・3・5・6を判別。チェリーBの見分け方・機械割・打ち方つき。">
 <meta property="og:url" content="https://pachipachi-png.com/okidoki-black/">
 <meta property="og:image" content="https://pachipachi-png.com/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+1p:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
+  /* 案A：データカウンター風（2026-10-30 試作） */
   :root{
-    --bg: #14171c; --panel: #1d2229; --panel-2: #262c35; --line: #333b46;
-    --gold: #e8a93b; --gold-dim: #8a6a2a; --teal: #33b6a4; --text: #edeff2;
-    --muted: #8993a1; --red: #e07a7a; --violet: #8f8ce6; --magic: #d9a441;
+    --bg:#0c0c0d; --panel:#17171a; --panel-2:#1f1f22; --line:#2c2c30; --text:#ebe8e1; --muted:#a9a59c;
+    --amber:#ffb21e; --amber-dim:#3a2a0c; --led-bg:#120d05;
+    /* counter.js・share.js が使う名前 */
+    --gold:#ffb21e; --gold-dim:#6b4c10; --teal:#ffb21e; --red:#ff7a6b;
   }
-  *{ box-sizing: border-box; }
-  html,body{ margin:0; padding:0; }
-  body{
-    background: radial-gradient(1200px 600px at 50% -200px, #23293280, transparent), var(--bg);
-    color: var(--text); font-family: 'Zen Maru Gothic', sans-serif; line-height: 1.7; padding-bottom: 80px;
-  }
-  h1,h2,h3{ font-family: 'Zen Kaku Gothic New', sans-serif; }
-  .wrap{ max-width: 560px; margin: 0 auto; padding: 0 18px; }
-
-  .topnav{ max-width:560px; margin:0 auto; padding:14px 18px 0; font-size:13px; }
-  .topnav a{ color: var(--muted); text-decoration:none; }
-  .hero{ padding: 44px 18px 30px; text-align: center; }
-  .lamp{
-    width: 84px; height: 84px; margin: 0 auto 18px; border-radius: 50%;
-    background: radial-gradient(circle at 40% 35%, #fff6dc, var(--magic) 55%, #4a3008 100%);
-    box-shadow: 0 0 40px 6px #d9a44155, inset 0 0 18px #fff6dc80;
-    animation: pulse 2.6s ease-in-out infinite;
-    display:flex; align-items:center; justify-content:center;
-    font-weight:900; color:#2a1a02; font-size: 15px; letter-spacing: 0.05em;
-    font-family: 'Zen Kaku Gothic New', sans-serif;
-  }
-  @keyframes pulse{
-    0%,100%{ box-shadow: 0 0 40px 4px #d9a44140, inset 0 0 18px #fff6dc70; }
-    50%{ box-shadow: 0 0 56px 10px #d9a44180, inset 0 0 22px #fff6dca0; }
-  }
-  .hero h1{ font-size: 24px; font-weight: 900; margin: 0 0 8px; }
-  .hero p{ color: var(--muted); font-size: 14px; margin: 0; }
-
-  section{ margin: 26px 0; }
-  .card{ background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
-  .section-title{ display:flex; align-items:baseline; gap: 10px; margin-bottom: 14px; }
-  .section-title .num{
-    font-family:'Zen Kaku Gothic New',sans-serif; font-weight:900; color: var(--gold); font-size: 15px;
-    border: 1px solid var(--gold-dim); border-radius: 8px;
-    width: 26px; height: 26px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
-  }
-  .section-title h2{ font-size: 16px; margin:0; font-weight:700; }
-  .hint{ color: var(--muted); font-size: 12.5px; margin: 6px 0 0; }
-
-  label{ display:block; font-size: 13px; color: var(--muted); margin: 12px 0 6px; }
-  input[type=number], input[type=time]{
-    width:100%; background: var(--panel-2); border: 1px solid var(--line);
-    color: var(--text); padding: 10px 12px; border-radius: 9px; font-size: 15px; font-family: inherit;
-  }
-  input:focus, button:focus-visible{ outline: 2px solid var(--teal); outline-offset: 1px; }
-  .row2{ display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .row2 label{ margin-top: 0; }
-
-  button{
-    font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 700; font-size: 14.5px;
-    border-radius: 10px; border: none; padding: 12px 16px; cursor:pointer; width: 100%;
-  }
-  .btn-primary{ background: var(--teal); color: #08211d; }
-  .btn-primary:active{ transform: translateY(1px); }
-  .btn-ghost{ background: transparent; border: 1px solid var(--line); color: var(--text); }
-  .btn-small{ width:auto; padding: 9px 14px; font-size: 13px; }
-
-  table.spec{ width:100%; border-collapse: collapse; margin-top: 10px; font-size: 12.5px; }
-  table.spec th, table.spec td{ padding: 6px 2px; text-align:center; border-bottom: 1px solid var(--line); }
-  table.spec th{ color: var(--muted); font-weight: 500; }
-  table.spec td:first-child{ white-space: nowrap; width: 3.2em; }
-  table.spec td input{ padding: 5px; font-size: 12.5px; text-align:center; }
-
-  .live-rate{
-    display:flex; align-items:center; justify-content:space-between;
-    background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px;
-    padding: 12px 14px; margin-top: 10px; font-size: 13px; color: var(--muted);
-  }
-  .live-rate b{ color: var(--teal); font-size: 16px; font-family:'Zen Kaku Gothic New',sans-serif; }
-  .live-rate small{ display:block; font-size: 11.5px; color: var(--muted); font-weight: 400; text-align:right; }
-
-  .optional-panel{ margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); display:none; }
-  .optional-panel.open{ display:block; }
-
-  .bell-guide{ display:flex; gap: 16px; align-items:center; margin: 4px 0 6px; flex-wrap: wrap; }
-  .bell-guide svg{ width: 150px; height: auto; flex-shrink:0; }
-  .bell-guide ul{ margin:0; padding-left: 18px; font-size: 13px; flex:1; min-width: 180px; }
-  .bell-guide li{ margin-bottom: 3px; }
-  .bell-guide li b{ color: var(--gold); }
-
-  .chk-group{ margin-top: 6px; }
-  .chk-group h3{ font-size: 13.5px; margin: 14px 0 6px; }
-  .chk{
-    display:flex; align-items:center; gap: 10px; padding: 9px 12px; margin: 0 0 6px;
-    background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px; cursor: pointer;
-    font-size: 13.5px; color: var(--text);
-  }
-  .chk input{ width: 18px; height: 18px; accent-color: var(--teal); flex-shrink:0; }
-  .chk .tag{ margin-left:auto; font-size: 12px; color: var(--gold); white-space: nowrap; }
-  .chk:has(input:checked){ border-color: var(--teal); }
-  .floor-now{ margin-top: 10px; font-size: 13px; color: var(--muted); }
-  .floor-now b{ color: var(--teal); }
-  .hint-link{ display:block; margin: 10px 0 2px; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--teal); color: var(--teal); text-decoration:none; font-size: 13.5px; font-weight: 700; text-align:center; font-family:'Zen Kaku Gothic New',sans-serif; }
-  .mini-link{ font-size: 11.5px; font-weight: 500; color: var(--teal); margin-left: 6px; }
-  #hints{ scroll-margin-top: 12px; }
-  .ref-list{ font-size: 12.5px; color: var(--muted); margin: 6px 0 0; padding-left: 18px; }
-
-  .pie-wrap{ display:flex; align-items:center; gap: 22px; margin-top: 16px; flex-wrap: wrap; }
-  .pie{ width: 150px; height: 150px; border-radius: 50%; flex-shrink:0; background: var(--panel-2); }
-  .legend{ flex: 1; min-width: 180px; }
-  .legend-row{ display:flex; align-items:center; gap:8px; font-size:13px; margin-bottom:7px; }
-  .legend-row.cut{ opacity: .4; text-decoration: line-through; }
-  .swatch{ width:11px; height:11px; border-radius:3px; flex-shrink:0; }
-  .legend-row .pct{ margin-left:auto; font-variant-numeric: tabular-nums; }
-
-  .top-setting{
-    margin-top: 14px; padding: 12px 14px; border-radius: 10px;
-    background: #22303022; border: 1px solid #33665544; font-size: 13.5px;
-  }
-  .top-setting b{ color: var(--teal); }
-
-  .ev-output{ margin-top: 14px; padding: 16px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); text-align:center; }
-  .ev-output .num{ font-size: 28px; font-weight: 900; font-family:'Zen Kaku Gothic New',sans-serif; }
-  .ev-output .num.pos{ color: #6fd6a8; }
-  .ev-output .num.neg{ color: #e08787; }
-  .ev-output .sub{ font-size: 12.5px; color: var(--muted); margin-top: 4px; }
-  .tip-prompt{ margin-top: 14px; padding: 14px; background: var(--panel-2); border-radius: 10px; border: 1px dashed var(--line); }
-
-  .ad-slot{ display:none; }
-  footer{ text-align:center; color: var(--muted); font-size: 11.5px; padding: 20px 18px 0; }
-  #specBody td input{ padding: 5px 2px; font-size: 12px; }
-  table.spec th{ font-size: 11.5px; }
-
-  /* layout v2: 判別ボタンを必須入力の直下に */
-  .btn-judge{ width:100%; margin-top:16px; font-size:17px; padding:15px 12px; }
-  .opt-block{ margin-top:18px; padding-top:14px; border-top:1px dashed var(--line); }
-  .opt-block:first-of-type{ margin-top:6px; }
-  .sub-h{ font-size:14.5px; margin:0 0 10px; font-weight:700; }
-  #recalcBtn{ width:100%; margin-top:16px; }
-  .spec-details > summary{ cursor:pointer; list-style:none; display:flex; align-items:center; gap:10px; font-weight:700; font-size:16px; }
-  .spec-details > summary::-webkit-details-marker{ display:none; }
-  .spec-details > summary::after{ content:'＋ 開く'; margin-left:auto; font-size:12.5px; color:var(--muted); font-weight:400; }
-  .spec-details[open] > summary::after{ content:'－ 閉じる'; }
-  .spec-details[open] > summary{ margin-bottom:14px; }
-  .fig-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; margin-top: 10px; }
-  .fig-item label{ margin: 0 0 4px; font-size: 12px; color: var(--text); line-height:1.35; }
-  .fig-item label b{ color: var(--gold); margin-right: 2px; }
-  .fig-tag{ display:block; font-size: 10.5px; color: var(--muted); }
-  .fig-item input{ padding: 8px 10px; }
-  .jump{ display:flex; gap:10px; max-width:420px; margin:16px auto 0; }
-  .jump a{ flex:1; padding:10px 8px; border-radius:10px; border:1px solid var(--teal); color:var(--teal); text-decoration:none; font-weight:700; font-size:13.5px; font-family:'Zen Kaku Gothic New',sans-serif; line-height:1.3; }
-  .jump a small{ display:block; font-size:11px; font-weight:500; color:var(--muted); }
-  .reco{ max-width:460px; margin:16px auto 0; padding:12px 14px; border-radius:12px; border:1px solid var(--gold); background:#e8a93b14; text-align:left; font-size:13px; color:var(--text); line-height:1.6; }
-  .reco b:first-child{ display:block; color:var(--gold); font-size:14.5px; margin-bottom:2px; font-family:'Zen Kaku Gothic New',sans-serif; }
-  .reco-box{ margin-top:14px; padding:12px 14px 14px; border-radius:12px; border:1px solid var(--gold); background:#e8a93b0f; }
-  .reco-box .reco-h{ margin:0 0 2px; font-size:14px; font-weight:900; color:var(--gold); font-family:'Zen Kaku Gothic New',sans-serif; }
-  .reco-box label{ margin-top:8px; }
-  #mainCard{ scroll-margin-top: 12px; }
-  .machine{ margin: 0 auto 14px; width: 130px; }
-  .machine img{ display:block; width:100%; height:auto; filter: drop-shadow(0 8px 24px #d9a44155); }
-  .hero p + p{ margin-top:6px; }
-  #figSpec td, #figSpec th{ padding: 4px 1px; font-size: 11.5px; }
-
-  .guide p{ font-size:13.5px; line-height:1.8; margin:6px 0 10px; }
-  .guide .sub-h{ margin-top:16px; }
-  .tagnav{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; max-width:460px; margin:16px auto 0; }
-  .tagnav a{ padding:7px 13px; border-radius:999px; border:1px solid var(--line); background:var(--panel); color:var(--text); text-decoration:none; font-size:13px; font-weight:700; font-family:'Zen Kaku Gothic New',sans-serif; }
-  .tagnav a::before{ content:'# '; color:var(--gold); }
-  .tagnav a:active{ border-color:var(--teal); }
-  #gousei, #uchikata, #guide{ scroll-margin-top: 12px; }
-  table.rate{ width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; font-variant-numeric: tabular-nums; }
-  table.rate th, table.rate td{ padding:7px 3px; text-align:center; border-bottom:1px solid var(--line); }
-  table.rate th{ color:var(--muted); font-weight:500; font-size:12px; }
-  table.rate td:first-child{ white-space:nowrap; }
-  table.rate tr.hi td{ color:var(--gold); }
-  .steps{ margin:6px 0 4px; padding-left:20px; font-size:13.5px; }
-  .steps li{ margin-bottom:6px; }
-  .steps b{ color:var(--gold); }
-  .uchi h3{ font-size:14.5px; margin:18px 0 6px; }
-  .uchi h3:first-of-type{ margin-top:4px; }
-  .note-s{ font-size:12px; color:var(--muted); margin:4px 0 0; }
-  .notice{ margin:0 0 4px; padding:10px 14px; border:1px solid var(--gold-dim); border-radius:10px; background:#2a2312; color:#f0d9a6; font-size:13px; }
-  #know, #cherryB{ scroll-margin-top: 12px; }
-  .cb-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-top:6px; }
-  .cb-item{ margin:0; padding:8px; border:1px solid var(--line); border-radius:10px; background:var(--panel-2); }
-  .cb-item.cb-b{ border-color: var(--gold); background:#e8a93b14; }
-  .cb-item svg{ display:block; width:100%; height:auto; }
-  .cb-item figcaption{ font-size:11.5px; line-height:1.5; margin-top:6px; }
-  .cb-item figcaption b:first-child{ display:block; font-size:13px; color:var(--text); }
-  .cb-item.cb-b figcaption b:first-child{ color:var(--gold); }
-  .cb-item figcaption span{ display:block; color:var(--muted); margin-top:2px; }
-  @media (max-width:420px){ .cb-grid{ grid-template-columns: 1fr 1fr; } .cb-item.cb-b{ grid-column: 1 / -1; } .cb-item.cb-b svg{ max-width:180px; margin:0 auto; } }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'M PLUS 1p',sans-serif;line-height:1.7;padding-bottom:72px;}
+  .dot{font-variant-numeric:tabular-nums;font-weight:700;}
+  .led{font-family:'DotGothic16',monospace;font-weight:400;}
+  .wrap{max-width:520px;margin:0 auto;}
+  a{color:var(--amber);}
+  .bar-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:12px;}
+  .bar-top a{text-decoration:none;font-weight:800;font-size:14px;letter-spacing:.04em;}
+  .bar-top span{color:var(--muted);}
+  .hero{display:flex;gap:14px;padding:18px 16px 14px;align-items:flex-end;}
+  .hero img{width:140px;height:auto;flex-shrink:0;background:#fff;border-radius:4px;}
+  .hero .new{align-self:flex-start;background:var(--amber);color:var(--bg);font-size:12px;padding:1px 6px;}
+  .hero h1{margin:6px 0 4px;font-size:22px;line-height:1.3;font-weight:800;}
+  .hero p{margin:0;font-size:12px;color:var(--muted);line-height:1.6;}
+  .lead{margin:0 16px;padding:12px 14px;background:#1b1a17;border-top:3px solid var(--amber);font-size:13.5px;}
+  .lead b.h{display:block;color:var(--amber);font-size:15.5px;font-weight:800;margin-bottom:2px;}
+  .lead p{margin:0;}
+  .pcats{margin:4px 0 10px;}
+  .pcrow{display:grid;grid-template-columns:minmax(0,1fr) 72px 64px;gap:8px;align-items:center;margin:0 0 6px;}
+  .pcrow label{margin:0;font-size:13px;line-height:1.35;}
+  .pcrow input{width:100%;background:var(--led-bg);border:1px solid var(--amber-dim);color:var(--amber);font-family:'DotGothic16',monospace;font-size:20px;text-align:right;padding:6px 8px;border-radius:3px;}
+  .pcrow input::placeholder{color:#5a4316;}
+  .pcrow button{height:40px;background:#26262a;color:var(--text);border:1px solid #3a3a3e;border-radius:4px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;}
+  .pcrow button:active{background:#34343a;}
+  .pcrow label{color:var(--text);}
+  .ptog{display:flex;gap:8px;align-items:center;margin:8px 2px 0;font-size:13px;color:var(--muted);}
+  .ptog input{width:18px;height:18px;margin:0;}
+  .facts{margin:0 0 10px;padding:0;font-size:12px;line-height:1.7;color:var(--muted);}
+  .facts p{margin:0;}
+  .scrjump{display:block;margin-top:10px;padding:9px 10px;border:1px solid var(--amber);border-radius:4px;color:var(--amber);font-weight:700;font-size:13.5px;text-decoration:none;text-align:center;}
+  .lead .warn{margin-top:8px;padding-top:8px;border-top:1px dashed #3a3730;font-size:12px;color:var(--muted);}
+  .jump{display:flex;gap:0;margin:14px 16px 0;border:1px solid var(--line);}
+  .jump a{flex:1;text-align:center;padding:8px 0;font-size:12px;color:var(--muted);text-decoration:none;border-left:1px solid var(--line);}
+  .jump a:first-child{border-left:none;}
+  .data{margin:16px 16px 0;background:#050505;border:2px solid #2f2f31;border-radius:6px;padding:14px 12px 12px;}
+  .data-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;}
+  .data-h .dot{font-family:'DotGothic16',monospace;font-weight:400;font-size:13px;color:var(--muted);letter-spacing:.1em;}
+  .data-h small{font-size:11px;color:var(--muted);}
+  .cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+  .cells{align-items:end;}
+  .cells label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .cells input{width:100%;background:var(--led-bg);border:1px solid var(--amber-dim);color:var(--amber);font-family:'DotGothic16',monospace;font-size:26px;text-align:right;padding:6px;border-radius:3px;}
+  .cells input::placeholder{color:#5a4316;}
+  input:focus,button:focus-visible,.tile:focus-within{outline:2px solid var(--amber);outline-offset:1px;}
+  .taps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px;}
+  .taps button{height:48px;background:#26262a;color:var(--text);border:1px solid #3a3a3e;border-radius:4px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;}
+  .taps button:active{background:#34343a;}
+  .taps button.undo{color:var(--muted);font-weight:500;}
+  .rates{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:13.5px;color:var(--muted);flex-wrap:wrap;}
+  .rates b{color:var(--amber);font-weight:800;}
+  .mini{position:fixed;left:14px;bottom:16px;z-index:899;display:flex;align-items:center;gap:8px;width:auto;margin:0;padding:8px 14px 8px 10px;background:#141414;border:2px solid var(--amber);border-radius:999px;color:var(--text);font-family:inherit;cursor:pointer;text-align:left;box-shadow:0 6px 20px #0008;max-width:calc(100% - 200px);}
+  .mini.away{opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s;}
+  .mini{transition:opacity .2s,transform .2s;}
+  .mini[hidden]{display:none;}
+  .mini-bars{display:flex;align-items:flex-end;gap:2px;height:26px;flex:none;}
+  .mini-bars span{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px;}
+  .mini-bars i{display:block;width:6px;background:#5c5a55;min-height:2px;}
+  .mini-bars .hi i{background:var(--amber);}
+  .mini-bars em{display:none;}
+  .mini-t{font-size:10.5px;color:var(--muted);line-height:1.2;white-space:nowrap;}
+  .mini-t b{display:block;font-size:15px;color:var(--amber);font-weight:800;font-variant-numeric:tabular-nums;}
+  #result{margin:16px 16px 0 !important;padding:12px 12px 14px;border:2px solid var(--amber);border-radius:6px;background:#0b0b0b;}
+  #result .sh{border-bottom-color:#3a2c10;}
+  .rates small{font-size:11px;margin-left:4px;}
+  .hint{font-size:12px;color:var(--muted);line-height:1.6;margin:6px 0 0;}
+  .data .hint{margin:8px 0 0;font-size:11.5px;color:var(--muted);line-height:1.6;}
+  .pdata{margin-top:10px;} .pcard{border:1px solid #2f2f31;border-radius:4px;padding:10px;margin-top:10px;} .pcard:first-of-type{margin-top:0;} .pcard .pt{margin:0;font-size:14px;font-weight:800;color:var(--text);} .pcard .pr{margin:2px 0 8px;font-size:11.5px;color:var(--muted);line-height:1.6;} .pdata .cells input{font-size:22px;} .pdata .taps button{height:44px;}
+  .judge{display:block;width:calc(100% - 32px);margin:12px 16px 0;height:54px;background:var(--amber);color:var(--bg);border:none;border-radius:4px;font-family:inherit;font-weight:800;font-size:17px;letter-spacing:.08em;cursor:pointer;}
+  .judge:active{transform:translateY(1px);}
+  section{margin:24px 16px 0;}
+  .sh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:6px;margin:0 0 10px;}
+  .sh h2{margin:0;font-size:15.5px;font-weight:800;}
+  .sh small{font-size:12px;color:var(--muted);}
+  #pieWrap{margin-top:2px;}
+  .legend-row{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;font-size:13px;margin-bottom:6px;}
+  .legend-row .sl{width:44px;color:var(--muted);}
+  .legend-row.hi .sl{color:var(--amber);}
+  .legend-row .track{flex:1;height:14px;background:#1b1b1d;}
+  .legend-row .swatch{display:block;height:14px;background:#5c5a55;}
+  .legend-row.hi .swatch{background:var(--amber);}
+  .legend-row .pct{width:50px;text-align:right;}
+  .legend-row.cut{opacity:.35;}
+  .summary{font-size:13.5px;line-height:1.7;}
+  .summary .big{font-variant-numeric:tabular-nums;font-weight:800;color:var(--amber);font-size:21px;}
+  .summary .meta{display:block;font-size:12px;color:var(--muted);margin-top:4px;}
+  .ev{margin-top:12px;padding:12px;border:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;}
+  .ev .n{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px;}
+  .ev .n.pos{color:var(--amber);} .ev .n.neg{color:#ff7a6b;}
+  .ev small{font-size:11.5px;color:var(--muted);}
+  .tip{margin-top:12px;font-size:12.5px;color:var(--muted);}
+  .tip a{font-weight:700;}
+  .sub{margin:12px 0 6px;font-size:12px;color:var(--muted);}
+  .tiles{display:grid;gap:6px;}
+  .tile{position:relative;min-height:56px;background:#1b1a17;border:1px solid #3a3a3e;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;text-align:center;padding:4px 2px;}
+  .tile input{position:absolute;opacity:0;width:1px;height:1px;}
+  .tile .tn{font-size:12px;font-weight:700;line-height:1.3;}
+  .tile .tv{font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);}
+  .tile:has(input:checked){background:var(--amber);border-color:var(--amber);color:var(--bg);}
+  .tile:has(input:checked) .tv{color:var(--bg);}
+  .floor{margin:10px 0 0;font-size:12.5px;color:var(--muted);}
+  .floor b{color:var(--amber);font-weight:700;}
+  .scrgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 6px;}
+  .scr{margin:0;background:#1b1a17;border:1px solid #3a3a3e;border-radius:4px;overflow:hidden;}
+  .scr[data-check]{cursor:pointer;}
+  .scr img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:contain;background:#111;font-size:11px;color:var(--muted);}
+  .scr figcaption{padding:5px 6px 6px;display:flex;flex-direction:column;gap:1px;}
+  .scr .sn{font-size:12.5px;font-weight:700;line-height:1.3;}
+  .scr .sm{font-size:12px;color:var(--muted);line-height:1.3;}
+  .scr.k-k .sm{color:var(--amber);font-weight:700;}
+  .scr.k-m .sm{color:#8fb7d9;}
+  .scr.on{border-color:var(--amber);box-shadow:0 0 0 2px var(--amber) inset;}
+  .scr.on .sn::after{content:"  ✓ 絞り込み中";color:var(--amber);font-size:11px;}
+  .scrnote{font-size:11.5px;color:var(--muted);margin:2px 0 10px;}
+  .scrnote a{color:var(--muted);}
+  .scrmore{display:block;margin:4px 0 10px;padding:9px 10px;border:1px solid #3a3a3e;border-radius:4px;color:var(--fg,#eee);font-size:13px;font-weight:700;text-decoration:none;text-align:center;}
+  .scrcopyt{font-size:10.5px;color:var(--muted);margin:0 0 14px;}
+  .scrcopy{display:block;max-width:100%;height:auto;background:#fff;border-radius:3px;margin:0 0 14px;}
+  .refs{margin:12px 0 0;padding-left:18px;font-size:12px;color:var(--muted);}
+  .refs li{margin-bottom:4px;}
+  .outlink{display:inline-block;margin-top:10px;font-size:12.5px;text-decoration:none;}
+  .memo{margin:24px 16px 0;padding:14px;border:1px dashed #3a3a3e;font-size:13px;}
+  .memo .dot{display:block;font-weight:700;color:var(--amber);font-size:12px;margin-bottom:4px;}
+  .memo p{margin:0;}
+  .list{margin:0;padding-left:18px;font-size:13px;}
+  .list li{margin-bottom:6px;} .list b{color:var(--amber);font-weight:700;}
+  table.t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13.5px;}
+  table.t th{color:var(--muted);font-weight:400;text-align:right;padding:6px 0;}
+  table.t th:first-child,table.t td:first-child{text-align:left;}
+  table.t td{text-align:right;padding:6px 0;border-top:1px solid #222224;}
+  table.t tr.hi td{color:var(--amber);}
+  .note{margin:8px 0 0;font-size:11.5px;color:var(--muted);}
+  .steps{margin:4px 0 0;padding-left:20px;font-size:13px;} .steps li{margin-bottom:5px;}
+  h3{font-size:13.5px;margin:14px 0 4px;}
+  .guide p{font-size:13.5px;line-height:1.85;margin:4px 0 10px;}
+  details summary{cursor:pointer;font-size:13px;color:var(--muted);list-style:none;}
+  details summary::-webkit-details-marker{display:none;}
+  details summary::before{content:'＋ ';} details[open] summary::before{content:'－ ';}
+  #specBody input{width:100%;background:var(--panel-2);border:1px solid var(--line);color:var(--text);font-family:inherit;font-variant-numeric:tabular-nums;font-size:13px;text-align:right;padding:4px;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .row2 label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px;}
+  .row2 input{width:100%;background:var(--panel-2);border:1px solid var(--line);color:var(--text);padding:8px;font-family:inherit;font-size:14px;border-radius:3px;}
+  .card{background:transparent;}
+  .btn-primary{background:var(--amber);color:var(--bg);border:none;border-radius:4px;padding:10px 12px;font-weight:800;text-decoration:none;display:inline-block;text-align:center;font-family:inherit;}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:4px;padding:10px 12px;font-family:inherit;}
+  .rel{margin:28px 16px 0;}
+  .rel h2{font-size:15px;margin:0 0 10px;}
+  .rel li a{border-radius:3px !important;}
+  .ad-slot{display:none;}
+  footer{margin-top:28px;padding:16px;border-top:1px solid var(--line);font-size:11.5px;color:#8d8980;}
+  footer a{color:#8d8980;margin-right:12px;}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZFM94DE8Y3"></script>
@@ -215,428 +186,382 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9150472731628445" crossorigin="anonymous"></script>
 </head>
 <body>
+<div class="wrap">
+<nav class="bar-top"><a href="../">設定示唆くん</a><span><a href="../list/" style="font-size:12px;font-weight:500;color:var(--muted);">機種一覧</a></span></nav>
 
-<nav class="topnav"><a href="../">← 機種一覧（設定示唆くん）</a></nav>
-<div class="hero">
-  <figure class="machine"><img src="machine.webp" width="130" height="198" alt="沖ドキ！BLACKの筐体"></figure>
-  <h1>沖ドキ！BLACK<br>設定判別</h1>
-  <p>回転数と初当り、チェリーBの回数で、設定1・2・3・5・6の可能性を推定します</p>
-  <p style="font-size:12.5px; margin-top:6px;">2024年7月導入の「沖ドキ！BLACK」（ミズホ）です。設定は1・2・3・5・6の5段階（設定4はありません）。沖ドキ！GOLD・ゴージャス・DUOアンコールとは数値が違います</p>
-  <nav class="tagnav" aria-label="ページ内の目次">
-    <a href="#mainCard">判別する</a>
-    <a href="#gousei">合成確率</a>
-    <a href="#uchikata">打ち方</a>
-    <a href="#guide">判別のコツ</a>
-  </nav>
-  <div class="reco"><b>いちばん効くのはチェリーB</b>左リール下段にチェリーが止まり、中リールも下段にチェリーが並ぶ形（下段テンパイ）がチェリーBです。設定1で1/168.0、設定6で1/128.5（約1.31倍）と、初当りより大きな差があります。<a href="#cherryB" style="color:var(--teal);">形を図で見る↓</a></div>
+<header class="hero">
+  <img src="machine.webp" width="140" height="214" alt="沖ドキ！BLACKの筐体">
+  <div>
+    <h1>沖ドキ！<br>BLACK</h1>
+    <p>ミズホ／2024年7月1日導入／設定4なし<br>初当り 1/288.7〜1/243.1・チェリーB 1/168.0〜1/128.5<br>機械割 97.2〜108.6%</p>
+  </div>
+</header>
+
+<div class="lead">
+  <b class="h">チェリーBを数える。</b>
+  <p>初当りは設定1の1/288.7から設定6の1/243.1まで約1.19倍しか違わない。チェリーBは1/168.0→1/128.5で約1.31倍。3000Gで20回前後出るので、初当りと一緒に数えると精度が上がる。</p>
+  <p class="warn">初当りの設定差が小さい機種です。連チャンを除いた初当りは設定1と6で約1.19倍の差しかありません。チェリーBも数えて、回転数を重ねて見てください。</p>
 </div>
 
-<div class="wrap">
+<nav class="jump" aria-label="ページ内の目次"><a href="#mainCard">判別</a><a href="#hints">示唆</a><a href="#gousei">設定差</a><a href="#uchikata">打ち方</a><a href="#guide">解説</a></nav>
 
-  <p class="notice"><b>⚠ この機種は初当りの設定差が小さめです。</b>連チャンを除いた初当りは設定1で1/288.7、設定6で1/243.1（約1.19倍）しか違いません。チェリーBも数えて、合わせて判断してください。</p>
+<div id="mainCard">
+<div style="margin:0 16px;"><button type="button" data-sc-open></button></div>
+<div class="data">
+  <div class="data-h"><span class="dot">DATA</span><small>総回転はデータカウンターの数字でOK</small></div>
+  <div class="cells" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+    <div><label for="totalG">総回転</label><input type="number" id="totalG" inputmode="numeric" placeholder="0"></div>
+    <div><label for="htCount">初当り</label><input type="number" id="htCount" inputmode="numeric" placeholder="0"></div>
+    
+    <div><label for="cbCount">チェリーB</label><input type="number" id="cbCount" inputmode="numeric" placeholder="-"></div>
+    
+  </div>
+  <div class="taps" style="grid-template-columns:repeat(4,minmax(0,1fr));">
+    <button type="button" data-add="totalG" data-n="100">+100G</button>
+    <button type="button" data-add="htCount" data-n="1">初当り +1</button>
+    
+    <button type="button" data-add="cbCount" data-n="1">チェB +1</button>
+    
+    <button type="button" class="undo" id="undoBtn">1つ戻す</button>
+  </div>
+  <div class="rates dot">
+    <span>初当り <b id="liveA">―</b><small id="liveANote"></small></span>
+    <span>チェB <b id="liveB">―</b><small id="liveBNote"></small></span>
+    
+  </div>
+  <p class="hint">初当りは、前回のボーナスから<b>33G以上</b>回して当たったボーナスの回数です（32G以内の連チャンは数えません）。データカウンターの回数は連チャン込みのことが多いので数え直してください。チェリーBは順押しで左リール下段にチェリー、中リールも下段にチェリーが並ぶ形です。途中から数えた時はチェリーBを空欄にして、初当りだけで計算します。</p>
+</div>
 
-  <!-- 0. 知っておきたいこと -->
-  <section class="card" id="know">
-    <div class="section-title"><span class="num">!</span><h2>判別の前に知っておきたいこと</h2></div>
-    <ul class="ref-list" style="font-size:13px; color:var(--text);">
-      <li><b style="color:var(--gold);">チェリーB</b>（1/168.0→1/128.5）：いちばん効く要素。数える価値あり</li>
-      <li><b style="color:var(--gold);">初当り</b>（連チャン除く。1/288.7→1/243.1）：差は約1.19倍と小さめ</li>
-      <li>AT中の伸び（連チャン）：設定差はほぼなし。引き戻し（1/160.6→1/155.3）・チャンス（1/72.4→1/71.1）はほぼ同じで、天国・ドキドキなどのモードは全設定共通です</li>
-      <li>スイカでのボーナス当選率：通常A・Bで2.8%→4.0%と差はありますが、滞在モードが見えないので参考程度</li>
-      <li>確役B（左リール第1停止でスイカ小V型になる役）：1/16384.0→1/6553.6。複数回見えたら高設定の期待が上がりますが、1日に1回見えるかどうかの確率です</li>
-      <li>テンパイボイス・楽曲・ハイビスカス・終了画面は、どれも<b>設定ではなくモードの示唆</b>です</li>
+<button class="judge" id="calcBtn" style="display:none;">判別する</button>
+
+<button type="button" class="mini" id="miniRes" hidden><span class="mini-bars" id="miniBars"></span><span class="mini-t" id="miniTxt"></span></button>
+<section id="result">
+  <div class="sh"><h2>結果</h2><small>入れた分でその場で計算</small></div>
+  <div id="pieWrap" style="display:none;"><div id="legend"></div></div>
+  <div id="topSetting" class="summary"><p style="margin:0;font-size:12.5px;color:var(--muted);">数えたものを入れると、設定1〜6（設定4なし）の可能性がここに出ます。入れた分だけ、その場で計算し直します。</p></div>
+  <div class="ev" id="evOutput" style="display:none;"></div>
+  <div class="tip" id="tipPromptCalc" style="display:none;">勝ったら10円でもいいので <a href="https://ofuse.me/cec8e32a" target="_blank" rel="noopener">投げ銭</a> ください。</div>
+</section>
+</div>
+
+<section id="optionalCard">
+  <div id="hints">
+    <div class="sh"><h2>示唆</h2><small>まだ未公表</small></div>
+    <div id="floorGroup"></div>
+    <p class="floor" id="floorNow" style="font-size:13px;color:var(--text);">設定を示唆する演出は公表されていません。ハイビスカスの光り方・テンパイボイス・BGMは、どれもモード（連チャン）の示唆です。</p>
+    <ul class="refs">
+        <li><b>確定役B</b>（左リール第1停止でスイカ小V型）：設定1 1/16384.0→設定6 1/6553.6。1日に1回見えるかどうかの確率なので計算には入れていませんが、複数回見えたら高設定の期待が上がります</li>
+        <li><b>スイカでのボーナス当選率</b>（通常A・B）：設定1 2.8%→設定6 4.0%。引き戻し7.5%→8.8%、チャンス9.2%→10.7%。滞在モードが見えないので参考程度です</li>
+        <li><b>通常A・B滞在時のボーナス確率</b>：1/313.2→1/257.2。引き戻し（1/160.6→1/155.3）とチャンス（1/72.4→1/71.1）はほぼ差がなく、天国・ドキドキ・黒ドキなどのモードは全設定共通です</li>
+        <li><b>チェリーでのボーナス当選率</b>（通常A・B）：1.1%〜1.2%でほぼ差がありません</li>
+        <li><b>チェリー合算</b>は1/35.0→1/32.9。チェリーA（1/44.3）が全設定共通なので、合算ではなくBだけを数えてください</li>
     </ul>
-  </section>
+  </div>
+  <details style="margin-top:16px;">
+    <summary>期待差枚の計算条件</summary>
+    <div class="row2" style="margin-top:8px;">
+      <div><label for="closingTime">閉店時刻</label><input type="time" id="closingTime" value="22:45"></div>
+      <div><label for="spinsPerHour">1時間の回転数</label><input type="number" id="spinsPerHour" value="700"></div>
+    </div>
+    <button class="btn-ghost" id="recalcBtn" type="button" style="width:100%;margin-top:10px;">この条件で再計算</button>
+  </details>
+</section>
 
-  <!-- 1. 実戦データ → 判別 -->
-  <section class="card" id="mainCard">
-    <div class="section-title"><span class="num">1</span><h2>実戦データで判別</h2></div>
-    <label for="totalG" style="margin-top:0;">総回転数</label>
-    <input type="number" id="totalG" inputmode="numeric" placeholder="例：5000">
-    <label for="hitCount">初当り回数（連チャン除く）</label>
-    <input type="number" id="hitCount" inputmode="numeric" placeholder="例：19">
-    <div class="live-rate">
-      <span>初当り確率</span>
-      <span><b id="liveHit">ー</b><small id="liveHitNote"></small></span>
-    </div>
-    <p class="hint">総回転数はデータカウンターのゲーム数でOKです。初当りは、前回のボーナスから<b>33G以上</b>回して当たったボーナスの回数（32G以内の連チャンは数えません）。チェリーBは下の「もっと細かく」から入れると精度が上がります（任意）。<a class="mini-link ref-out" data-sec="spec" href="https://chonborista.com/slot/universal-slot/212411/" target="_blank" rel="noopener">設定差↗</a></p>
-    <button class="btn-primary btn-judge" id="calcBtn">この数字で判別する</button>
+<div class="memo"><span class="dot">運営メモ 12/20</span><p>昔のデザインから作り直しました。数値は10月の確認時から変わっていません（初当り・機械割は1geki・パチセブン、BIG・REGはパチセブン・ちょんぼりすた、チェリーBは1geki・ちょんぼりすた・DMMぱちタウンで一致）。数字の並びは沖ドキ！ゴージャスとほぼ同じで、ゴージャスのほうが初当りと機械割が少しだけ上です。</p></div>
 
-    <div class="pie-wrap" id="pieWrap" style="display:none;">
-      <div class="pie" id="pieChart"></div>
-      <div class="legend" id="legend"></div>
-    </div>
-    <div id="topSetting"></div>
-    <div class="ev-output" id="evOutput" style="display:none;"></div>
-    <div class="tip-prompt" id="tipPromptCalc" style="display:none;">
-      <p style="margin:0 0 10px; font-size:13.5px;">勝ったら10円でもいいので投げ銭ください🍶</p>
-      <a class="btn-ghost" style="display:block; text-align:center; text-decoration:none;" href="https://ofuse.me/cec8e32a" target="_blank" rel="noopener">投げ銭する</a>
-    </div>
-    <p class="hint">初当りとチェリーBの回数の二項分布の尤度から、設定ごとの相対的な可能性をベイズ的に算出しています（事前は一様）。回転数が少ないうちはブレが大きくなります。統計的な目安であり、実際の設定を保証するものではありません。</p>
-  </section>
+<section id="know">
+  <div class="sh"><h2>先に知っておくこと</h2></div>
+  <ul class="list">
+      <li><b>初当り</b>（連チャン除く）1/288.7→1/243.1（約1.19倍）。3000Gの平均は設定1で約10.4回、設定6で約12.3回</li>
+      <li><b>チェリーB</b> 1/168.0→1/128.5（約1.31倍）。いちばん効く項目。チェリーA（1/44.3）は全設定共通</li>
+      <li><b>BIG</b> 1/214.1→1/160.8、<b>REG</b> 1/292.5→1/239.0（どちらも連チャン込み）</li>
+      <li>設定は<b>1・2・3・5・6</b>の5段階（設定4はありません）</li>
+      <li><b>天井</b>は999G。設定変更時は約40%でチャンスモード（天井200G）へ、通常A・Bでも25.0%で天井が399Gに短縮</li>
+      <li><b>黒ドキモード</b>は移行すれば次回天国以上が濃厚。ハイビスカスの光り方・テンパイボイス・BGMは<b>モードの示唆</b>で、設定とは関係ありません</li>
+  </ul>
+</section>
 
-  <!-- 2. チェリーBの見分け方 -->
-  <section class="card" id="cherryB">
-    <div class="section-title"><span class="num">2</span><h2>チェリーBの見分け方（図解）</h2></div>
-    <p class="hint" style="margin-top:0;">順押し（左リールから）で、<b>左リールの下段（角）にチェリー</b>が止まったら、<b>中リールのチェリーの位置</b>を見ます。図は自前の模式図です。</p>
-    <div class="cb-grid">
-      <figure class="cb-item cb-b">
-        <svg viewBox="0 0 132 108" role="img" aria-label="チェリーB：左下段と中下段にチェリー" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="124" height="94" rx="6" fill="#f4f1ea"/><rect x="6" y="6" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><rect x="6" y="36" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><rect x="6" y="66" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><rect x="46" y="6" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><rect x="46" y="36" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><rect x="46" y="66" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><rect x="86" y="6" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><rect x="86" y="36" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><rect x="86" y="66" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><path d="M22.0,82.0 Q26.0,70.0 32.0,69.0 M30.0,83.0 Q30.0,73.0 32.0,69.0" stroke="#5c8a3a" stroke-width="1.6" fill="none"/><circle cx="22.0" cy="84.0" r="5" fill="#e04f5f"/><circle cx="30.0" cy="85.0" r="5" fill="#c93a4c"/><path d="M62.0,82.0 Q66.0,70.0 72.0,69.0 M70.0,83.0 Q70.0,73.0 72.0,69.0" stroke="#5c8a3a" stroke-width="1.6" fill="none"/><circle cx="62.0" cy="84.0" r="5" fill="#e04f5f"/><circle cx="70.0" cy="85.0" r="5" fill="#c93a4c"/><rect x="94" y="12" width="24" height="78" rx="4" fill="#ddd6c8"/><text x="106.0" y="55.0" font-size="9" fill="#776f60" text-anchor="middle">回転中</text><line x1="10" y1="81.0" x2="122" y2="81.0" stroke="#e8a93b" stroke-width="3" stroke-dasharray="5 3" opacity=".9"/></svg>
-        <figcaption><b>チェリーB</b>中リールも<b>下段</b>にチェリー（下段に横一直線でテンパイ）<span>設定差あり → 数える</span></figcaption>
-      </figure>
-      <figure class="cb-item">
-        <svg viewBox="0 0 132 108" role="img" aria-label="チェリーA：左下段と中中段にチェリー（右上がり）" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="124" height="94" rx="6" fill="#f4f1ea"/><rect x="6" y="6" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><rect x="6" y="36" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><rect x="6" y="66" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><rect x="46" y="6" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><rect x="46" y="36" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><rect x="46" y="66" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><rect x="86" y="6" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><rect x="86" y="36" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><rect x="86" y="66" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><path d="M22.0,82.0 Q26.0,70.0 32.0,69.0 M30.0,83.0 Q30.0,73.0 32.0,69.0" stroke="#5c8a3a" stroke-width="1.6" fill="none"/><circle cx="22.0" cy="84.0" r="5" fill="#e04f5f"/><circle cx="30.0" cy="85.0" r="5" fill="#c93a4c"/><path d="M62.0,52.0 Q66.0,40.0 72.0,39.0 M70.0,53.0 Q70.0,43.0 72.0,39.0" stroke="#5c8a3a" stroke-width="1.6" fill="none"/><circle cx="62.0" cy="54.0" r="5" fill="#e04f5f"/><circle cx="70.0" cy="55.0" r="5" fill="#c93a4c"/><rect x="94" y="12" width="24" height="78" rx="4" fill="#ddd6c8"/><text x="106.0" y="55.0" font-size="9" fill="#776f60" text-anchor="middle">回転中</text><line x1="12.0" y1="91.0" x2="120.0" y2="11.0" stroke="#8993a1" stroke-width="2.5" stroke-dasharray="5 3" opacity=".9"/></svg>
-        <figcaption><b>チェリーA</b>中リールは<b>中段</b>にチェリー（右上がりでテンパイ）<span>設定差なし</span></figcaption>
-      </figure>
-      <figure class="cb-item">
-        <svg viewBox="0 0 132 108" role="img" aria-label="チェリーA：中リールのチェリーが上段（テンパイしない）" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="124" height="94" rx="6" fill="#f4f1ea"/><rect x="6" y="6" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><rect x="6" y="36" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><rect x="6" y="66" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><rect x="46" y="6" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><rect x="46" y="36" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><rect x="46" y="66" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><rect x="86" y="6" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><rect x="86" y="36" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><rect x="86" y="66" width="40" height="30" fill="none" stroke="#c9c2b3" stroke-width="1"/><path d="M22.0,82.0 Q26.0,70.0 32.0,69.0 M30.0,83.0 Q30.0,73.0 32.0,69.0" stroke="#5c8a3a" stroke-width="1.6" fill="none"/><circle cx="22.0" cy="84.0" r="5" fill="#e04f5f"/><circle cx="30.0" cy="85.0" r="5" fill="#c93a4c"/><path d="M62.0,22.0 Q66.0,10.0 72.0,9.0 M70.0,23.0 Q70.0,13.0 72.0,9.0" stroke="#5c8a3a" stroke-width="1.6" fill="none"/><circle cx="62.0" cy="24.0" r="5" fill="#e04f5f"/><circle cx="70.0" cy="25.0" r="5" fill="#c93a4c"/><rect x="94" y="12" width="24" height="78" rx="4" fill="#ddd6c8"/><text x="106.0" y="55.0" font-size="9" fill="#776f60" text-anchor="middle">回転中</text></svg>
-        <figcaption><b>チェリーA</b>中リールのチェリーが<b>上段</b>、またはチェリーなし（テンパイしない）<span>設定差なし</span></figcaption>
-      </figure>
-    </div>
-    <ul class="ref-list" style="margin-top:10px;">
-      <li>右リールは何が止まっても関係ありません（フリー打ちでOK）</li>
-      <li>中押しの時は、<b>右リール上段</b>にチェリーかBARが止まればチェリーB、ブランクならチェリーAです</li>
-      <li>チェリー合算（1/35.0→1/32.9）は差が小さいので、合算ではなくBだけを数えてください</li>
-    </ul>
-    <a class="hint-link ref-out" data-sec="cherry" href="https://1geki.jp/slot/s_oki_doki_black/2/" target="_blank" rel="noopener">実機の停止形を見る（1geki）↗</a>
-  </section>
+<section id="gousei">
+  <div class="sh"><h2>設定差・機械割</h2></div>
+  <section class="facts" aria-label="設定差の要点"><p>沖ドキ！BLACK（ミズホ）の設定差：初当りは設定1の1/288.7から設定6の1/243.1（約1.19倍）、チェリーBは設定1の1/168.0から設定6の1/128.5（約1.31倍）。機械割は97.2%（設定1）〜108.6%（設定6）。設定示唆はまだ公表されていません。設定4はありません。</p></section>
+  <table class="t">
+    <thead><tr><th>設定</th><th>初当り</th><th>チェリーB</th><th>機械割</th></tr></thead>
+    <tbody>
+        <tr><td>1</td><td>288.7</td><td>168.0</td><td>97.2</td></tr>
+        <tr><td>2</td><td>277.9</td><td>152.4</td><td>98.7</td></tr>
+        <tr><td>3</td><td>265.8</td><td>145.6</td><td>101.9</td></tr>
+        <tr class="hi"><td>5</td><td>254.1</td><td>136.5</td><td>104.8</td></tr>
+        <tr class="hi"><td>6</td><td>243.1</td><td>128.5</td><td>108.6</td></tr>
+    </tbody>
+  </table>
+  <p class="note">確率は「1/〇〇」の分母。初当り・機械割は1geki・パチセブン、BIG・REGはパチセブン・ちょんぼりすた、チェリーB・確定役Bは1geki・ちょんぼりすた・DMMぱちタウンで一致。初当りは連チャン（32G以内の当選）を除いた値です。</p>
+</section>
 
-  <!-- 3. 任意 -->
-  <section class="card" id="optionalCard">
-    <div class="section-title"><span class="num">3</span><h2>もっと絞り込む（任意）</h2></div>
-    <div class="opt-block">
-    <button class="btn-ghost btn-small" id="toggleOpt" style="margin-top:0;">＋ チェリーBも入力する（任意）</button>
-    <div class="optional-panel" id="optPanel">
-      <p class="hint" style="margin-top:0;">チェリーBの形は<a href="#cherryB" style="color:var(--teal);">上の図解</a>を見てください。G数は途中から数え始めた時だけ入れます（空欄なら総回転数）。</p>
-      <div class="row2">
-        <div>
-          <label for="koG">チェリーBを数えたG数</label>
-          <input type="number" id="koG" inputmode="numeric" placeholder="空欄＝総回転数">
-        </div>
-        <div>
-          <label for="cherryCount">チェリーB回数</label>
-          <input type="number" id="cherryCount" inputmode="numeric" placeholder="例：37">
-        </div>
-      </div>
-      <div class="live-rate">
-        <span>チェリーB確率</span>
-        <span><b id="liveKo">ー</b><small id="liveKoNote"></small></span>
-      </div>
-    </div>
-    </div>
-    <div class="opt-block">
-      <h3 class="sub-h">期待差枚の計算条件</h3>
-    <div class="row2">
-      <div>
-        <label for="closingTime">閉店時刻</label>
-        <input type="time" id="closingTime" value="22:45">
-      </div>
-      <div>
-        <label for="spinsPerHour">1時間あたりの回転数</label>
-        <input type="number" id="spinsPerHour" value="700">
-      </div>
-    </div>
-    </div>
-    <button class="btn-ghost" id="recalcBtn" type="button">この内容で再計算する</button>
-  </section>
-
-  <!-- 4. 合成確率 -->
-  <section class="card" id="gousei">
-    <div class="section-title"><span class="num">4</span><h2>合成確率・機械割の一覧</h2></div>
-    <table class="rate">
-      <thead><tr><th>設定</th><th>初当り</th><th>通常A・B<br>滞在時</th><th>チェリーB</th><th>機械割</th></tr></thead>
-      <tbody>
-        <tr><td>設定1</td><td>1/288.7</td><td>1/313.2</td><td>1/168.0</td><td>97.2%</td></tr>
-        <tr><td>設定2</td><td>1/277.9</td><td>1/299.2</td><td>1/152.4</td><td>98.7%</td></tr>
-        <tr><td>設定3</td><td>1/265.8</td><td>1/283.9</td><td>1/145.6</td><td>101.9%</td></tr>
-        <tr class="hi"><td>設定5</td><td>1/254.1</td><td>1/269.9</td><td>1/136.5</td><td>104.8%</td></tr>
-        <tr class="hi"><td>設定6</td><td>1/243.1</td><td>1/257.2</td><td>1/128.5</td><td>108.6%</td></tr>
-      </tbody>
-    </table>
-    <p class="note-s">初当りは連チャン（32G以内の当選）を除いたボーナス確率。チェリーA（1/44.3）は全設定共通で、チェリー合算は1/35.0〜1/32.9。引き戻し・チャンスのモードは設定差がほぼなく、天国以上のモードは全設定共通です。天井は999G。</p>
-    <h3 class="sub-h" style="margin-top:18px;">スイカでのボーナス当選率（参考）</h3>
-    <table class="rate">
-      <thead><tr><th>設定</th><th>通常A・B</th><th>引き戻し</th><th>チャンス</th></tr></thead>
-      <tbody>
-        <tr><td>設定1</td><td>2.8%</td><td>7.5%</td><td>9.2%</td></tr>
-        <tr><td>設定2</td><td>2.9%</td><td>7.8%</td><td>9.5%</td></tr>
-        <tr><td>設定3</td><td>3.4%</td><td>8.1%</td><td>9.9%</td></tr>
-        <tr class="hi"><td>設定5</td><td>3.7%</td><td>8.4%</td><td>10.2%</td></tr>
-        <tr class="hi"><td>設定6</td><td>4.0%</td><td>8.8%</td><td>10.7%</td></tr>
-      </tbody>
-    </table>
-    <p class="note-s">チェリーでのボーナス当選率（通常A・B）は1.1%〜1.2%でほぼ差がありません。</p>
-  </section>
-
-  <!-- 5. 打ち方 -->
-  <section class="card uchi" id="uchikata">
-    <div class="section-title"><span class="num">5</span><h2>沖ドキ！BLACKの打ち方</h2></div>
+<section id="uchikata">
+  <div class="sh"><h2>打ち方</h2></div>
     <h3>通常時</h3>
     <ol class="steps">
-      <li><b>順押し</b>（左リールから）で消化し、左リールの上段付近に<b>BAR</b>を狙う</li>
+      <li>順押しで、左リールの上段付近に<b>BAR</b>を狙う</li>
       <li>左リールの角にチェリー、または下段にBARが止まったら、中・右はフリーでOK（チェリーの時は中リールの位置でA・Bを見分ける）</li>
-      <li>上段にスイカが止まったら、中リールはBARを目安にスイカを狙い、右リールはBARを引き込まない位置で止める</li>
+      <li>上段にスイカが止まったら、中・右でスイカを狙う</li>
+    </ol>
+    <h3>チェリーAとBの見分け方</h3>
+    <ol class="steps">
+      <li>順押しで左リール下段にチェリーが止まったら、中リールのチェリーの位置を見る</li>
+      <li>中リールも<b>下段</b>にチェリー（下段に横一直線でテンパイ）＝チェリーB。数える</li>
+      <li>中リールが中段（右上がりでテンパイ）か、チェリーなし＝チェリーA（設定差なし）</li>
+      <li>中押しの時は、右リール上段にチェリーかBARが止まればチェリーB、ブランクならチェリーA</li>
     </ol>
     <h3>ボーナス中</h3>
     <ol class="steps">
       <li>押し順ナビが出たらナビに従う</li>
-      <li>ナビがない時は中押しで、中リール上段付近に<b>BAR</b>を狙う</li>
-      <li>中段にBARが止まったら、右はフリー、左はBARを目安にチェリーを狙う。左下段にスイカが止まった時も、左はBARを目安にチェリーを狙う</li>
+      <li>ナビがない時は変則押しもOK。予告音が鳴ってナビがない時はレア役のチャンスなので、中押しでBARを狙う</li>
     </ol>
     <h3>ボーナスのあと</h3>
     <ol class="steps">
       <li>ボーナス後の<b>32G</b>は連チャンのチャンス。ここで当たったボーナスは初当りに数えません</li>
       <li>やめるときはボーナス後32Gを回してから</li>
     </ol>
-    <p class="note-s">打ち方は解析サイトの記載をもとにまとめたものです。リール配列・停止形の詳しい図は、次のページが詳しいです。</p>
-    <a class="hint-link ref-out" data-sec="uchikata" href="https://1geki.jp/slot/s_oki_doki_black/2/" target="_blank" rel="noopener">打ち方とリール配列を見る（1geki）↗</a>
-    <a class="hint-link ref-out" data-sec="uchikata2" href="https://chonborista.com/slot/universal-slot/212411/" target="_blank" rel="noopener">打ち方と天井を見る（ちょんぼりすた）↗</a>
-  </section>
+  <p class="note">打ち方は解析サイトの記載をもとにまとめたものです。リール配列と停止形の図は、次のページが詳しいです。</p>
+    <a class="outlink ref-out" data-sec="uchikata" href="https://1geki.jp/slot/s_oki_doki_black/" target="_blank" rel="noopener">打ち方とリール配列（1geki） ↗</a>
+    <a class="outlink ref-out" data-sec="uchikata1" href="https://chonborista.com/slot/universal-slot/212411/" target="_blank" rel="noopener">モード・天井・打ち方（ちょんぼりすた） ↗</a>
+</section>
 
-  <!-- 6. 解説 -->
-  <section class="card guide" id="guide">
-    <div class="section-title"><span class="num">6</span><h2>沖ドキBLACKの設定判別の考え方と数えるコツ</h2></div>
-    <h3 class="sub-h">初当りの差は小さい</h3>
-    <p>沖ドキ！BLACKの連チャンを除いた初当りは、設定1で1/288.7、設定6で1/243.1と約1.19倍の差しかありません。3000G回したときの平均は設定1で約10.4回、設定6で約12.3回で、差は2回ほど。設定1の台が13回以上当たる確率も約25％あり、初当りだけで高設定かどうかを見分けるのは困難です。AT中の伸びにかかわる引き戻し・チャンスのモードにも設定差はほぼなく、天国やドキドキなどのモードは全設定共通なので、連チャンの多さや一撃の出玉で設定を見ることもできません。</p>
+<section id="guide" class="guide">
+  <div class="sh"><h2>沖ドキBLACKの設定判別の考え方と数えるコツ</h2></div>
+    <h3>初当りだけでは差が出にくい</h3>
+    <p>沖ドキ！BLACKの連チャンを除いた初当りは、設定1で1/288.7、設定6で1/243.1と約1.19倍の差です。3000G回したときの平均は設定1で約10.4回、設定6で約12.3回で、差は2回ほどしかありません。連チャンにかかわる天国やドキドキ、黒ドキなどのモードは全設定共通で、引き戻しやチャンスのボーナス確率もほとんど変わらないので、連チャンの多さや一撃の出玉から設定を見ることもできません。</p>
     <details class="guide-more"><style>.guide-more>summary{list-style:none;cursor:pointer;display:block;margin:4px 0 2px;padding:9px 0;text-align:center;font-size:13.5px;font-weight:700;color:var(--teal);border:1px solid var(--line);border-radius:8px;}.guide-more>summary::-webkit-details-marker{display:none;}.guide-more .gm-c{display:none;}.guide-more[open]>summary .gm-o{display:none;}.guide-more[open]>summary .gm-c{display:inline;}.guide-more[open]>summary{margin-top:12px;}details.guide-more>summary::before,details.guide-more[open]>summary::before{content:none;}</style><summary><span class="gm-o">続きを読む ▼</span><span class="gm-c">閉じる ▲</span></summary>
-    <h3 class="sub-h">チェリーBがいちばんの判別要素</h3>
-    <p>この機種で頼りになるのはチェリーBです。設定1で1/168.0、設定6で1/128.5と約1.31倍の差があり、3000Gの平均は設定1で約17.9回、設定6で約23.3回になります。このツールと同じ計算で、設定6の台を打ったときに「設定5以上の合計が50％以上」になる割合をシミュレーションすると、初当りだけでは3000Gで約18％、8000Gで約39％でしたが、チェリーBを足すと3000Gで約50％、5000Gで約62％、8000Gで約72％まで上がります。設定1の台で同じ結果になってしまう割合は1割未満です。</p>
-    <h3 class="sub-h">数えるときのコツ</h3>
-    <p>チェリーBは、順押しで左リールの下段にチェリーが止まったときに、中リールも下段にチェリーが並ぶ形です。中段に並ぶ（右上がり）か、並ばない形はチェリーAで、設定差はありません。チェリー合算は1/35.0〜1/32.9と差が小さいので、合算ではなくBだけを数えてください。天井は999Gですが、ハマりの途中から打ち始めても数え方は変わりません。データカウンターの初当り回数は連チャンも含むことがあるので、前回から33G以上で当たった回数を数え直すと正確です。テンパイボイスやハイビスカスの光り方はモードの示唆で、設定とは関係ありません。</p>
+    <h3>チェリーBを足すと少し見えてくる</h3>
+    <p>この機種で頼りになるのはチェリーBです。設定1で1/168.0、設定6で1/128.5と約1.31倍の差があり、3000Gの平均は設定1で約17.9回、設定6で約23.3回になります。このツールと同じ計算で、設定6の台を打ったときに「設定5以上の合計が80％以上」になる割合をシミュレーションすると、初当りだけでは3000Gでほぼ0％、チェリーBを足すと3000Gで約4％、5000Gで約13％、8000Gで約25％でした。1日打ち切っても言い切れないことが多い機種なので、ほかの日のデータや店の傾向と合わせて見てください。</p>
+    <h3>示唆の見方</h3>
+    <p>ハイビスカスの光り方・テンパイボイス・BGMの変化は、どれもモードや1G連の示唆で、設定とは関係ありません。確定役B（左リール第1停止でスイカ小V型）は設定1で1/16384.0、設定6で1/6553.6と差がありますが、1日に1回見えるかどうかの確率です。複数回見えたら高設定の期待が上がる、くらいに考えてください。</p>
+    <h3>数えるときのコツ</h3>
+    <p>チェリーBは、順押しで左リール下段にチェリーが止まったときに、中リールも下段にチェリーが並ぶ形です。合算は1/35.0〜1/32.9と差が小さいので、合算ではなくBだけを数えます。データカウンターの初当り回数は連チャン込みのことが多いので、前回から33G以上で当たった回数を数え直すと正確です。天井は999Gですが、ハマりの途中から打ち始めても数え方は変わりません。</p>
     </details>
-  </section>
+</section>
 
-  <!-- 7. 設定差 -->
-  <section class="card" id="specCard">
-    <details class="spec-details">
-      <summary><div class="section-title" style="margin:0;"><span class="num">7</span><h2>計算に使う設定差を見る・編集する</h2></div></summary>
-    <div style="overflow-x:auto;">
-    <table class="spec">
+<section id="specCard">
+  <details>
+    <summary>計算に使う設定差を見る・編集する</summary>
+    <table class="t" style="margin-top:8px;">
       <thead><tr><th>設定</th><th>初当り</th><th>チェリーB</th><th>機械割%</th></tr></thead>
       <tbody id="specBody"></tbody>
     </table>
-    </div>
-    <p class="hint">解析サイトの公開値です（2026年10月24日時点。2024年7月1日導入、メーカーはミズホ）。初当り・チェリーB・モード別確率は1geki・ちょんぼりすた・なな徹・DMMぱちタウンで一致。機械割は1geki・ちょんぼりすたの値です。設定4は存在しません。</p>
-    </details>
-  </section>
+    <p class="note">解析サイトの公開値（2026年12月20日に作り直し。数値は2026年10月24日確認から変更なし。2024年7月1日導入、メーカーはミズホ）。設定4はありません。</p>
+  </details>
+</section>
 
-  <!--RELATED-->
+<!--RELATED-->
   <nav class="card rel" aria-label="ほかの機種の設定判別">
     <style>.rel h2{font-size:15px;margin:0 0 10px;}.rel ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;}.rel li a{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;color:var(--text);text-decoration:none;font-size:13px;line-height:1.4;}.rel .rel-all{display:block;margin-top:12px;text-align:center;font-size:13.5px;font-weight:700;color:var(--teal);text-decoration:none;}@media (max-width:360px){.rel ul{grid-template-columns:1fr;}}</style>
     <h2>ほかの機種の設定判別</h2>
-    <ul><li><a href="../ragnador/">スマスロ ラグナドール</a></li><li><a href="../milliongod/">スマスロ ミリオンゴッド-神々の軌跡-</a></li><li><a href="../juggler/">ジャグラーシリーズ</a></li><li><a href="../sao2/">スロット ソードアート・オンラインⅡ</a></li><li><a href="../ggo/">L ソードアート・オンライン オルタナティブ ガンゲイル・オンライン</a></li><li><a href="../assaultlily/">Lアサルトリリィ</a></li><li><a href="../lycoris/">スマスロ リコリス・リコイル</a></li><li><a href="../vivy/">スロット Vivy -Fluorite Eye's Song-</a></li></ul>
-    <a class="rel-all" href="../list/">全機種一覧（55機種）を見る →</a>
+    <ul><li><a href="../ragnador/">スマスロ ラグナドール</a></li><li><a href="../milliongod/">スマスロ ミリオンゴッド-神々の軌跡-</a></li><li><a href="../okidoki-gorgeous/">沖ドキ！ゴージャス</a></li><li><a href="../juggler/">ジャグラーシリーズ</a></li><li><a href="../sao2/">スロット ソードアート・オンラインⅡ</a></li><li><a href="../ggo/">L ソードアート・オンライン オルタナティブ ガンゲイル・オンライン</a></li><li><a href="../assaultlily/">Lアサルトリリィ</a></li><li><a href="../lycoris/">スマスロ リコリス・リコイル</a></li></ul>
+    <a class="rel-all" href="../list/">全機種一覧（56機種）を見る →</a>
   </nav>
   <!--/RELATED-->
 
-  <div class="ad-slot">
-    <!-- ここに広告コード（例: Google AdSenseのユニットタグ）を差し込みます -->
-    広告スペース
-  </div>
+<div class="ad-slot">広告スペース</div>
 
-  <footer>
-    設定差の数値は各解析サイトの公開値（2026年10月時点）をもとにしています。<br>
-    本ツールは統計的な参考情報の提供を目的としたエンターテインメントです。実際の遊技は自己責任・適正な範囲でお楽しみください。<br>
-    18歳未満の方はパチンコ・パチスロを遊技できません。<br>
-    <a href="../" style="color:var(--muted);">機種一覧</a>　<a href="../privacy.html" style="color:var(--muted);">プライバシーポリシー</a>　<a href="../about.html" style="color:var(--muted);">運営者情報</a>　<a href="../contact.html" style="color:var(--muted);">お問い合わせ</a>
-  </footer>
+<footer>
+  数値は各解析サイトの公開値（時点は設定差の表の下に記載）。結果は確率の目安で、設定を保証するものではありません。遊技は自己責任・適正な範囲で。18歳未満の方はパチンコ・パチスロを遊技できません。<br>
+  <a href="../">機種一覧</a><a href="../privacy.html">プライバシーポリシー</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a>
+</footer>
 </div>
 
 <script>
-// ================= 1. 設定差（2026年10月時点の公開値。設定1・2・3・5・6） =================
-const SETS = [1,2,3,5,6];
-const N = SETS.length;
-const SPEC = {
-  hit:    [288.7, 277.9, 265.8, 254.1, 243.1],
-  cherry: [168.0, 152.4, 145.6, 136.5, 128.5],
-  payout: [97.2, 98.7, 101.9, 104.8, 108.6]
-};
-const BET = 3;
-
-const specBody = document.getElementById('specBody');
+const SETS = [1, 2, 3, 5, 6], N = SETS.length, HI = SETS.map(s => s >= 4);
+const DEC_A = 1, DEC_B = 1, DEC_C = 1, B_G = null;
+const HAS_B = true, HAS_C = false, HAS_CHECKS = false;
+const XDEF = [];
+const XG = null;
+const PDEF = [];
+const SPEC = { a: [288.7, 277.9, 265.8, 254.1, 243.1], b: [168.0, 152.4, 145.6, 136.5, 128.5], c: [1, 1, 1, 1, 1], payout: [97.2, 98.7, 101.9, 104.8, 108.6] };
+const BET = 3, LABEL_A = "初当り", LABEL_B = "チェリーB", LABEL_C = "";
+const $ = id => document.getElementById(id);
+const specBody = $('specBody');
 for(let s=0; s<N; s++){
   const tr = document.createElement('tr');
-  tr.innerHTML = `
-    <td>設定${SETS[s]}</td>
-    <td><input type="number" step="0.1" class="hitInput" value="${SPEC.hit[s].toFixed(1)}"></td>
-    <td><input type="number" step="0.1" class="cherryInput" value="${SPEC.cherry[s].toFixed(1)}"></td>
-    <td><input type="number" step="0.1" class="payoutInput" value="${SPEC.payout[s].toFixed(1)}"></td>`;
+  tr.innerHTML = `<td>${SETS[s]}</td><td><input type="number" step="0.1" class="aInput" value="${SPEC.a[s].toFixed(DEC_A)}"></td>${HAS_B ? `<td><input type="number" step="0.1" class="bInput" value="${SPEC.b[s].toFixed(DEC_B)}"></td>` : ''}${HAS_C ? `<td><input type="number" step="0.1" class="cInput" value="${SPEC.c[s].toFixed(DEC_C)}"></td>` : ''}${XDEF.map((x, j) => `<td><input type="number" step="0.1" class="xInput${j}" value="${x.spec[s].toFixed(x.dec)}"></td>`).join('')}<td><input type="number" step="0.1" class="payoutInput" value="${SPEC.payout[s].toFixed(1)}"></td>`;
   specBody.appendChild(tr);
 }
+const pBody = $('pSpecBody');
+if(pBody) for(let s=0; s<N; s++){
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${SETS[s]}</td>` + PDEF.map((q, j) => `<td><input type="number" step="0.1" class="pInput${j}" value="${q.spec[s].toFixed(1)}"></td>`).join('');
+  pBody.appendChild(tr);
+}
 const readCol = cls => [...document.querySelectorAll('.' + cls)].map(el => parseFloat(el.value) || 1);
-
-// ================= 2. 実戦データ =================
-const totalG = document.getElementById('totalG');
-const hitCount = document.getElementById('hitCount');
-const koG = document.getElementById('koG');
-const cherryCount = document.getElementById('cherryCount');
+const totalG = $('totalG'), aCount = $("htCount"), bCount = $("cbCount") || { value: '', addEventListener(){}, dispatchEvent(){} };
+const cCount = $("_noC") || { value: '', addEventListener(){}, dispatchEvent(){} };
 const num = el => Math.max(parseFloat(el.value) || 0, 0);
-const koGames = () => koG.value.trim() !== '' ? num(koG) : num(totalG);
-
+const bG = B_G ? $(B_G) : totalG;
+const xEls = XDEF.map(x => $(x.id));
+const xgEl = XG ? $(XG.id) : null;
+const pEls = PDEF.map(q => [$(q.n), $(q.k)]);
+function livePct(){
+  PDEF.forEach((q, j) => {
+    const n = num(pEls[j][0]), k = num(pEls[j][1]);
+    if(q.nfrom){ const f = $('pFrom' + j); if(f) f.textContent = n > 0 ? n : '-'; }
+    if(n > 0){
+      const r = k / n * 100, arr = readCol('pInput' + j).map(v => v * q.f);
+      $('liveP' + j).textContent = `${k}/${n}（${r.toFixed(0)}%）`;
+      let best = 0; arr.forEach((v, i) => { if(Math.abs(v - r) < Math.abs(arr[best] - r)) best = i; });
+      $('livePNote' + j).textContent = r <= Math.min(...arr) ? `設定${SETS[0]}以下` : (r >= Math.max(...arr) ? `設定${SETS[N-1]}以上` : `設定${SETS[best]}付近`);
+    } else { $('liveP' + j).textContent = '―'; $('livePNote' + j).textContent = ''; }
+  });
+}
+pEls.flat().forEach(el => el.addEventListener('input', livePct));
+// 種類ごとの欄を手で直した時は、合計と「そのうち」を種類の合計に合わせる
+PDEF.forEach((q, j) => { const cs = [...document.querySelectorAll('.pcat' + j)]; if(!cs.length) return;
+  cs.forEach(el => el.addEventListener('change', () => { let n = 0, k = 0; cs.forEach(c => { const v = num(c), kd = c.dataset.kind; if(kd === 'n' || kd === 'k') n += v; if(kd === 'k') k += v; }); pEls[j][0].value = n || ''; pEls[j][1].value = k || ''; pEls[j][1].dispatchEvent(new Event('input', { bubbles: true })); }));
+});
+setTimeout(livePct, 0);
 function nearLabel(r, arr){
-  const max = Math.max(...arr), min = Math.min(...arr);
-  if(r >= max) return `設定${SETS[0]}より重い`;
-  if(r <= min) return `設定${SETS[N-1]}より軽い`;
-  let best = 0;
-  arr.forEach((v, i) => { if(Math.abs(v - r) < Math.abs(arr[best] - r)) best = i; });
+  if(r >= Math.max(...arr)) return `設定${SETS[0]}より重い`;
+  if(r <= Math.min(...arr)) return `設定${SETS[N-1]}より軽い`;
+  let best = 0; arr.forEach((v, i) => { if(Math.abs(v - r) < Math.abs(arr[best] - r)) best = i; });
   return `設定${SETS[best]}付近`;
 }
 const rate = (g, k) => k > 0 ? `1/${(g/k).toFixed(1)}` : '―';
-function updateLive(){
-  const g = num(totalG), h = num(hitCount), kg = koGames(), ch = num(cherryCount);
-  const lb = document.getElementById('liveHit'), ln = document.getElementById('liveHitNote');
-  if(g > 0 && h > 0){
-    lb.textContent = rate(g, h);
-    ln.textContent = nearLabel(g/h, readCol('hitInput'));
-  } else { lb.textContent = 'ー'; ln.textContent = ''; }
-  const kb = document.getElementById('liveKo'), kn = document.getElementById('liveKoNote');
-  if(kg > 0 && ch > 0){
-    kb.textContent = rate(kg, ch);
-    kn.textContent = nearLabel(kg/ch, readCol('cherryInput'));
-  } else { kb.textContent = 'ー'; kn.textContent = ''; }
+function live(el, cls, b, n, gEl){
+  const g = num(gEl || totalG), k = num(el);
+  if(g > 0 && k > 0){ $(b).textContent = rate(g, k); $(n).textContent = nearLabel(g/k, readCol(cls)); }
+  else { $(b).textContent = '―'; $(n).textContent = ''; }
 }
-[totalG, hitCount, koG, cherryCount].forEach(el => el.addEventListener('input', updateLive));
-document.querySelectorAll('#specBody input').forEach(el => el.addEventListener('input', updateLive));
+function updateLive(){ live(aCount, 'aInput', 'liveA', 'liveANote'); if(HAS_B) live(bCount, 'bInput', 'liveB', 'liveBNote', bG); if(HAS_C) live(cCount, 'cInput', 'liveC', 'liveCNote'); xEls.forEach((el, j) => live(el, 'xInput' + j, 'liveX' + j, 'liveX' + j + 'Note', XDEF[j].g ? xgEl : null)); }
+[totalG, aCount, bCount, cCount, bG, ...xEls, xgEl].filter(Boolean).forEach(el => el.addEventListener('input', updateLive));
+specBody.addEventListener('input', updateLive);
+if(pBody) pBody.addEventListener('input', livePct);
 
-document.getElementById('toggleOpt').addEventListener('click', (e) => {
-  const panel = document.getElementById('optPanel');
-  panel.classList.toggle('open');
-  e.target.textContent = panel.classList.contains('open') ? '－ 追加入力を閉じる' : '＋ チェリーBも入力する（任意）';
-});
-
-// ================= 3. 計算 =================
-const pieColors = ['#7fa7d9','#9b7fd9','#d9668b','#33b6a4','#6fd6a8'];
-const topSetting = document.getElementById('topSetting');
-const pieWrap = document.getElementById('pieWrap');
-const evOutput = document.getElementById('evOutput');
-const tipPrompt = document.getElementById('tipPromptCalc');
-
-// 二項分布の対数尤度（組合せ項は設定間で共通なので省略）
-const binomLL = (k, n, p) => k*Math.log(p) + Math.max(n - k, 0)*Math.log(Math.max(1 - p, 1e-12));
-
-function showMsg(html){
-  topSetting.innerHTML = `<p class="hint">${html}</p>`;
-  pieWrap.style.display = 'none'; evOutput.style.display = 'none'; tipPrompt.style.display = 'none';
-}
-
-document.getElementById('calcBtn').addEventListener('click', () => {
-  const g = num(totalG), h = num(hitCount);
-  const kg = koGames();
-  const optOpen = document.getElementById('optPanel').classList.contains('open');
-  const useCherry = optOpen && cherryCount.value.trim() !== '' && kg > 0;
-  const ch = useCherry ? num(cherryCount) : 0;
-
-  if(g <= 0){ showMsg('総回転数を入力してください。'); return; }
-  if(h > g || ch > kg){ showMsg('回数がゲーム数を超えています。入力を確認してください。'); return; }
-
-  const hitv = readCol('hitInput'), cherryv = readCol('cherryInput'), payout = readCol('payoutInput');
-
-  const ll = [];
-  for(let s=0; s<N; s++){
-    let v = binomLL(h, g, 1/hitv[s]);
-    if(useCherry) v += binomLL(ch, kg, 1/cherryv[s]);
-    ll.push(v);
-  }
-  const maxLL = Math.max(...ll);
-  const w = ll.map(v => Math.exp(v - maxLL));
-  const sum = w.reduce((x, y) => x + y, 0);
-  const post = w.map(x => x / sum);
-  const expSetting = post.reduce((acc, p, i) => acc + p*SETS[i], 0);
-
-  if (typeof gtag === 'function') {
-    gtag('event', 'judge_run', { machine: 'okidokiblack', has_cherry: useCherry });
-  }
-
-  let acc = 0;
-  const stops = post.map((p, i) => { const s0 = acc*360; acc += p; return `${pieColors[i]} ${s0}deg ${acc*360}deg`; }).join(', ');
-  document.getElementById('pieChart').style.background = `conic-gradient(${stops})`;
-  pieWrap.style.display = 'flex';
-  const legend = document.getElementById('legend');
-  legend.innerHTML = '';
-  post.forEach((p, i) => {
-    const row = document.createElement('div');
-    row.className = 'legend-row';
-    row.innerHTML = `<span class="swatch" style="background:${pieColors[i]}"></span><span>設定${SETS[i]}</span><span class="pct">${(p*100).toFixed(1)}%</span>`;
-    legend.appendChild(row);
-  });
-
-  const best = post.indexOf(Math.max(...post));
-  const hi = post[3] + post[4];
-  const parts = [`総回転数${g}G / 初当り ${h}回（${rate(g, h)}）`];
-  if(useCherry) parts.push(`チェリーB ${ch}回／${kg}G（${rate(kg, ch)}）`);
-  let msg = `最も可能性が高いのは <b>設定${SETS[best]}</b>（推定 ${(post[best]*100).toFixed(1)}%）。設定5以上の合計 <b>${(hi*100).toFixed(1)}%</b>、期待設定 <b>${expSetting.toFixed(2)}</b>。<br><span style="color:var(--muted);font-size:12.5px;">${parts.join(' / ')}</span>`;
-  if(!useCherry) msg += '<br><span style="color:var(--muted);font-size:12.5px;">初当りだけでは差が出にくい機種です。「もっと絞り込む」からチェリーBも入れると精度が上がります。</span>';
-  else if(g < 5000) msg += '<br><span style="color:var(--muted);font-size:12.5px;">5,000G未満ではブレが大きいです。回すほど精度が上がります。</span>';
-  topSetting.innerHTML = `<div class="top-setting">${msg}</div>`;
-
-  const spinsPerHour = parseFloat(document.getElementById('spinsPerHour').value) || 0;
-  const [chh, cm] = document.getElementById('closingTime').value.split(':').map(Number);
-  const closing = new Date(); closing.setHours(chh, cm, 0, 0);
-  const hours = Math.max((closing - new Date()) / 3600000, 0);
-  const remainG = spinsPerHour * hours;
-  const netPer = payout.map(p => BET * (p/100 - 1) * remainG);
-  const ev = Math.round(post.reduce((x, p, i) => x + p*netPer[i], 0)) || 0;
-  const bestNet = Math.round(netPer[best]) || 0;
-  const sign = v => v > 0 ? '+' : (v < 0 ? '' : '±');
-  evOutput.style.display = 'block';
-  evOutput.innerHTML = `
-    <div class="num ${ev >= 0 ? 'pos' : 'neg'}">${sign(ev)}${ev.toLocaleString()} 枚</div>
-    <div class="sub">残り約${hours.toFixed(1)}時間・約${Math.round(remainG).toLocaleString()}G分の期待差枚（各設定の機械割を確率で重み付け平均）</div>
-    <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--line);">
-      <div class="num ${bestNet >= 0 ? 'pos' : 'neg'}" style="font-size:22px;">${sign(bestNet)}${bestNet.toLocaleString()} 枚</div>
-      <div class="sub">最有力の設定${SETS[best]}だった場合の期待差枚</div>
-    </div>`;
-  tipPrompt.style.display = 'block';
-});
-
-document.querySelectorAll('a.ref-out').forEach(a => a.addEventListener('click', () => {
-  if (typeof gtag === 'function') gtag('event', 'outbound_ref', { machine: 'okidokiblack', section: a.dataset.sec });
+// タップで足す（データカウンターのように）
+const undo = [];
+document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => {
+  const step = b.dataset.add.split(',').map(id => { const el = $(id), before = el.value; el.value = num(el) + Number(b.dataset.n); return [el, before]; });
+  undo.push(step); if(undo.length > 50) undo.shift();
+  step.forEach(([el]) => el.dispatchEvent(new Event('input', { bubbles: true })));
+  if(b.dataset.check){ const c = [...document.querySelectorAll('#floorGroup input[type=checkbox]')].find(x => x.dataset.name === b.dataset.check); if(c && !c.checked) c.click(); }
 }));
-</script>
+$('undoBtn').addEventListener('click', () => {
+  const u = undo.pop(); if(!u) return;
+  u.forEach(([el, v]) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); });
+});
 
-<script>
-// 任意入力・設定差を変えたら判別結果を自動で再計算（GAのjudge_runは送らない）
+// 示唆
+const floorChecks = [...document.querySelectorAll('#floorGroup input[type=checkbox]')];
+const scrCards = [...document.querySelectorAll('.scr[data-check]')];
+const scrInput = c => floorChecks.find(x => x.dataset.name === c.dataset.check);
+function syncScr(){ scrCards.forEach(c => { const i = scrInput(c); c.classList.toggle('on', !!(i && i.checked)); }); }
+scrCards.forEach(c => {
+  const go = () => { const i = scrInput(c); if(i){ i.click(); syncScr(); } };
+  c.addEventListener('click', go);
+  c.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } });
+});
+floorChecks.forEach(x => x.addEventListener('change', syncScr));
+setTimeout(syncScr, 0); setTimeout(syncScr, 600);
+function currentAllow(){
+  const on = floorChecks.filter(c => c.checked);
+  let allow = new Set(SETS);
+  on.forEach(c => { const a = new Set(c.dataset.allow.split(',').map(Number)); allow = new Set([...allow].filter(s => a.has(s))); });
+  return { allow, names: on.map(c => c.dataset.name) };
+}
+const allowLabel = allow => [...allow].join('・');
+function updateFloorText(){
+  const { allow, names } = currentAllow(), el = $('floorNow');
+  if(!names.length) el.innerHTML = '絞り込み：なし';
+  else if(!allow.size) el.innerHTML = '<span style="color:var(--red);">押した示唆が矛盾しています。見間違いがないか確認してください。</span>';
+  else el.innerHTML = `絞り込み：設定<b>${allowLabel(allow)}</b>で計算（${names.join('・')}）`;
+}
+floorChecks.forEach(c => c.addEventListener('change', updateFloorText));
+
+// 計算
+const binomLL = (k, n, p) => k*Math.log(p) + Math.max(n - k, 0)*Math.log(Math.max(1 - p, 1e-12));
+function miniMsg(t){ $('miniRes').hidden = true; }
+$('miniRes').addEventListener('click', () => { $('result').scrollIntoView({ behavior: 'smooth', block: 'start' }); if (typeof gtag === 'function') gtag('event', 'result_jump', { machine: "okidoki-black" }); });
+// 結果の数字（設定4以上〜）が画面に見えている間は、下の「結果を見る」を隠す
+if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => $('miniRes').classList.toggle('away', e.isIntersecting)), { threshold: 0.5 }).observe($('topSetting'));
+function showMsg(t){ miniMsg(t); $('topSetting').innerHTML = `<p style="margin:0;font-size:13px;color:var(--muted);">${t}</p>`; $('pieWrap').style.display = 'none'; $('evOutput').style.display = 'none'; $('tipPromptCalc').style.display = 'none'; }
+const INIT_TOP = $('topSetting').innerHTML;
+let judgeTimer = null, judgeLast = 0;
+$('calcBtn').addEventListener('click', () => {
+  const useA = aCount.value.trim() !== '';
+  const g = num(totalG), a = useA ? num(aCount) : 0, useB = HAS_B && bCount.value.trim() !== '', b = useB ? num(bCount) : 0, gb = useB ? num(bG) : 0, useC = HAS_C && cCount.value.trim() !== '', c = useC ? num(cCount) : 0;
+  // 「そのうち」だけ先に押した時は、もとの回数も同じ数まで自動で上げる（成功したなら、その回も起きているため）
+  PDEF.forEach((q, j) => { const n = num(pEls[j][0]), k = num(pEls[j][1]); if(k > n && !q.nfrom && document.activeElement !== pEls[j][0]){ pEls[j][0].value = String(k); } });
+  const pUse = PDEF.map((q, j) => { const k = num(pEls[j][1]), n = Math.max(num(pEls[j][0]), k); const t = $('pTog' + j); return { n, k, use: (n > 0 || k > 0) && (!q.tog || (t && t.checked)) }; });
+  const xUse = xEls.map((el, j) => ({ k: num(el), use: el.value.trim() !== '', gg: XDEF[j].g ? num(xgEl) : null }));
+  const { allow, names } = currentAllow();
+  const needG = useA || useC || xUse.some(x => x.use && x.gg === null) || (useB && !B_G);
+  if(!needG && !useB && !pUse.some(x => x.use) && !names.length){ miniMsg(''); $('topSetting').innerHTML = INIT_TOP; $('pieWrap').style.display = 'none'; $('evOutput').style.display = 'none'; $('tipPromptCalc').style.display = 'none'; return; }
+  if(needG && g <= 0){ showMsg("総回転を入れてください。"); return; }
+  if(useB && gb <= 0){ showMsg(""); return; }
+  if(XG && xUse.some(x => x.use && x.gg !== null && x.gg <= 0)){ showMsg(XG.gmsg || 'ゲーム数を入れてください。'); return; }
+  if(pUse.some(x => x.use && x.k > x.n)){ showMsg('「そのうち」の回数が、もとの回数より多くなっています。'); return; }
+  if(a > g || b > gb || c > g || xUse.some(x => x.k > (x.gg === null ? g : x.gg))){ showMsg('回数がゲーム数を超えています。'); return; }
+  if(!allow.size){ showMsg('押した示唆が矛盾しています。見間違いがないか確認してください。'); return; }
+  const pv = PDEF.map((q, j) => readCol('pInput' + j).map(v => Math.min(Math.max(v * q.f / 100, 1e-6), 1 - 1e-6)));
+  const xv = XDEF.map((x, j) => readCol('xInput' + j)), av = readCol('aInput'), bv = readCol('bInput'), cv = readCol('cInput'), payout = readCol('payoutInput');
+  const ll = SETS.map((s, i) => !allow.has(s) ? -Infinity : (useA ? binomLL(a, g, 1/av[i]) : 0) + (useB ? binomLL(b, gb, 1/bv[i]) : 0) + (useC ? binomLL(c, g, 1/cv[i]) : 0) + xUse.reduce((acc, x, j) => acc + (x.use ? binomLL(x.k, x.gg === null ? g : x.gg, 1/xv[j][i]) : 0), 0) + pUse.reduce((acc, x, j) => acc + (x.use ? binomLL(x.k, x.n, pv[j][i]) : 0), 0));
+  const mx = Math.max(...ll), w = ll.map(v => v === -Infinity ? 0 : Math.exp(v - mx)), sum = w.reduce((x, y) => x + y, 0), post = w.map(x => x / sum);
+  const exp = post.reduce((acc, p, i) => acc + p*SETS[i], 0);
+  clearTimeout(judgeTimer);
+  judgeTimer = setTimeout(() => { if(Date.now() - judgeLast < 60000) return; judgeLast = Date.now(); if (typeof gtag === 'function') gtag('event', 'judge_run', { machine: "okidoki-black", has_a: useA, has_b: useB, hints: names.length }); }, 3000);
+  const top = Math.max(...post), best = post.indexOf(top), hi = post.reduce((x, p, i) => x + (HI[i] ? p : 0), 0);
+  $('legend').innerHTML = post.map((p, i) => `<div class="legend-row${HI[i] ? ' hi' : ''}${allow.has(SETS[i]) ? '' : ' cut'}"><span class="sl">設定${SETS[i]}</span><span class="track"><span class="swatch" style="width:${top > 0 ? (p/top*100).toFixed(1) : 0}%;"></span></span><span class="pct">${(p*100).toFixed(1)}%</span></div>`).join('');
+  $('pieWrap').style.display = 'block';
+  $('miniBars').innerHTML = post.map((p, i) => `<span class="${HI[i] ? 'hi' : ''}"><i style="height:${top > 0 ? Math.max(p/top*26, 2).toFixed(1) : 2}px"></i><em>${SETS[i]}</em></span>`).join('');
+  $('miniTxt').innerHTML = `<b>4以上 ${(hi*100).toFixed(0)}%</b>結果を見る ▼`; $('miniRes').hidden = false;
+  const parts = [];
+  if(g > 0) parts.push(`${B_G ? "総回転" : '通常時'}${g}G`);
+  if(useA) parts.push(`${LABEL_A} ${a}回（${rate(g, a)}）`);
+  if(useB && B_G) parts.push(`${""}${gb}G`);
+  if(useB) parts.push(`${LABEL_B} ${b}回（${rate(gb, b)}）`);
+  if(useC) parts.push(`${LABEL_C} ${c}回`);
+  if(XG && xUse.some(x => x.use && x.gg !== null)) parts.push(`${XG.gshare}${num(xgEl)}G`);
+  xUse.forEach((x, j) => { if(x.use) parts.push(`${XDEF[j].label} ${x.k}回`); });
+  pUse.forEach((x, j) => { if(x.use) parts.push(`${PDEF[j].label} ${x.k}/${x.n}`); });
+  if(names.length) parts.push(`示唆：${names.join('・')}`);
+  let say;
+  const minAllow = Math.min(...allow);
+  if(names.length && allow.size === 1) say = `示唆で設定${[...allow][0]}に絞れました。`;
+  else if(names.length && minAllow >= 4) say = `示唆で設定${minAllow}以上に絞れています。あとは回数で上の設定を見ます。`;
+  else if(hi >= 0.8) say = '高設定（4以上）の可能性がかなり高い。';
+  else if(hi >= 0.6) say = '高設定寄り。ただしまだ決めきれない。';
+  else if(hi <= 0.3) say = HAS_CHECKS ? '低設定寄り。示唆が出ないなら深追いは禁物。' : '低設定寄り。数字が戻らないなら深追いは禁物。';
+  else say = HAS_CHECKS ? 'まだ何とも言えない範囲。示唆が1つ出れば大きく変わります。' : 'まだ何とも言えない範囲。回すほど差がはっきりします。';
+  $('topSetting').innerHTML = `<div>設定4以上 <span class="big">${(hi*100).toFixed(0)}%</span>　期待設定 <span class="big">${exp.toFixed(1)}</span></div><div style="margin-top:4px;">${say}</div><span class="meta">${parts.join(' ／ ')}</span>`;
+  const sph = parseFloat($('spinsPerHour').value) || 0;
+  const [hh, mm] = $('closingTime').value.split(':').map(Number);
+  const closing = new Date(); closing.setHours(hh, mm, 0, 0);
+  let hours = Math.max((closing - new Date()) / 3600000, 0);
+  if(hours > 15) hours = 0; // 閉店後〜朝（翌日の閉店まで数えない）
+  const remainG = sph * hours;
+  const net = payout.map(p => BET * (p/100 - 1) * remainG);
+  const ev = Math.round(post.reduce((x, p, i) => x + p*net[i], 0)) || 0;
+  const sign = v => v > 0 ? '+' : (v < 0 ? '' : '±');
+  $('evOutput').style.display = 'flex';
+  $('evOutput').innerHTML = `<span><small>閉店まで（約${Math.round(remainG).toLocaleString()}G）の期待差枚</small></span><span class="n ${ev >= 0 ? 'pos' : 'neg'}">${sign(ev)}${ev.toLocaleString()}枚</span>`;
+  $('tipPromptCalc').style.display = 'block';
+});
+document.querySelectorAll('a.ref-out').forEach(a => a.addEventListener('click', () => {
+  if (typeof gtag === 'function') gtag('event', 'outbound_ref', { machine: "okidoki-black", section: a.dataset.sec });
+}));
+// 入力やチェックを変えたら、その場で計算し直す（判別ボタンは counter.js・share.js 用に隠して残す）
 (function(){
-  var btn = document.getElementById('calcBtn'); if(!btn) return;
-  var done = false, timer = null;
-  btn.addEventListener('click', function(){ done = true; });
-  function silentCalc(){
-    var g = window.gtag;
-    window.gtag = function(a, b){ if(a === 'event' && b === 'judge_run') return; if(typeof g === 'function') return g.apply(this, arguments); };
-    try { btn.click(); } finally { window.gtag = g; }
-  }
-  function auto(e){
-    if(!done) return;
-    if(e && e.target && (e.target.id === 'recalcBtn' || (e.target.tagName === 'BUTTON'))) return;
-    clearTimeout(timer); timer = setTimeout(silentCalc, 350);
-  }
-  ['optionalCard', 'specCard'].forEach(function(id){
-    var el = document.getElementById(id); if(!el) return;
-    el.addEventListener('input', auto); el.addEventListener('change', auto);
-  });
-  var rb = document.getElementById('recalcBtn');
-  if(rb) rb.addEventListener('click', function(){
-    btn.click();
-    var t = document.getElementById('pieWrap');
-    if(t) t.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  });
+  const btn = $('calcBtn'); let timer = null;
+  function silent(){ const g = window.gtag; window.gtag = function(a, b){ if(a === 'event' && b === 'judge_run') return; if(typeof g === 'function') return g.apply(this, arguments); }; try { btn.click(); } finally { window.gtag = g; } }
+  function auto(){ clearTimeout(timer); timer = setTimeout(silent, 300); }
+  ['optionalCard', 'specCard', 'mainCard'].forEach(id => { const el = $(id); el.addEventListener('input', auto); el.addEventListener('change', auto); });
+  $('recalcBtn').addEventListener('click', () => { btn.click(); $('result').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 })();
 </script>
 <script src="../share.js"></script>
 <script>
-(function(){
-  var opt = {"panel": "optPanel", "toggle": "toggleOpt"};
-  SettiShare.init({"key": "okidokiblack", "name": "沖ドキ！BLACK", "tags": "#沖ドキ #設定示唆くん", "boxes": [{"id": "main", "btn": "calcBtn", "wrap": "pieWrap", "legend": "legend", "after": "evOutput", "label": "判別", "title": "判別結果をシェア", "xLabel": "𝕏でシェア", "fields": [
-    {"id": "totalG", "q": "g", "label": "総回転数", "unit": "G"},
-    {"id": "hitCount", "q": "ht", "label": "初当り", "unit": "回", "rateOf": "totalG"},
-    {"id": "cherryCount", "q": "cb", "label": "チェリーB", "unit": "回", "opt": opt},
-    {"id": "koG", "q": "kog", "label": "チェリーB計測", "unit": "G", "opt": opt}
-  ]}]});
-})();
+SettiShare.init({"key": "okidoki-black", "name": "沖ドキ！BLACK", "tags": "#沖ドキBLACK #設定示唆くん", "boxes": [{"id": "main", "btn": "calcBtn", "wrap": "pieWrap", "legend": "legend", "after": "evOutput", "label": "判別", "title": "判別結果をシェア", "xLabel": "𝕏でシェア", "fields": [{"id": "totalG", "q": "g", "label": "総回転", "unit": "G"}, {"id": "htCount", "q": "ht", "label": "初当り", "unit": "回", "rateOf": "totalG"}, {"id": "cbCount", "q": "cb", "label": "チェリーB", "unit": "回", "rateOf": "totalG"}]}]});
 </script>
 <script src="../counter.js"></script>
 <script>
-SettiCounter.init({"key": "okidokiblack", "name": "沖ドキ！BLACK", "g": {"id": "totalG", "label": "総回転数"}, "counts": [{"id": "hitCount", "label": "初当り"}, {"id": "cherryCount", "label": "チェリーB", "wide": true, "optional": true, "rateG": "totalG", "openPanel": {"panel": "optPanel", "btn": "toggleOpt"}}], hiFrom: 5, judge: 'calcBtn', wrap: 'pieWrap', legend: 'legend', note: "初当りは前回のボーナスから33G以上で当たったボーナスだけ。チェリーBは左下段＋中下段にチェリーが並ぶ形（下段テンパイ）だけ数える。"});
+SettiCounter.init({"key": "okidoki-black", "name": "沖ドキBLACK", "g": {"id": "totalG", "label": "総回転数"}, "counts": [{"id": "htCount", "label": "初当り"}, {"id": "cbCount", "label": "チェリーB", "optional": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "総回転はデータカウンターの数字でOK。初当りは33G以上で当たった回数。チェリーBは下段テンパイの形だけ。"});
 </script>
 </body>
 </html>
