@@ -49,6 +49,7 @@
   .pcrow button{height:40px;background:#26262a;color:var(--text);border:1px solid #3a3a3e;border-radius:4px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;}
   .pcrow button:active{background:#34343a;}
   .pcrow label{color:var(--text);}
+  body:not(.xgon) .xgopt{display:none!important;}
   .ptog{display:flex;gap:8px;align-items:center;margin:8px 2px 0;font-size:13px;color:var(--muted);}
   .ptog input{width:18px;height:18px;margin:0;}
   .facts{margin:0 0 10px;padding:0;font-size:12px;line-height:1.7;color:var(--muted);}
@@ -249,7 +250,12 @@
   <div id="hints">
     <div class="sh"><h2>示唆</h2><small>まだ未公表</small></div>
     <div id="floorGroup"></div>
-    <p class="floor" id="floorNow" style="font-size:13px;color:var(--text);">終了画面やエンディングなどの設定示唆は、導入前の時点でまだ公表されていません。分かりしだい押せるボタンを足します。</p>
+    <p class="floor" id="floorNow" style="font-size:13px;color:var(--text);">設定の濃厚パターンは、まだ解析サイトで確定していません。BT終了画面は5種類（白枠・青枠・緑枠・赤枠・金枠）が確認されていて、示唆内容は調査中です。</p>
+    <ul class="refs">
+        <li>BT終了時にユニバプレートが出ることがあり、1gekiは「ほかのユニバ機と同じく銅＝2以上、銀＝3以上、金＝4以上、花火柄＝5以上、虹＝6濃厚と推察」としています（公式ではないので、まだボタンにしていません）</li>
+        <li>報酬ジャッジ「不滅」で+666枚が確認されていて、設定示唆と推察されています（1geki）</li>
+        <li>BT終了画面は白枠（駿府城）・青枠（朧）・緑枠（弦之介）・赤枠（鷹）・金枠（弦之介＆朧）の5種類を確認。示唆内容は調査中（ちょんぼりすた 12/20）</li>
+    </ul>
   </div>
   <details style="margin-top:16px;">
     <summary>期待差枚の計算条件</summary>
@@ -261,7 +267,7 @@
   </details>
 </section>
 
-<div class="memo"><span class="dot">運営メモ 12/12</span><p>導入前なので、数字は解析サイトの公表値です（AT初当り・CZはちょんぼりすた・スロベース・1gekiで一致、機械割はちょんぼりすた・スロベースで一致）。AT初当りの約半分はCZ経由なので、CZも入れると少し強めに出ます。天井と示唆は導入後に足します。</p></div>
+<div class="memo"><span class="dot">運営メモ 12/21</span><p>導入日に合わせて、天井（1200G）・破幻ライン・やめどきを足しました（ちょんぼりすた・1gekiで一致）。ユニバプレートは推察の段階なので参考に書いています。12/12：数字は解析サイトの公表値です（AT初当り・CZはちょんぼりすた・スロベース・1gekiで一致、機械割はちょんぼりすた・スロベースで一致）。AT初当りの約半分はCZ経由なので、CZも入れると少し強めに出ます。</p></div>
 
 <section id="know">
   <div class="sh"><h2>先に知っておくこと</h2></div>
@@ -270,7 +276,8 @@
       <li><b>CZ</b> 1/285.5→1/220.1（約1.30倍）。AT初当りと同じく偶数優遇</li>
       <li>AT当選のうち、レア役からの直撃とCZ成功の比率はおよそ1：1。CZとAT初当りは中身が重なる</li>
       <li>奇数設定はBTのループストック率で上位の継続率が選ばれやすいとされる（数値は未公表）</li>
-      <li><b>天井</b>：導入前の時点で未公表</li>
+      <li><b>天井</b>：BT間1200G（設定変更時800G）でBT。到達すると次回の破幻ラインが300G以上短縮。破幻ライン（最大1100G、設定変更時700G）から天井までにCZ・BTに当たると破幻チャレンジ（BT濃厚）になる</li>
+      <li><b>やめどき</b>：BT終了後は32G回して引き戻しを確認してから（32G以内の当選は連チャンを引き継ぐ）。32G時点で前兆・CZ中なら結果を見てから</li>
   </ul>
 </section>
 
@@ -299,7 +306,7 @@
       <li>通常時は全リール適当打ちでOK</li>
       <li>ナビが出たらナビに従う</li>
     </ol>
-  <p class="note">打ち方はちょんぼりすたの記載です。導入後に細かい停止形が出たら書き足します。</p>
+  <p class="note">打ち方はちょんぼりすたの記載です。</p>
     <a class="outlink ref-out" data-sec="uchikata" href="https://chonborista.com/slot/universal-slot/269375/" target="_blank" rel="noopener">スペックと解析（ちょんぼりすた） ↗</a>
     <a class="outlink ref-out" data-sec="uchikata1" href="https://slobase.jp/machines/basilisk4" target="_blank" rel="noopener">スペックと小役（スロベース） ↗</a>
 </section>
@@ -311,8 +318,8 @@
     <details class="guide-more"><style>.guide-more>summary{list-style:none;cursor:pointer;display:block;margin:4px 0 2px;padding:9px 0;text-align:center;font-size:13.5px;font-weight:700;color:var(--teal);border:1px solid var(--line);border-radius:8px;}.guide-more>summary::-webkit-details-marker{display:none;}.guide-more .gm-c{display:none;}.guide-more[open]>summary .gm-o{display:none;}.guide-more[open]>summary .gm-c{display:inline;}.guide-more[open]>summary{margin-top:12px;}details.guide-more>summary::before,details.guide-more[open]>summary::before{content:none;}</style><summary><span class="gm-o">続きを読む ▼</span><span class="gm-c">閉じる ▲</span></summary>
     <h3>3000Gでどこまで分かるか</h3>
     <p>通常時3000Gでの平均は、AT初当りが設定1で約9.0回、設定6で約11.9回、CZが設定1で約10.5回、設定6で約13.6回です。差はそれぞれ3回ほどで、ふつうのブレに埋もれやすい数です。このツールと同じ計算で、設定6の台を打ったときに「設定4以上の合計が80％以上」になる割合をシミュレーションすると、AT初当りだけで3000G約6％、CZも入れて3000G約17％、5000G約36％でした。設定1の台が3000Gで同じ結果になる割合は約1％です。AT初当りの約半分はCZ経由なので、CZとATの両方を入れると、実際より少し強めに偏った結果が出ることがあります。</p>
-    <h3>示唆は導入後に</h3>
-    <p>終了画面やエンディング中の示唆は、導入前の時点では中身が公表されていません。奇数設定はBTのループストック率で上位の継続率が選ばれやすいとされていますが、数値は出ていません。分かりしだい、押せるボタンや数える項目を足します。</p>
+    <h3>示唆と天井</h3>
+    <p>BT終了画面は5種類（白枠・青枠・緑枠・赤枠・金枠）が確認されていますが、示唆の中身はまだ調査中です。BT終了時のユニバプレートや、報酬ジャッジ「不滅」の+666枚も設定示唆と推察されていて、判明しだい押せるボタンを足します。天井はBT間1200G（設定変更時800G）で、破幻ライン（最大1100G）から天井までにCZ・BTに当たると、突入した時点でBT濃厚の破幻チャレンジになります。BT終了後は32G以内の当選が引き戻しになるので、32Gまでは回して確認するのが基本です。</p>
     <h3>使い方のコツ</h3>
     <p>回転数は通常時だけを数え、BT中のゲーム数は含めないでください。CZは開眼チャレンジと破幻チャレンジの合計です。BTが1セットで終わった時は単発終了保障で開眼モードEが選ばれやすいので、すぐやめずに様子を見るのが基本です。期待差枚は各設定の機械割を確率で重み付けした値で、閉店までの残り時間が短いほど小さくなります。</p>
     </details>
@@ -325,7 +332,7 @@
       <thead><tr><th>設定</th><th>AT初当り</th><th>CZ</th><th>機械割%</th></tr></thead>
       <tbody id="specBody"></tbody>
     </table>
-    <p class="note">解析サイトの公開値（2026年12月12日時点。2026年12月21日導入予定）。AT初当り・CZはちょんぼりすた・スロベース・1gekiで一致、機械割はちょんぼりすた・スロベースで一致。</p>
+    <p class="note">解析サイトの公開値（2026年12月21日時点）。AT初当り・CZはちょんぼりすた・スロベース・1gekiで一致、機械割はちょんぼりすた・スロベースで一致。</p>
   </details>
 </section>
 
@@ -375,6 +382,16 @@ const num = el => Math.max(parseFloat(el.value) || 0, 0);
 const bG = B_G ? $(B_G) : totalG;
 const xEls = XDEF.map(x => $(x.id));
 const xgEl = XG ? $(XG.id) : null;
+const xgTog = $('xgTog');
+if(xgTog){
+  const xgSync = () => document.body.classList.toggle('xgon', xgTog.checked);
+  const xgHas = () => (xgEl && xgEl.value.trim() !== '') || XDEF.some((x, j) => x.g && xEls[j].value.trim() !== '');
+  xgTog.addEventListener('change', xgSync);
+  // 共有URL・前回の入力で値が入っていたら、最初から開いておく
+  const xgAuto = () => { if(!xgTog.checked && xgHas()){ xgTog.checked = true; xgSync(); } };
+  [xgEl, ...xEls].filter(Boolean).forEach(el => el.addEventListener('input', xgAuto));
+  setTimeout(xgAuto, 0); setTimeout(xgAuto, 600);
+}
 const pEls = PDEF.map(q => [$(q.n), $(q.k)]);
 function livePct(){
   PDEF.forEach((q, j) => {
@@ -466,7 +483,8 @@ $('calcBtn').addEventListener('click', () => {
   // 「そのうち」だけ先に押した時は、もとの回数も同じ数まで自動で上げる（成功したなら、その回も起きているため）
   PDEF.forEach((q, j) => { const n = num(pEls[j][0]), k = num(pEls[j][1]); if(k > n && !q.nfrom && document.activeElement !== pEls[j][0]){ pEls[j][0].value = String(k); } });
   const pUse = PDEF.map((q, j) => { const k = num(pEls[j][1]), n = Math.max(num(pEls[j][0]), k); const t = $('pTog' + j); return { n, k, use: (n > 0 || k > 0) && (!q.tog || (t && t.checked)) }; });
-  const xUse = xEls.map((el, j) => ({ k: num(el), use: el.value.trim() !== '', gg: XDEF[j].g ? num(xgEl) : null }));
+  const xgOn = !(XG && XG.toggle) || document.body.classList.contains('xgon');
+  const xUse = xEls.map((el, j) => ({ k: num(el), use: el.value.trim() !== '' && (!XDEF[j].g || xgOn), gg: XDEF[j].g ? num(xgEl) : null }));
   const { allow, names } = currentAllow();
   const needG = useA || useC || xUse.some(x => x.use && x.gg === null) || (useB && !B_G);
   if(!needG && !useB && !pUse.some(x => x.use) && !names.length){ miniMsg(''); $('topSetting').innerHTML = INIT_TOP; $('pieWrap').style.display = 'none'; $('evOutput').style.display = 'none'; $('tipPromptCalc').style.display = 'none'; return; }
