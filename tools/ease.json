@@ -412,5 +412,21 @@
   "all5000": 12,
   "false1": 0.0,
   "lv": "hard"
+ },
+ "majoyaju/": {
+  "name": "魔女と野獣",
+  "req3000": 0,
+  "all3000": 4,
+  "all5000": 11,
+  "false1": 0.8,
+  "lv": "hard"
+ },
+ "bluereflection/": {
+  "name": "ブルーリフレクション帝",
+  "req3000": 0,
+  "all3000": 4,
+  "all5000": 8,
+  "false1": 0.2,
+  "lv": "hard"
  }
 }
