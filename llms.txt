@@ -102,6 +102,7 @@
 ## サイトについて
 
 - [判別の仕組み](https://pachipachi-png.com/howto.html): 計算方法と注意点
+- [設定6濃厚の演出 一覧（全機種）](https://pachipachi-png.com/column/settei6/): 機種ごとの「設定6濃厚」「5以上濃厚」「4以上濃厚」の終了画面・トロフィー・ボイス
 - [機種一覧](https://pachipachi-png.com/list/)
 - [運営者情報](https://pachipachi-png.com/about.html)
 - [全機種の設定差の要点（テキスト）](https://pachipachi-png.com/llms-full.txt)
