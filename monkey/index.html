@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>スマスロ モンキーターンV設定判別ツール（5枚役・AT初当り・トロフィー） | 設定示唆くん</title>
-<meta name="description" content="スマスロ モンキーターンV（モンキー5・山佐）の設定判別ツール。総ゲーム数と5枚役の回数を入れるだけで設定1・2・4・5・6の可能性を計算。AT初当り、AT終了画面のトロフィー・舟券・獲得枚数表示、弱レア役からのAT直撃などで設定を絞り込めます。打ち方・天井つき。">
+<title>モンキーターン5 設定判別ツール｜スマスロ モンキーターンV（AT初当り・5枚役・トロフィー） | 設定示唆くん</title>
+<meta name="description" content="通常時のG数とAT初当り回数を入れるだけで設定1・2・4・5・6の確率を計算。5枚役（総ゲーム数）も選べば精度が上がります。トロフィー・舟券・獲得枚数表示・AT直撃で絞り込み。スマスロ モンキーターンV（山佐）の無料の設定判別ツール。">
 <link rel="canonical" href="https://pachipachi-png.com/monkey/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="設定示唆くん">
-<meta property="og:title" content="モンキーターンV設定判別ツール | 設定示唆くん">
-<meta property="og:description" content="総G数と5枚役の回数を入れるだけ。AT初当り・トロフィー・舟券・AT直撃で設定を絞り込み。">
+<meta property="og:title" content="モンキーターン5 設定判別ツール | 設定示唆くん">
+<meta property="og:description" content="通常時G数とAT初当りを入れるだけ。5枚役・トロフィー・舟券・AT直撃で設定を絞り込み。">
 <meta property="og:url" content="https://pachipachi-png.com/monkey/">
 <meta property="og:image" content="https://pachipachi-png.com/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,6 +49,7 @@
   .pcrow button{height:40px;background:#26262a;color:var(--text);border:1px solid #3a3a3e;border-radius:4px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;}
   .pcrow button:active{background:#34343a;}
   .pcrow label{color:var(--text);}
+  body:not(.xgon) .xgopt{display:none!important;}
   .ptog{display:flex;gap:8px;align-items:center;margin:8px 2px 0;font-size:13px;color:var(--muted);}
   .ptog input{width:18px;height:18px;margin:0;}
   .facts{margin:0 0 10px;padding:0;font-size:12px;line-height:1.7;color:var(--muted);}
@@ -193,13 +194,13 @@
   <img src="machine.webp" width="140" height="214" alt="スマスロ モンキーターンVの筐体">
   <div>
     <h1>スマスロ<br>モンキーターンV</h1>
-    <p>山佐／設定3なし<br>5枚役 1/38.15〜1/22.53（参考値）<br>機械割 97.9〜114.9%</p>
+    <p>山佐／設定3なし<br>AT初当り 1/299.8〜1/222.9<br>機械割 97.9〜114.9%</p>
   </div>
 </header>
 
 <div class="lead">
-  <b class="h">5枚役を数えるほど、はっきりする。</b>
-  <p>5枚役は設定1と6で約1.69倍の差。AT中も確率が変わらないので総ゲーム数で数えられて、回数が稼ぎやすい。AT初当り（通常時G）とトロフィー・舟券の示唆を足して絞り込む。</p>
+  <b class="h">まずはAT初当りだけでOK。5枚役を足すと一気にはっきりする。</b>
+  <p>通常時のG数とAT初当り（1/299.8→1/222.9、約1.34倍）だけで判別できる。5枚役（1/38.15→1/22.53、約1.69倍）も数えるなら「5枚役と総ゲーム数も使う」にチェック。AT中も確率が変わらないので回数が稼げて、判別が一気に進む。</p>
   <a class="scrjump" href="#screens">サブ液晶・EDボイス・ヘルメットなどの早見表（画像つき）を見る ↓</a>
 </div>
 
@@ -208,28 +209,29 @@
 <div id="mainCard">
 <div style="margin:0 16px;"><button type="button" data-sc-open></button></div>
 <div class="data">
-  <div class="data-h"><span class="dot">DATA</span><small>5枚役はAT中も数える</small></div>
+  <div class="data-h"><span class="dot">DATA</span><small>通常時だけ数える（5枚役は総G）</small></div>
   <div class="cells" style="grid-template-columns:repeat(2,minmax(0,1fr));">
-    <div><label for="totalG">総回転（AT込み）</label><input type="number" id="totalG" inputmode="numeric" placeholder="0"></div>
-    <div><label for="fiveCount">5枚役</label><input type="number" id="fiveCount" inputmode="numeric" placeholder="0"></div>
-    <div><label for="normalG">通常時G</label><input type="number" id="normalG" inputmode="numeric" placeholder="-"></div>
-    <div><label for="atCount">AT初当り</label><input type="number" id="atCount" inputmode="numeric" placeholder="-"></div>
+    <div><label for="totalG">通常時G</label><input type="number" id="totalG" inputmode="numeric" placeholder="0"></div>
+    <div><label for="atCount">AT初当り</label><input type="number" id="atCount" inputmode="numeric" placeholder="0"></div>
     
+    
+    <div class="xgopt"><label for="allG">総ゲーム数（AT込み）</label><input type="number" id="allG" inputmode="numeric" placeholder="-"></div><div class="xgopt"><label for="fiveCount">5枚役</label><input type="number" id="fiveCount" inputmode="numeric" placeholder="-"></div>
   </div>
   <div class="taps" style="grid-template-columns:repeat(3,minmax(0,1fr));">
     <button type="button" data-add="totalG" data-n="100">+100G</button>
-    <button type="button" data-add="fiveCount" data-n="1">5枚 +1</button>
-    <button type="button" data-add="normalG,totalG" data-n="100">通常+100G</button>
     <button type="button" data-add="atCount" data-n="1">AT +1</button>
     
+    
+    <button type="button" class="xgopt" data-add="fiveCount" data-n="1">5枚 +1</button><button type="button" class="xgopt" data-add="allG" data-n="100">総G +100</button>
     <button type="button" class="undo" id="undoBtn">1つ戻す</button>
   </div>
   <div class="rates dot">
-    <span>5枚 <b id="liveA">―</b><small id="liveANote"></small></span>
-    <span>AT <b id="liveB">―</b><small id="liveBNote"></small></span>
+    <span>AT <b id="liveA">―</b><small id="liveANote"></small></span>
     
+    <span class="xgopt">5枚 <b id="liveX0">―</b><small id="liveX0Note"></small></span>
   </div>
-  <p class="hint">5枚役は通常時もAT中も数えて、総回転もAT中を含めます。AT初当りは通常時Gで割るので、使うときは通常時G数も入れてください（「通常+100G」は総回転にも足します）。AT初当りが空欄なら5枚役だけで計算。</p>
+  <label class="ptog"><input type="checkbox" id="xgTog"> 5枚役と総ゲーム数も使う（精度が上がる）</label>
+  <p class="hint">基本は<b>通常時のG数</b>と<b>AT初当り</b>だけで判別できます（AT中のゲーム数は入れない）。5枚役も数える場合は上のチェックを入れて、5枚役と<b>総ゲーム数（AT中も含む）</b>をセットで入れてください。5枚役は通常時もAT中も同じ確率です。</p>
 </div>
 <div class="data pdata">
   <div class="data-h"><span class="dot">DATA 2</span><small>任意。見たときだけ押す</small></div>
@@ -373,13 +375,13 @@
   </details>
 </section>
 
-<div class="memo"><span class="dot">運営メモ 12/6</span><p>強チェリー・強チャンス目からのAT直撃（設定1 0.4%→設定6 6.3%）、激走チャージ中のEXアイテム、AT後の即優出を数えられるようにしました。どれも「起きた」「当たった」を押すだけです。12/6に、ヘルメット（ロゴ・種類）と激走チャージ後のサブ液晶のモード示唆を「参考」に足しました。設定の計算には使いません。</p></div>
+<div class="memo"><span class="dot">運営メモ 12/21</span><p>使いにくかったので作り直しました。通常時のG数とAT初当りだけで判別できます。5枚役と総ゲーム数は、チェックを入れたときだけ出て計算に入ります。強レア役からのAT直撃・EXアイテム・即優出、ヘルメットやサブ液晶の参考はそのままです。</p></div>
 
 <section id="know">
   <div class="sh"><h2>先に知っておくこと</h2></div>
   <ul class="list">
-      <li><b>5枚役</b> 1/38.15→1/22.53（約1.69倍）。通常時もAT中も同じ確率なので、AT中を含めた総ゲーム数で数える。メーカー非公表の参考値</li>
-      <li><b>AT初当り</b> 1/299.8→1/222.9（約1.34倍）。こちらは通常時のゲーム数で割る</li>
+      <li><b>AT初当り</b> 1/299.8→1/222.9（約1.34倍）。通常時のゲーム数で割る。これだけでも判別できる</li>
+      <li><b>5枚役</b> 1/38.15→1/22.53（約1.69倍）。通常時もAT中も同じ確率なので、AT中を含めた総ゲーム数で数える（チェックを入れると使える）。メーカー非公表の参考値</li>
       <li>この機種に<b>設定3はありません</b>（設定1・2・4・5・6）</li>
       <li>5枚役は払い出し表示が「5」になった役。払い出し音が目立たないので、表示で確認すると取りこぼしにくい</li>
       <li>天井：通常時795G＋αでAT（設定変更後・青島vs波多野の敗北後は495G＋α）。周期は最大6周期（短縮時は4周期）</li>
@@ -388,15 +390,15 @@
 
 <section id="gousei">
   <div class="sh"><h2>設定差・機械割</h2></div>
-  <section class="facts" aria-label="設定差の要点"><p>スマスロ モンキーターンV（山佐）の設定差：5枚役は設定1の1/38.15から設定6の1/22.53（約1.69倍）、AT初当りは設定1の1/299.8から設定6の1/222.9（約1.34倍）。機械割は97.9%（設定1）〜114.9%（設定6）。濃厚の示唆はAT終了画面のケロットトロフィー：銅＝設定2以上濃厚、金＝設定4以上濃厚、ケロット柄＝設定5以上濃厚、虹＝設定6濃厚／舟券の色：ホロの銀＝偶数設定濃厚、ホロの金＝設定4以上濃厚、虹＝設定6濃厚／AT中の獲得枚数表示：456枚OVER＝設定4以上濃厚、803枚OVER＝設定5以上濃厚、666枚OVER＝設定6濃厚／ラウンド画面・AT直撃：波多野＆青島＝設定5以上濃厚、山佐キャラ集合＝設定5以上濃厚、弱レア役からAT直撃＝設定4以上濃厚／ボイス（ランプの色）：榎木 赤＝偶数設定濃厚、榎木 紫＝設定4以上濃厚、青島 紫＝設定5以上濃厚、澄 紫＝設定6濃厚。設定3はありません。</p></section>
+  <section class="facts" aria-label="設定差の要点"><p>スマスロ モンキーターンV（山佐）の設定差：AT初当りは設定1の1/299.8から設定6の1/222.9（約1.34倍）、5枚役は設定1の1/38.15から設定6の1/22.53（約1.69倍）。機械割は97.9%（設定1）〜114.9%（設定6）。濃厚の示唆はAT終了画面のケロットトロフィー：銅＝設定2以上濃厚、金＝設定4以上濃厚、ケロット柄＝設定5以上濃厚、虹＝設定6濃厚／舟券の色：ホロの銀＝偶数設定濃厚、ホロの金＝設定4以上濃厚、虹＝設定6濃厚／AT中の獲得枚数表示：456枚OVER＝設定4以上濃厚、803枚OVER＝設定5以上濃厚、666枚OVER＝設定6濃厚／ラウンド画面・AT直撃：波多野＆青島＝設定5以上濃厚、山佐キャラ集合＝設定5以上濃厚、弱レア役からAT直撃＝設定4以上濃厚／ボイス（ランプの色）：榎木 赤＝偶数設定濃厚、榎木 紫＝設定4以上濃厚、青島 紫＝設定5以上濃厚、澄 紫＝設定6濃厚。設定3はありません。</p></section>
   <table class="t">
-    <thead><tr><th>設定</th><th>5枚役</th><th>AT初当り</th><th>機械割</th></tr></thead>
+    <thead><tr><th>設定</th><th>AT初当り</th><th>5枚役</th><th>機械割</th></tr></thead>
     <tbody>
-        <tr><td>1</td><td>38.15</td><td>299.8</td><td>97.9</td></tr>
-        <tr><td>2</td><td>36.86</td><td>295.5</td><td>98.9</td></tr>
-        <tr class="hi"><td>4</td><td>30.27</td><td>258.8</td><td>104.5</td></tr>
-        <tr class="hi"><td>5</td><td>24.51</td><td>235.7</td><td>110.2</td></tr>
-        <tr class="hi"><td>6</td><td>22.53</td><td>222.9</td><td>114.9</td></tr>
+        <tr><td>1</td><td>299.8</td><td>38.15</td><td>97.9</td></tr>
+        <tr><td>2</td><td>295.5</td><td>36.86</td><td>98.9</td></tr>
+        <tr class="hi"><td>4</td><td>258.8</td><td>30.27</td><td>104.5</td></tr>
+        <tr class="hi"><td>5</td><td>235.7</td><td>24.51</td><td>110.2</td></tr>
+        <tr class="hi"><td>6</td><td>222.9</td><td>22.53</td><td>114.9</td></tr>
     </tbody>
   </table>
   <p class="note">確率は「1/〇〇」の分母。5枚役はメーカー非公表のため解析サイト掲載の参考値。AT初当り・機械割は解析サイトの公開値。</p>
@@ -434,17 +436,17 @@
 
 <section id="guide" class="guide">
   <div class="sh"><h2>モンキーターンVの設定判別の考え方と数えるコツ</h2></div>
-    <h3>5枚役がいちばんの材料</h3>
-    <p>スマスロ モンキーターンVは、払い出しが5枚になる「5枚役」の確率が設定1で1/38.15、設定6で1/22.53と、約1.69倍の差があるとされています。5枚役は通常時もAT中も確率が変わらないので、AT中を含めた総ゲーム数で数えられ、回数が稼ぎやすいのが強みです。AT初当りは設定1で1/299.8、設定6で1/222.9（約1.34倍）で、入れたときだけ計算に使います。この機種に設定3はありません。</p>
+    <h3>AT初当りだけでも判別できる</h3>
+    <p>スマスロ モンキーターンVは、通常時のゲーム数とAT初当りの回数だけで判別できます。AT初当りは設定1で1/299.8、設定6で1/222.9と約1.34倍の差があります。この機種に設定3はありません。このツールの計算で、設定6の台を打ったときに「設定4以上の合計が80％以上」になる割合は、AT初当りだけだと通常時3000Gで約28％、5000Gで約40％、8000Gで約58％でした。</p>
     <details class="guide-more"><style>.guide-more>summary{list-style:none;cursor:pointer;display:block;margin:4px 0 2px;padding:9px 0;text-align:center;font-size:13.5px;font-weight:700;color:var(--teal);border:1px solid var(--line);border-radius:8px;}.guide-more>summary::-webkit-details-marker{display:none;}.guide-more .gm-c{display:none;}.guide-more[open]>summary .gm-o{display:none;}.guide-more[open]>summary .gm-c{display:inline;}.guide-more[open]>summary{margin-top:12px;}details.guide-more>summary::before,details.guide-more[open]>summary::before{content:none;}</style><summary><span class="gm-o">続きを読む ▼</span><span class="gm-c">閉じる ▲</span></summary>
-    <h3>数えるほどはっきりする</h3>
-    <p>総ゲーム数3000Gでの5枚役の平均は、設定1で約79回、設定6で約133回と大きく離れます。このツールの計算方法で、設定6の台を打ったときに「設定4以上の合計が80％以上」になる割合をシミュレーションすると、総ゲーム数1000Gで約92％、3000Gではほぼ100％でした。設定1の台で同じ結果になってしまう割合は1％前後です。数えれば数えるほど、結果がはっきりしていく機種です。</p>
+    <h3>5枚役も数えると一気に進む</h3>
+    <p>払い出しが5枚になる「5枚役」は、設定1で1/38.15、設定6で1/22.53と約1.69倍の差があるとされています。通常時もAT中も確率が変わらないので、AT中を含めた総ゲーム数で数えられ、回数が稼ぎやすいのが強みです。総ゲーム数3000Gでの平均は、設定1で約79回、設定6で約133回。5枚役も入れると、総ゲーム数1000Gで約92％、3000Gではほぼ100％まで上がります。使うときは「5枚役と総ゲーム数も使う」にチェックを入れてください。</p>
     <h3>ただし5枚役の数値は参考値</h3>
-    <p>5枚役の確率はメーカーが公表しておらず、ページの数値は解析サイトに載っている参考値です。実戦値として「設定1：1/40、設定4：1/29、設定5：1/25、設定6：1/23」とするサイトもあり、数値には幅があります。そのため結果の％は「設定6と言い切れる」という意味ではなく、「高設定寄りかどうか」を見る目安として使ってください。公表されているAT初当りも一緒に入れると、別の材料で裏付けが取れます。</p>
+    <p>5枚役の確率はメーカーが公表しておらず、ページの数値は解析サイトに載っている参考値です。実戦値として「設定1：1/40、設定4：1/29、設定5：1/25、設定6：1/23」とするサイトもあり、数値には幅があります。そのため結果の％は「設定6と言い切れる」という意味ではなく、「高設定寄りかどうか」を見る目安として使ってください。公表されているAT初当りと一緒に見ると、別の材料で裏付けが取れます。</p>
     <h3>トロフィー・舟券・獲得枚数表示</h3>
     <p>AT終了画面のケロットトロフィーは銅＝設定2以上、金＝設定4以上、ケロット柄＝設定5以上、虹＝設定6が濃厚です。舟券の色はホロ加工の銀＝偶数設定、ホロ加工の金＝設定4以上、虹（ケロット柄）＝設定6が濃厚。獲得枚数表示の456枚OVER・803枚OVER・666枚OVERや、特殊ラウンド開始画面の波多野＆青島（設定5以上）も見えたらチェックを入れて計算し直してください。通常時に弱レア役（ボート・弱チェリー・弱チャンス目）からATに直撃したら設定4以上、SGラッシュ中に山佐キャラが集合するラウンド画面が出たら設定5以上が濃厚です。</p>
     <h3>数えるときのコツ</h3>
-    <p>5枚役は払い出し音が目立たないので、払い出し表示が「5」になったかで確認すると取りこぼしにくくなります。停止形は3種類あり、サイトによって書き方が違うので、ページのリンク先で一度見ておくと安心です。5枚役のゲーム数はAT中も含めた総ゲーム数、AT初当りのゲーム数は通常時だけ、と分母が違う点に注意してください。</p>
+    <p>5枚役は払い出し音が目立たないので、払い出し表示が「5」になったかで確認すると取りこぼしにくくなります。停止形は3種類あり、サイトによって書き方が違うので、ページのリンク先で一度見ておくと安心です。5枚役はAT中も含めた総ゲーム数、AT初当りは通常時のゲーム数で割るので、入れるゲーム数が2つに分かれています。</p>
     </details>
 </section>
 
@@ -452,7 +454,7 @@
   <details>
     <summary>計算に使う設定差を見る・編集する</summary>
     <table class="t" style="margin-top:8px;">
-      <thead><tr><th>設定</th><th>5枚役</th><th>AT初当り</th><th>機械割%</th></tr></thead>
+      <thead><tr><th>設定</th><th>AT初当り</th><th>5枚役</th><th>機械割%</th></tr></thead>
       <tbody id="specBody"></tbody>
     </table>
     <table class="t" style="margin-top:10px;">
@@ -482,13 +484,13 @@
 
 <script>
 const SETS = [1, 2, 4, 5, 6], N = SETS.length, HI = SETS.map(s => s >= 4);
-const DEC_A = 2, DEC_B = 1, DEC_C = 1, B_G = "normalG";
-const HAS_B = true, HAS_C = false, HAS_CHECKS = true;
-const XDEF = [];
-const XG = null;
+const DEC_A = 1, DEC_B = 1, DEC_C = 1, B_G = null;
+const HAS_B = false, HAS_C = false, HAS_CHECKS = true;
+const XDEF = [{"id": "fiveCount", "spec": [38.15, 36.86, 30.27, 24.51, 22.53], "dec": 2, "label": "5枚役", "g": "allG"}];
+const XG = {"id": "allG", "label": "総ゲーム数（AT込み）", "gcount": "総ゲーム数", "gshare": "総", "gbtn": "総G +100", "gmsg": "5枚役を使うときは、総ゲーム数（AT中も含む）も入れてください。", "toggle": "5枚役と総ゲーム数も使う（精度が上がる）"};
 const PDEF = [{"n": "srN", "k": "srK", "nfrom": false, "spec": [0.4, 1.2, 2.0, 3.9, 6.3], "f": 1, "label": "強レア直撃", "tog": false}, {"n": "exN", "k": "exK", "nfrom": false, "spec": [31.3, 32.0, 37.5, 40.6, 46.9], "f": 1, "label": "EX（弱チャ目）", "tog": false}, {"n": "ebN", "k": "ebK", "nfrom": false, "spec": [25.0, 26.2, 32.8, 39.1, 43.0], "f": 1, "label": "EX（弱チェ）", "tog": false}, {"n": "atCount", "k": "syK", "nfrom": true, "spec": [1.6, 1.7, 2.2, 3.0, 3.7], "f": 1, "label": "即優出", "tog": false}];
-const SPEC = { a: [38.15, 36.86, 30.27, 24.51, 22.53], b: [299.8, 295.5, 258.8, 235.7, 222.9], c: [1, 1, 1, 1, 1], payout: [97.9, 98.9, 104.5, 110.2, 114.9] };
-const BET = 3, LABEL_A = "5枚役", LABEL_B = "AT初当り", LABEL_C = "";
+const SPEC = { a: [299.8, 295.5, 258.8, 235.7, 222.9], b: [1, 1, 1, 1, 1], c: [1, 1, 1, 1, 1], payout: [97.9, 98.9, 104.5, 110.2, 114.9] };
+const BET = 3, LABEL_A = "AT初当り", LABEL_B = "", LABEL_C = "";
 const $ = id => document.getElementById(id);
 const specBody = $('specBody');
 for(let s=0; s<N; s++){
@@ -503,12 +505,22 @@ if(pBody) for(let s=0; s<N; s++){
   pBody.appendChild(tr);
 }
 const readCol = cls => [...document.querySelectorAll('.' + cls)].map(el => parseFloat(el.value) || 1);
-const totalG = $('totalG'), aCount = $("fiveCount"), bCount = $("atCount") || { value: '', addEventListener(){}, dispatchEvent(){} };
+const totalG = $('totalG'), aCount = $("atCount"), bCount = $("_noB") || { value: '', addEventListener(){}, dispatchEvent(){} };
 const cCount = $("_noC") || { value: '', addEventListener(){}, dispatchEvent(){} };
 const num = el => Math.max(parseFloat(el.value) || 0, 0);
 const bG = B_G ? $(B_G) : totalG;
 const xEls = XDEF.map(x => $(x.id));
 const xgEl = XG ? $(XG.id) : null;
+const xgTog = $('xgTog');
+if(xgTog){
+  const xgSync = () => document.body.classList.toggle('xgon', xgTog.checked);
+  const xgHas = () => (xgEl && xgEl.value.trim() !== '') || XDEF.some((x, j) => x.g && xEls[j].value.trim() !== '');
+  xgTog.addEventListener('change', xgSync);
+  // 共有URL・前回の入力で値が入っていたら、最初から開いておく
+  const xgAuto = () => { if(!xgTog.checked && xgHas()){ xgTog.checked = true; xgSync(); } };
+  [xgEl, ...xEls].filter(Boolean).forEach(el => el.addEventListener('input', xgAuto));
+  setTimeout(xgAuto, 0); setTimeout(xgAuto, 600);
+}
 const pEls = PDEF.map(q => [$(q.n), $(q.k)]);
 function livePct(){
   PDEF.forEach((q, j) => {
@@ -600,12 +612,13 @@ $('calcBtn').addEventListener('click', () => {
   // 「そのうち」だけ先に押した時は、もとの回数も同じ数まで自動で上げる（成功したなら、その回も起きているため）
   PDEF.forEach((q, j) => { const n = num(pEls[j][0]), k = num(pEls[j][1]); if(k > n && !q.nfrom && document.activeElement !== pEls[j][0]){ pEls[j][0].value = String(k); } });
   const pUse = PDEF.map((q, j) => { const k = num(pEls[j][1]), n = Math.max(num(pEls[j][0]), k); const t = $('pTog' + j); return { n, k, use: (n > 0 || k > 0) && (!q.tog || (t && t.checked)) }; });
-  const xUse = xEls.map((el, j) => ({ k: num(el), use: el.value.trim() !== '', gg: XDEF[j].g ? num(xgEl) : null }));
+  const xgOn = !(XG && XG.toggle) || document.body.classList.contains('xgon');
+  const xUse = xEls.map((el, j) => ({ k: num(el), use: el.value.trim() !== '' && (!XDEF[j].g || xgOn), gg: XDEF[j].g ? num(xgEl) : null }));
   const { allow, names } = currentAllow();
   const needG = useA || useC || xUse.some(x => x.use && x.gg === null) || (useB && !B_G);
   if(!needG && !useB && !pUse.some(x => x.use) && !names.length){ miniMsg(''); $('topSetting').innerHTML = INIT_TOP; $('pieWrap').style.display = 'none'; $('evOutput').style.display = 'none'; $('tipPromptCalc').style.display = 'none'; return; }
-  if(needG && g <= 0){ showMsg("総回転（AT中も含む）を入れてください。"); return; }
-  if(useB && gb <= 0){ showMsg("AT初当りを入れるときは通常時G数も入れてください（AT初当りの確率は通常時Gで計算します）。"); return; }
+  if(needG && g <= 0){ showMsg("通常時のゲーム数を入れてください（AT中は含めない）。"); return; }
+  if(useB && gb <= 0){ showMsg(""); return; }
   if(XG && xUse.some(x => x.use && x.gg !== null && x.gg <= 0)){ showMsg(XG.gmsg || 'ゲーム数を入れてください。'); return; }
   if(pUse.some(x => x.use && x.k > x.n)){ showMsg('「そのうち」の回数が、もとの回数より多くなっています。'); return; }
   if(a > g || b > gb || c > g || xUse.some(x => x.k > (x.gg === null ? g : x.gg))){ showMsg('回数がゲーム数を超えています。'); return; }
@@ -623,9 +636,9 @@ $('calcBtn').addEventListener('click', () => {
   $('miniBars').innerHTML = post.map((p, i) => `<span class="${HI[i] ? 'hi' : ''}"><i style="height:${top > 0 ? Math.max(p/top*26, 2).toFixed(1) : 2}px"></i><em>${SETS[i]}</em></span>`).join('');
   $('miniTxt').innerHTML = `<b>4以上 ${(hi*100).toFixed(0)}%</b>結果を見る ▼`; $('miniRes').hidden = false;
   const parts = [];
-  if(g > 0) parts.push(`${B_G ? "総" : '通常時'}${g}G`);
+  if(g > 0) parts.push(`${B_G ? "通常時" : '通常時'}${g}G`);
   if(useA) parts.push(`${LABEL_A} ${a}回（${rate(g, a)}）`);
-  if(useB && B_G) parts.push(`${"通常時"}${gb}G`);
+  if(useB && B_G) parts.push(`${""}${gb}G`);
   if(useB) parts.push(`${LABEL_B} ${b}回（${rate(gb, b)}）`);
   if(useC) parts.push(`${LABEL_C} ${c}回`);
   if(XG && xUse.some(x => x.use && x.gg !== null)) parts.push(`${XG.gshare}${num(xgEl)}G`);
@@ -668,11 +681,11 @@ document.querySelectorAll('a.ref-out').forEach(a => a.addEventListener('click', 
 </script>
 <script src="../share.js"></script>
 <script>
-SettiShare.init({"key": "monkey", "name": "スマスロ モンキーターンV", "tags": "#モンキーターン #設定示唆くん", "boxes": [{"id": "main", "btn": "calcBtn", "wrap": "pieWrap", "legend": "legend", "after": "evOutput", "label": "判別", "title": "判別結果をシェア", "xLabel": "𝕏でシェア", "fields": [{"id": "totalG", "q": "tg", "label": "総", "unit": "G"}, {"id": "fiveCount", "q": "five", "label": "5枚役", "unit": "回", "rateOf": "totalG"}, {"id": "normalG", "q": "g", "label": "通常時", "unit": "G"}, {"id": "atCount", "q": "at", "label": "AT初当り", "unit": "回", "rateOf": "normalG"}, {"id": "srN", "q": "sn", "label": "強レア役", "unit": "回"}, {"id": "srK", "q": "sk", "label": "そのうち直撃", "unit": "回"}, {"id": "exN", "q": "en", "label": "弱チャ目", "unit": "回"}, {"id": "exK", "q": "ek", "label": "そのうちEX", "unit": "回"}, {"id": "ebN", "q": "bn", "label": "弱チェリー", "unit": "回"}, {"id": "ebK", "q": "bk", "label": "そのうちEX", "unit": "回"}, {"id": "syK", "q": "yk", "label": "即優出", "unit": "回"}]}], "hints": "#floorGroup input[type=checkbox]"});
+SettiShare.init({"key": "monkey", "name": "スマスロ モンキーターンV", "tags": "#モンキーターン #設定示唆くん", "boxes": [{"id": "main", "btn": "calcBtn", "wrap": "pieWrap", "legend": "legend", "after": "evOutput", "label": "判別", "title": "判別結果をシェア", "xLabel": "𝕏でシェア", "fields": [{"id": "totalG", "q": "g", "label": "通常時", "unit": "G"}, {"id": "atCount", "q": "at", "label": "AT初当り", "unit": "回", "rateOf": "totalG"}, {"id": "fiveCount", "q": "five", "label": "5枚役", "unit": "回", "rateOf": "totalG"}, {"id": "srN", "q": "sn", "label": "強レア役", "unit": "回"}, {"id": "srK", "q": "sk", "label": "そのうち直撃", "unit": "回"}, {"id": "exN", "q": "en", "label": "弱チャ目", "unit": "回"}, {"id": "exK", "q": "ek", "label": "そのうちEX", "unit": "回"}, {"id": "ebN", "q": "bn", "label": "弱チェリー", "unit": "回"}, {"id": "ebK", "q": "bk", "label": "そのうちEX", "unit": "回"}, {"id": "syK", "q": "yk", "label": "即優出", "unit": "回"}]}], "hints": "#floorGroup input[type=checkbox]"});
 </script>
 <script src="../counter.js"></script>
 <script>
-SettiCounter.init({"key": "monkey", "name": "モンキーターンV", "g": {"id": "totalG", "label": "総ゲーム数"}, "counts": [{"id": "fiveCount", "label": "5枚役"}, {"id": "atCount", "label": "AT初当り", "optional": true, "rateG": "normalG"}, {"id": "srN", "label": "強レア役", "optional": true, "group": "AT直撃", "rate": false, "defaultOff": true}, {"id": "srK", "label": "強レア直撃", "optional": true, "group": "AT直撃", "rate": false, "defaultOff": true}, {"id": "exN", "label": "弱チャ目", "optional": true, "group": "激走チャージ", "rate": false, "defaultOff": true}, {"id": "exK", "label": "EX（チャ目）", "optional": true, "group": "激走チャージ", "rate": false, "defaultOff": true}, {"id": "ebN", "label": "弱チェリー", "optional": true, "group": "激走チャージ", "rate": false, "defaultOff": true}, {"id": "ebK", "label": "EX（弱チェ）", "optional": true, "group": "激走チャージ", "rate": false, "defaultOff": true}, {"id": "syK", "label": "即優出", "optional": true, "group": "即優出", "rate": false, "defaultOff": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "5枚役は通常時もAT中も数えます（総ゲーム数もAT中を含める）。AT初当りの確率は通常時G数で計算します。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "トロフィー・舟券・獲得枚数・AT直撃などの示唆", "short": "示唆", "optional": true}, "g2": [{"id": "normalG", "label": "通常時G数", "item": "atCount"}], "links": [{"href": "shuryo/", "label": "画面系の早見表（サブ液晶・EDボイス・ヘルメットなど）"}]});
+SettiCounter.init({"key": "monkey", "name": "モンキーターンV", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "atCount", "label": "AT初当り"}, {"id": "fiveCount", "label": "5枚役", "optional": true}, {"id": "srN", "label": "強レア役", "optional": true, "group": "AT直撃", "rate": false, "defaultOff": true}, {"id": "srK", "label": "強レア直撃", "optional": true, "group": "AT直撃", "rate": false, "defaultOff": true}, {"id": "exN", "label": "弱チャ目", "optional": true, "group": "激走チャージ", "rate": false, "defaultOff": true}, {"id": "exK", "label": "EX（チャ目）", "optional": true, "group": "激走チャージ", "rate": false, "defaultOff": true}, {"id": "ebN", "label": "弱チェリー", "optional": true, "group": "激走チャージ", "rate": false, "defaultOff": true}, {"id": "ebK", "label": "EX（弱チェ）", "optional": true, "group": "激走チャージ", "rate": false, "defaultOff": true}, {"id": "syK", "label": "即優出", "optional": true, "group": "即優出", "rate": false, "defaultOff": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "5枚役は通常時もAT中も数えます（総ゲーム数もAT中を含める）。AT初当りの確率は通常時G数で計算します。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "トロフィー・舟券・獲得枚数・AT直撃などの示唆", "short": "示唆", "optional": true}, "g2": [{"id": "allG", "label": "総ゲーム数", "item": "fiveCount"}], "links": [{"href": "shuryo/", "label": "画面系の早見表（サブ液晶・EDボイス・ヘルメットなど）"}]});
 </script>
 </body>
 </html>

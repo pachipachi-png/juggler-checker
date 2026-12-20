@@ -138,13 +138,16 @@ brate = f'''<span>{B['btn']} <b id="liveB">―</b><small id="liveBNote"></small>
 ccell = f'''<div><label for="{C['id']}">{C['label']}</label><input type="number" id="{C['id']}" inputmode="numeric" placeholder="-"></div>''' if C else ''
 ctap = f'''<button type="button" data-add="{C['id']}" data-n="1">{C['btn']} +1</button>''' if C else ''
 crate = f'''<span>{C['btn']} <b id="liveC">―</b><small id="liveCNote"></small></span>''' if C else ''
-_xgcell = f'''<div><label for="{XG['id']}">{XG['label']}</label><input type="number" id="{XG['id']}" inputmode="numeric" placeholder="-"></div>''' if XG else ''
+_xo = ' class="xgopt"' if (XG and XG.get('toggle')) else ''
+_xgcell = f'''<div{_xo}><label for="{XG['id']}">{XG['label']}</label><input type="number" id="{XG['id']}" inputmode="numeric" placeholder="-"></div>''' if XG else ''
 _xg_at = next((i for i, x in enumerate(X) if x.get('g')), None)
-ccell += ''.join((_xgcell if i == _xg_at else '') + f'''<div><label for="{x['id']}">{x['label']}</label><input type="number" id="{x['id']}" inputmode="numeric" placeholder="-"></div>''' for i, x in enumerate(X))
-ctap += ''.join(f'''<button type="button" data-add="{x['id']}" data-n="1">{x['btn']} +1</button>''' for x in X)
-if XG: ctap += f'''<button type="button" data-add="{XG['id']}" data-n="100">{XG.get('gbtn', XG['gshare'] + ' +100G')}</button>'''
-crate += ''.join(f'''<span>{x['btn']} <b id="liveX{j}">―</b><small id="liveX{j}Note"></small></span>''' for j, x in enumerate(X))
+ccell += ''.join((_xgcell if i == _xg_at else '') + f'''<div{_xo if x.get('g') else ''}><label for="{x['id']}">{x['label']}</label><input type="number" id="{x['id']}" inputmode="numeric" placeholder="-"></div>''' for i, x in enumerate(X))
+ctap += ''.join(f'''<button type="button"{_xo if x.get('g') else ''} data-add="{x['id']}" data-n="1">{x['btn']} +1</button>''' for x in X)
+if XG: ctap += f'''<button type="button"{_xo} data-add="{XG['id']}" data-n="100">{XG.get('gbtn', XG['gshare'] + ' +100G')}</button>'''
+crate += ''.join(f'''<span{_xo if x.get('g') else ''}>{x['btn']} <b id="liveX{j}">―</b><small id="liveX{j}Note"></small></span>''' for j, x in enumerate(X))
 cellcols = 2 if (BG or C or X) else (3 if B else 2)
+xgtog_html = f'''<label class="ptog"><input type="checkbox" id="xgTog"> {XG['toggle']}</label>
+  ''' if (XG and XG.get('toggle')) else ''
 tapcols = 3 if (BG or C or X) else (4 if B else 3)
 # 要点（AI・検索向けに設定差と濃厚示唆を文章で。データから自動で作る）
 import re as _re
@@ -239,6 +242,7 @@ html = f'''<!DOCTYPE html>
   .pcrow button{{height:40px;background:#26262a;color:var(--text);border:1px solid #3a3a3e;border-radius:4px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;}}
   .pcrow button:active{{background:#34343a;}}
   .pcrow label{{color:var(--text);}}
+  body:not(.xgon) .xgopt{{display:none!important;}}
   .ptog{{display:flex;gap:8px;align-items:center;margin:8px 2px 0;font-size:13px;color:var(--muted);}}
   .ptog input{{width:18px;height:18px;margin:0;}}
   .facts{{margin:0 0 10px;padding:0;font-size:12px;line-height:1.7;color:var(--muted);}}
@@ -403,7 +407,7 @@ html = f'''<!DOCTYPE html>
     {brate}
     {crate}
   </div>
-  <p class="hint">{m['inhint']}</p>
+  {xgtog_html}<p class="hint">{m['inhint']}</p>
 </div>
 {pblock_html}
 <button class="judge" id="calcBtn" style="display:none;">判別する</button>
@@ -510,6 +514,16 @@ const num = el => Math.max(parseFloat(el.value) || 0, 0);
 const bG = B_G ? $(B_G) : totalG;
 const xEls = XDEF.map(x => $(x.id));
 const xgEl = XG ? $(XG.id) : null;
+const xgTog = $('xgTog');
+if(xgTog){{
+  const xgSync = () => document.body.classList.toggle('xgon', xgTog.checked);
+  const xgHas = () => (xgEl && xgEl.value.trim() !== '') || XDEF.some((x, j) => x.g && xEls[j].value.trim() !== '');
+  xgTog.addEventListener('change', xgSync);
+  // 共有URL・前回の入力で値が入っていたら、最初から開いておく
+  const xgAuto = () => {{ if(!xgTog.checked && xgHas()){{ xgTog.checked = true; xgSync(); }} }};
+  [xgEl, ...xEls].filter(Boolean).forEach(el => el.addEventListener('input', xgAuto));
+  setTimeout(xgAuto, 0); setTimeout(xgAuto, 600);
+}}
 const pEls = PDEF.map(q => [$(q.n), $(q.k)]);
 function livePct(){{
   PDEF.forEach((q, j) => {{
@@ -601,7 +615,8 @@ $('calcBtn').addEventListener('click', () => {{
   // 「そのうち」だけ先に押した時は、もとの回数も同じ数まで自動で上げる（成功したなら、その回も起きているため）
   PDEF.forEach((q, j) => {{ const n = num(pEls[j][0]), k = num(pEls[j][1]); if(k > n && !q.nfrom && document.activeElement !== pEls[j][0]){{ pEls[j][0].value = String(k); }} }});
   const pUse = PDEF.map((q, j) => {{ const k = num(pEls[j][1]), n = Math.max(num(pEls[j][0]), k); const t = $('pTog' + j); return {{ n, k, use: (n > 0 || k > 0) && (!q.tog || (t && t.checked)) }}; }});
-  const xUse = xEls.map((el, j) => ({{ k: num(el), use: el.value.trim() !== '', gg: XDEF[j].g ? num(xgEl) : null }}));
+  const xgOn = !(XG && XG.toggle) || document.body.classList.contains('xgon');
+  const xUse = xEls.map((el, j) => ({{ k: num(el), use: el.value.trim() !== '' && (!XDEF[j].g || xgOn), gg: XDEF[j].g ? num(xgEl) : null }}));
   const {{ allow, names }} = currentAllow();
   const needG = useA || useC || xUse.some(x => x.use && x.gg === null) || (useB && !B_G);
   if(!needG && !useB && !pUse.some(x => x.use) && !names.length){{ miniMsg(''); $('topSetting').innerHTML = INIT_TOP; $('pieWrap').style.display = 'none'; $('evOutput').style.display = 'none'; $('tipPromptCalc').style.display = 'none'; return; }}
