@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ブルーリフレクション帝 設定判別ツール｜スマスロ（AT終了画面・フリスペメッセージ・リプレイ直撃） | 設定示唆くん</title>
-<meta name="description" content="回数とAT終了画面（可・吉・良・優・極）・フリスペ!メッセージ・リプレイ直撃から設定1〜6の確率を計算。Lブルーリフレクション帝（オリンピア・2026年12月21日導入）の無料ツール。天井・やめどきつき。">
+<title>ブルーリフレクション帝 設定判別ツール｜スマスロ（AT終了画面・フリスペメッセージ・AT初当り・リプレイ直撃） | 設定示唆くん</title>
+<meta name="description" content="AT初当り・リプレイ直撃の回数とAT終了画面（可・吉・良・優・極）・フリスペ!メッセージ・リプレイ直撃から設定1〜6の確率を計算。Lブルーリフレクション帝（オリンピア・2026年12月21日導入）の無料ツール。天井・やめどきつき。">
 <link rel="canonical" href="https://pachipachi-png.com/bluereflection/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="設定示唆くん">
 <meta property="og:title" content="ブルーリフレクション帝 設定判別 | 設定示唆くん">
-<meta property="og:description" content="AT終了画面（可〜極）・フリスペメッセージ・リプレイ直撃で設定1〜6を判別。">
+<meta property="og:description" content="AT終了画面（可〜極）・フリスペメッセージ・AT初当り・リプレイ直撃で設定1〜6を判別。">
 <meta property="og:url" content="https://pachipachi-png.com/bluereflection/">
 <meta property="og:image" content="https://pachipachi-png.com/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -195,14 +195,14 @@
   <div>
     <span class="new" style="font-weight:800;">12/21 NEW</span>
     <h1>スマスロ<br>ブルーリフレクション帝</h1>
-    <p>オリンピア／2026年12月21日導入<br>初当り（CZ＋AT）1/162.6〜1/150.1<br>機械割 97.8〜110.6%</p>
+    <p>オリンピア／2026年12月21日導入<br>AT初当り 1/363.8〜1/280.3（CZは全設定1/177.1）<br>機械割 97.8〜110.6%</p>
   </div>
 </header>
 
 <div class="lead">
   <b class="h">AT終了画面の一文字を見る。</b>
-  <p>初当り（CZ＋AT）は設定1の1/162.6から設定6の1/150.1まで約1.08倍しかない。判別の本命はAT終了画面で、「可」＝設定2以上、「吉」＝3以上、「良」＝4以上、「優」＝5以上、「極」＝6濃厚。フリスペ!メッセージの紫・金文字も設定2以上〜5以上濃厚。リプレイ直撃は設定1と6で約3.7倍。</p>
-  <p class="warn">通常時の初当りの差がとても小さい機種です。回数だけの結果はあてにせず、AT終了画面とフリスペ!メッセージを見てください。</p>
+  <p>CZは全設定共通で、差があるのはATの初当り（設定1 1/363.8→設定6 1/280.3、約1.30倍）。ただ重いので回数だけでは決めにくい。判別の本命はAT終了画面で、「可」＝設定2以上、「吉」＝3以上、「良」＝4以上、「優」＝5以上、「極」＝6濃厚。フリスペ!メッセージの紫・金文字も設定2以上〜5以上濃厚。リプレイ直撃は設定1と6で約3.7倍。</p>
+  <p class="warn">ATの初当りは重く、3000Gでも10回前後です。回数だけの結果はあてにせず、AT終了画面とフリスペ!メッセージを見てください。</p>
 </div>
 
 <nav class="jump" aria-label="ページ内の目次"><a href="#mainCard">判別</a><a href="#hints">示唆</a><a href="#gousei">設定差</a><a href="#uchikata">打ち方</a><a href="#guide">解説</a></nav>
@@ -213,25 +213,25 @@
   <div class="data-h"><span class="dot">DATA</span><small>通常時だけ数える</small></div>
   <div class="cells" style="grid-template-columns:repeat(3,minmax(0,1fr));">
     <div><label for="totalG">総回転</label><input type="number" id="totalG" inputmode="numeric" placeholder="0"></div>
-    <div><label for="hitCount">初当り（CZ＋AT）</label><input type="number" id="hitCount" inputmode="numeric" placeholder="0"></div>
+    <div><label for="atCount">AT初当り</label><input type="number" id="atCount" inputmode="numeric" placeholder="0"></div>
     
     <div><label for="jdCount">リプレイ直撃</label><input type="number" id="jdCount" inputmode="numeric" placeholder="-"></div>
     
   </div>
   <div class="taps" style="grid-template-columns:repeat(4,minmax(0,1fr));">
     <button type="button" data-add="totalG" data-n="100">+100G</button>
-    <button type="button" data-add="hitCount" data-n="1">初当り +1</button>
+    <button type="button" data-add="atCount" data-n="1">AT +1</button>
     
     <button type="button" data-add="jdCount" data-n="1">直撃 +1</button>
     
     <button type="button" class="undo" id="undoBtn">1つ戻す</button>
   </div>
   <div class="rates dot">
-    <span>初当り <b id="liveA">―</b><small id="liveANote"></small></span>
+    <span>AT <b id="liveA">―</b><small id="liveANote"></small></span>
     <span>直撃 <b id="liveB">―</b><small id="liveBNote"></small></span>
     
   </div>
-  <p class="hint">回数は<b>通常時</b>で数えます。初当りはCZとATの合計。リプレイ直撃は通常時のリプレイからATに直接当たった回数（めったに起きません）。</p>
+  <p class="hint">回数は<b>通常時</b>で数えます。AT初当りは通常時から当たったATの回数（CZ経由も直撃も含む。CZの回数は全設定共通なので数えなくてOK）。リプレイ直撃は、そのうち通常時のリプレイからATに直接当たった回数（めったに起きません）。</p>
 </div>
 
 <button class="judge" id="calcBtn" style="display:none;">判別する</button>
@@ -268,9 +268,9 @@
     </div>
     <p class="floor" id="floorNow">絞り込み：なし</p>
     <ul class="refs">
-        <li>AT初当り（CZ経由を除くATだけ）は設定1 1/363.8→設定6 1/280.3で約1.30倍と差が大きいとされています。ただし設定2〜6の値がまだちょんぼりすたにしか載っていないので、計算には使っていません（2サイト目で確認できたら入れます）</li>
+        <li>CZは全設定共通の1/177.1（ちょんぼりすた・スロベース）。初当り合算（CZ＋AT）は1/162.6→1/150.1</li>
         <li>AT終了画面の②特殊（弱）・③特殊（強）は高設定の期待度アップ。フリスペ!メッセージに「奇」を含めば奇数、「偶」を含めば偶数の期待度アップ</li>
-        <li>AT駆け抜け時の天国移行 設定1 19.8%→設定6 48.5%、AT引き戻し 11.3%→22.8%、ココロトープ移行率（リプレイ 1.0%→3.3%、スイカ 7.3%→13.8%）にも設定差あり（ちょんぼりすた）</li>
+        <li>AT駆け抜け時の天国移行 設定1 19.8%→設定6 48.5%、AT引き戻し 11.3%→22.8%にも設定差あり（ちょんぼりすた・スロベース）。ココロトープ移行率（リプレイ 1.0%→3.3%、スイカ 7.3%→13.8%）はちょんぼりすたの値</li>
     </ul>
     <a class="outlink ref-out" data-sec="settei" href="https://chonborista.com/slot/orinpia-slot/270496/" target="_blank" rel="noopener">AT終了画面・メッセージの一覧（ちょんぼりすた） ↗</a>
   </div>
@@ -284,12 +284,12 @@
   </details>
 </section>
 
-<div class="memo"><span class="dot">運営メモ 12/21</span><p>導入日に作りました。初当り・機械割はちょんぼりすた・スロベース・1gekiで一致。リプレイ直撃・AT終了画面・フリスペ!メッセージはちょんぼりすた・スロベースで一致。ATだけの初当りは差が大きいものの、まだ1サイトの値なので参考にしています。筐体画像はあとで足します。</p></div>
+<div class="memo"><span class="dot">運営メモ 12/24</span><p>12/21の導入日に作りました。初当り・機械割はちょんぼりすた・スロベース・1gekiで一致。リプレイ直撃・AT終了画面・フリスペ!メッセージはちょんぼりすた・スロベースで一致。12/24：ATだけの初当りがスロベースでも同じ値になったので、計算をCZ＋ATの合計からATだけに切り替えました。</p></div>
 
 <section id="know">
   <div class="sh"><h2>先に知っておくこと</h2></div>
   <ul class="list">
-      <li><b>初当り（CZ＋AT）</b> 1/162.6→1/150.1（約1.08倍）。ほとんど差がない</li>
+      <li><b>AT初当り</b> 1/363.8→1/280.3（約1.30倍）。CZは全設定1/177.1で差なし</li>
       <li><b>リプレイ直撃</b> 1/29393.1→1/8003.8（約3.7倍）。めったに起きないが、出れば高設定寄り</li>
       <li><b>AT終了画面</b>：「可」2以上・「吉」3以上・「良」4以上・「優」5以上・「極」6濃厚</li>
       <li><b>天井</b>：CZ間300G＋α、CZ6スルーで次回AT濃厚。設定変更時はCZ間200G＋α・4スルーに短縮</li>
@@ -299,19 +299,19 @@
 
 <section id="gousei">
   <div class="sh"><h2>設定差・機械割</h2></div>
-  <section class="facts" aria-label="設定差の要点"><p>Lブルーリフレクション帝（オリンピア）の設定差：初当り（CZ＋AT）は設定1の1/162.6から設定6の1/150.1（約1.08倍）、リプレイ直撃は設定1の1/29393.1から設定6の1/8003.8（約3.67倍）。機械割は97.8%（設定1）〜110.6%（設定6）。濃厚の示唆はAT終了画面（一文字）：「可」（青）＝設定2以上濃厚、「吉」（緑）＝設定3以上濃厚、「良」（赤）＝設定4以上濃厚、「優」（銀）＝設定5以上濃厚、「極」（金）＝設定6濃厚／フリスペ!メッセージ：紫「据え膳食わぬはってね」＝設定2以上濃厚、紫「信じて。想いの可能性を」＝設定3以上濃厚、紫「託したよ。私たちの想い」＝設定4以上濃厚、金「希望の方舟―“雫世界”」＝設定5以上濃厚。</p></section>
+  <section class="facts" aria-label="設定差の要点"><p>Lブルーリフレクション帝（オリンピア）の設定差：AT初当りは設定1の1/363.8から設定6の1/280.3（約1.30倍）、リプレイ直撃は設定1の1/29393.1から設定6の1/8003.8（約3.67倍）。機械割は97.8%（設定1）〜110.6%（設定6）。濃厚の示唆はAT終了画面（一文字）：「可」（青）＝設定2以上濃厚、「吉」（緑）＝設定3以上濃厚、「良」（赤）＝設定4以上濃厚、「優」（銀）＝設定5以上濃厚、「極」（金）＝設定6濃厚／フリスペ!メッセージ：紫「据え膳食わぬはってね」＝設定2以上濃厚、紫「信じて。想いの可能性を」＝設定3以上濃厚、紫「託したよ。私たちの想い」＝設定4以上濃厚、金「希望の方舟―“雫世界”」＝設定5以上濃厚。</p></section>
   <table class="t">
-    <thead><tr><th>設定</th><th>初当り（CZ＋AT）</th><th>リプレイ直撃</th><th>機械割</th></tr></thead>
+    <thead><tr><th>設定</th><th>AT初当り</th><th>リプレイ直撃</th><th>機械割</th></tr></thead>
     <tbody>
-        <tr><td>1</td><td>162.6</td><td>29393.1</td><td>97.8</td></tr>
-        <tr><td>2</td><td>161.0</td><td>22363.2</td><td>98.8</td></tr>
-        <tr><td>3</td><td>158.1</td><td>17024.0</td><td>100.8</td></tr>
-        <tr class="hi"><td>4</td><td>154.8</td><td>13778.6</td><td>103.5</td></tr>
-        <tr class="hi"><td>5</td><td>152.0</td><td>9315.3</td><td>106.4</td></tr>
-        <tr class="hi"><td>6</td><td>150.1</td><td>8003.8</td><td>110.6</td></tr>
+        <tr><td>1</td><td>363.8</td><td>29393.1</td><td>97.8</td></tr>
+        <tr><td>2</td><td>353.6</td><td>22363.2</td><td>98.8</td></tr>
+        <tr><td>3</td><td>335.3</td><td>17024.0</td><td>100.8</td></tr>
+        <tr class="hi"><td>4</td><td>311.0</td><td>13778.6</td><td>103.5</td></tr>
+        <tr class="hi"><td>5</td><td>298.6</td><td>9315.3</td><td>106.4</td></tr>
+        <tr class="hi"><td>6</td><td>280.3</td><td>8003.8</td><td>110.6</td></tr>
     </tbody>
   </table>
-  <p class="note">確率は「1/〇〇」の分母。初当り（CZ＋AT）・機械割はちょんぼりすた・スロベース・1gekiで一致。リプレイ直撃はちょんぼりすた・スロベースで一致。</p>
+  <p class="note">確率は「1/〇〇」の分母。AT初当り・リプレイ直撃・機械割はちょんぼりすた・スロベースで一致（初当り合算と機械割は1gekiも同じ）。</p>
 </section>
 
 <section id="uchikata">
@@ -329,13 +329,13 @@
 
 <section id="guide" class="guide">
   <div class="sh"><h2>ブルリフ帝の設定判別の考え方と数えるコツ</h2></div>
-    <h3>初当りはほぼ差なし</h3>
-    <p>Lブルーリフレクション帝の初当り（CZ＋AT）は、設定1の1/162.6から設定6の1/150.1まで約1.08倍しか差がありません。このツールと同じ計算で、設定6の台を3000G打ったときに「設定4以上の合計が80％以上」になる割合は、リプレイ直撃まで入れても約4％、5000Gで約8％でした。回数での判別は期待しないでください。</p>
+    <h3>差があるのはATだけ</h3>
+    <p>Lブルーリフレクション帝のCZは全設定共通の1/177.1で、設定差があるのはATの初当りです。設定1の1/363.8に対して設定6は1/280.3と約1.30倍。ただ重いので、3000G打っても設定6で平均11回ほどしか当たりません。このツールと同じ計算で、設定6の台を3000G打ったときに「設定4以上の合計が80％以上」になる割合は、リプレイ直撃まで入れて約9％、5000Gで約20％でした。</p>
     <details class="guide-more"><style>.guide-more>summary{list-style:none;cursor:pointer;display:block;margin:4px 0 2px;padding:9px 0;text-align:center;font-size:13.5px;font-weight:700;color:var(--teal);border:1px solid var(--line);border-radius:8px;}.guide-more>summary::-webkit-details-marker{display:none;}.guide-more .gm-c{display:none;}.guide-more[open]>summary .gm-o{display:none;}.guide-more[open]>summary .gm-c{display:inline;}.guide-more[open]>summary{margin-top:12px;}details.guide-more>summary::before,details.guide-more[open]>summary::before{content:none;}</style><summary><span class="gm-o">続きを読む ▼</span><span class="gm-c">閉じる ▲</span></summary>
     <h3>本命はAT終了画面</h3>
     <p>AT終了画面に一文字が出るパターンが設定の濃厚パターンです。「可」（青）＝設定2以上、「吉」（緑）＝3以上、「良」（赤）＝4以上、「優」（銀）＝5以上、「極」（金）＝6濃厚。フリスペ!メッセージの紫文字（「据え膳食わぬはってね」「信じて。想いの可能性を」「託したよ。私たちの想い」）はそれぞれ設定2以上・3以上・4以上、金文字「希望の方舟」は5以上濃厚です。</p>
-    <h3>リプレイ直撃とATの初当り</h3>
-    <p>リプレイ直撃は設定1の1/29393.1に対して設定6は1/8003.8と約3.7倍の差があります。ATだけの初当りも1/363.8→1/280.3と約1.30倍の差があるとされていますが、設定2〜6の値はまだ1サイトだけなので、2サイト目で確認できたら計算に入れます。</p>
+    <h3>リプレイ直撃</h3>
+    <p>リプレイ直撃は設定1の1/29393.1に対して設定6は1/8003.8と約3.7倍の差があります。めったに起きませんが、1回でも引くと結果が高設定寄りに動きます。ATの回数に含めたうえで、直撃の欄にも1回足してください。</p>
     <h3>天井とやめどき</h3>
     <p>天井はCZ間300G＋αで、CZを6回スルーすると次回AT濃厚です。設定変更時はCZ間200G＋α・4スルーに短縮されます。AT後は60Gの引き戻し区間があるので、下パネルの明滅が終わるまで確認してからやめてください。</p>
     </details>
@@ -345,10 +345,10 @@
   <details>
     <summary>計算に使う設定差を見る・編集する</summary>
     <table class="t" style="margin-top:8px;">
-      <thead><tr><th>設定</th><th>初当り（CZ＋AT）</th><th>リプレイ直撃</th><th>機械割%</th></tr></thead>
+      <thead><tr><th>設定</th><th>AT初当り</th><th>リプレイ直撃</th><th>機械割%</th></tr></thead>
       <tbody id="specBody"></tbody>
     </table>
-    <p class="note">解析サイトの公開値（2026年12月21日時点）。ちょんぼりすた（12/20更新）・スロベース・1geki（12/18更新）。</p>
+    <p class="note">解析サイトの公開値（2026年12月24日時点）。ちょんぼりすた（12/20更新）・スロベース（12/23更新）・1geki（12/18更新）。</p>
   </details>
 </section>
 
@@ -376,8 +376,8 @@ const HAS_B = true, HAS_C = false, HAS_CHECKS = true;
 const XDEF = [];
 const XG = null;
 const PDEF = [];
-const SPEC = { a: [162.6, 161.0, 158.1, 154.8, 152.0, 150.1], b: [29393.1, 22363.2, 17024.0, 13778.6, 9315.3, 8003.8], c: [1, 1, 1, 1, 1, 1], payout: [97.8, 98.8, 100.8, 103.5, 106.4, 110.6] };
-const BET = 3, LABEL_A = "初当り（CZ＋AT）", LABEL_B = "リプレイ直撃", LABEL_C = "";
+const SPEC = { a: [363.8, 353.6, 335.3, 311.0, 298.6, 280.3], b: [29393.1, 22363.2, 17024.0, 13778.6, 9315.3, 8003.8], c: [1, 1, 1, 1, 1, 1], payout: [97.8, 98.8, 100.8, 103.5, 106.4, 110.6] };
+const BET = 3, LABEL_A = "AT初当り", LABEL_B = "リプレイ直撃", LABEL_C = "";
 const $ = id => document.getElementById(id);
 const specBody = $('specBody');
 for(let s=0; s<N; s++){
@@ -392,7 +392,7 @@ if(pBody) for(let s=0; s<N; s++){
   pBody.appendChild(tr);
 }
 const readCol = cls => [...document.querySelectorAll('.' + cls)].map(el => parseFloat(el.value) || 1);
-const totalG = $('totalG'), aCount = $("hitCount"), bCount = $("jdCount") || { value: '', addEventListener(){}, dispatchEvent(){} };
+const totalG = $('totalG'), aCount = $("atCount"), bCount = $("jdCount") || { value: '', addEventListener(){}, dispatchEvent(){} };
 const cCount = $("_noC") || { value: '', addEventListener(){}, dispatchEvent(){} };
 const num = el => Math.max(parseFloat(el.value) || 0, 0);
 const bG = B_G ? $(B_G) : totalG;
@@ -568,11 +568,11 @@ document.querySelectorAll('a.ref-out').forEach(a => a.addEventListener('click', 
 </script>
 <script src="../share.js"></script>
 <script>
-SettiShare.init({"key": "bluereflection", "name": "Lブルーリフレクション帝", "tags": "#ブルーリフレクション帝 #設定示唆くん", "boxes": [{"id": "main", "btn": "calcBtn", "wrap": "pieWrap", "legend": "legend", "after": "evOutput", "label": "判別", "title": "判別結果をシェア", "xLabel": "𝕏でシェア", "fields": [{"id": "totalG", "q": "g", "label": "通常時", "unit": "G"}, {"id": "hitCount", "q": "hit", "label": "初当り（CZ＋AT）", "unit": "回", "rateOf": "totalG"}, {"id": "jdCount", "q": "jd", "label": "リプレイ直撃", "unit": "回", "rateOf": "totalG"}]}], "hints": "#floorGroup input[type=checkbox]"});
+SettiShare.init({"key": "bluereflection", "name": "Lブルーリフレクション帝", "tags": "#ブルーリフレクション帝 #設定示唆くん", "boxes": [{"id": "main", "btn": "calcBtn", "wrap": "pieWrap", "legend": "legend", "after": "evOutput", "label": "判別", "title": "判別結果をシェア", "xLabel": "𝕏でシェア", "fields": [{"id": "totalG", "q": "g", "label": "通常時", "unit": "G"}, {"id": "atCount", "q": "at", "label": "AT初当り", "unit": "回", "rateOf": "totalG"}, {"id": "jdCount", "q": "jd", "label": "リプレイ直撃", "unit": "回", "rateOf": "totalG"}]}], "hints": "#floorGroup input[type=checkbox]"});
 </script>
 <script src="../counter.js"></script>
 <script>
-SettiCounter.init({"key": "bluereflection", "name": "ブルーリフレクション帝", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "hitCount", "label": "初当り（CZ＋AT）"}, {"id": "jdCount", "label": "リプレイ直撃", "optional": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "回数は通常時のみ。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "AT終了画面・フリスペ!メッセージ", "short": "示唆", "optional": true}});
+SettiCounter.init({"key": "bluereflection", "name": "ブルーリフレクション帝", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "atCount", "label": "AT初当り"}, {"id": "jdCount", "label": "リプレイ直撃", "optional": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "回数は通常時のみ。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "AT終了画面・フリスペ!メッセージ", "short": "示唆", "optional": true}});
 </script>
 </body>
 </html>
