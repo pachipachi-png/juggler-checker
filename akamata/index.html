@@ -49,6 +49,7 @@
   .pcrow button{height:40px;background:#26262a;color:var(--text);border:1px solid #3a3a3e;border-radius:4px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;}
   .pcrow button:active{background:#34343a;}
   .pcrow label{color:var(--text);}
+  body:not(.xgon) .xgopt{display:none!important;}
   .ptog{display:flex;gap:8px;align-items:center;margin:8px 2px 0;font-size:13px;color:var(--muted);}
   .ptog input{width:18px;height:18px;margin:0;}
   .facts{margin:0 0 10px;padding:0;font-size:12px;line-height:1.7;color:var(--muted);}
@@ -250,17 +251,17 @@
     <div class="sh"><h2>見えたら押す</h2><small>「〇以上濃厚」だけ計算に使う</small></div>
     <div id="floorGroup">
         <p class="sub">テンパイボイス（BB以上・天国濃厚時）</p>
-        <div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+        <div class="tiles" style="grid-template-columns:repeat(2,minmax(0,1fr));">
           <label class="tile"><input type="checkbox" data-allow="2,4,5,6" data-name="テンパイボイス 久しぶりに会えて嬉しいわ"><span class="tn">「久しぶりに<br>会えて嬉しいわ」</span><span class="tv">2↑</span></label>
           <label class="tile"><input type="checkbox" data-allow="4,5,6" data-name="テンパイボイス お席、予約しておきました"><span class="tn">「お席、予約して<br>おきました」</span><span class="tv">4↑</span></label>
           <label class="tile"><input type="checkbox" data-allow="5,6" data-name="テンパイボイス 惚れたわ！"><span class="tn">「惚れたわ！」</span><span class="tv">5↑</span></label>
+          <label class="tile"><input type="checkbox" data-allow="6" data-name="テンパイボイス 最高の夜になりそうね"><span class="tn">「最高の夜に<br>なりそうね」</span><span class="tv">6</span></label>
         </div>
     </div>
     <p class="floor" id="floorNow">絞り込み：なし</p>
     <ul class="refs">
         <li>テンパイボイスはボーナス入賞時の一部で発生し、BB以上かつ天国が濃厚なときに出ます</li>
         <li>「お久しぶり」＝奇数設定の期待度アップ、「約束よ」＝偶数設定の期待度アップ。濃厚ではないので計算には使いません</li>
-        <li>「最高の夜になりそうね」＝設定6濃厚はちょんぼりすたのみの掲載なので、まだボタンにしていません（2サイト目で確認できたら足します）</li>
         <li>ボーナス終了時の梁ランプはモード示唆：白＝通常、青・黄＝通常B以上、緑＝通常B以上でチャンス期待、赤＝天国継続濃厚、紫＝天国継続濃厚で天国B期待、虹＝天国継続濃厚で天国B以上の可能性</li>
     </ul>
     <a class="outlink ref-out" data-sec="settei" href="https://chonborista.com/slot/oizumi-slot/270789/" target="_blank" rel="noopener">テンパイボイスの一覧（ちょんぼりすた） ↗</a>
@@ -291,7 +292,7 @@
 
 <section id="gousei">
   <div class="sh"><h2>設定差・機械割</h2></div>
-  <section class="facts" aria-label="設定差の要点"><p>Lアカマター（オーイズミ）の設定差：BBは設定1の1/272.0から設定6の1/227.7（約1.19倍）、RBは設定1の1/314.9から設定6の1/241.1（約1.31倍）、SBBは設定1の1/475.3から設定6の1/311.8（約1.52倍）。機械割は97.2%（設定1）〜112.5%（設定6）。濃厚の示唆はテンパイボイス（BB以上・天国濃厚時）：「久しぶりに会えて嬉しいわ」＝設定2以上濃厚、「お席、予約しておきました」＝設定4以上濃厚、「惚れたわ！」＝設定5以上濃厚。設定3はありません。</p></section>
+  <section class="facts" aria-label="設定差の要点"><p>Lアカマター（オーイズミ）の設定差：BBは設定1の1/272.0から設定6の1/227.7（約1.19倍）、RBは設定1の1/314.9から設定6の1/241.1（約1.31倍）、SBBは設定1の1/475.3から設定6の1/311.8（約1.52倍）。機械割は97.2%（設定1）〜112.5%（設定6）。濃厚の示唆はテンパイボイス（BB以上・天国濃厚時）：「久しぶりに会えて嬉しいわ」＝設定2以上濃厚、「お席、予約しておきました」＝設定4以上濃厚、「惚れたわ！」＝設定5以上濃厚、「最高の夜になりそうね」＝設定6濃厚。設定3はありません。</p></section>
   <table class="t">
     <thead><tr><th>設定</th><th>BB</th><th>RB</th><th>SBB</th><th>機械割</th></tr></thead>
     <tbody>
@@ -328,7 +329,7 @@
     <h3>3000Gでどこまで分かるか</h3>
     <p>総回転3000Gでの平均は、SBBが設定1で約6.3回・設定6で約9.6回、BBが約11.0回と約13.2回、RBが約9.5回と約12.4回です。3種類を合わせると回数が多いぶん、ノーマルタイプに近い感覚で判別できます。このツールと同じ計算で、設定6の台を打ったときに「設定4以上の合計が80％以上」になる割合をシミュレーションすると、3000Gで約47％、5000Gで約66％でした。設定1の台が3000Gで同じ結果になる割合は約4％です。</p>
     <h3>テンパイボイスは見逃さない</h3>
-    <p>BB以上かつ天国が濃厚なとき、ボーナス入賞時の一部でテンパイボイスが出ます。「久しぶりに会えて嬉しいわ」は設定2以上、「お席、予約しておきました」は設定4以上、「惚れたわ！」は設定5以上が濃厚で、ボタンを押すとその場で当てはまらない設定を外して計算し直します。「お久しぶり」（奇数）と「約束よ」（偶数）は期待度アップどまりなので、計算には入れていません。</p>
+    <p>BB以上かつ天国が濃厚なとき、ボーナス入賞時の一部でテンパイボイスが出ます。「久しぶりに会えて嬉しいわ」は設定2以上、「お席、予約しておきました」は設定4以上、「惚れたわ！」は設定5以上、「最高の夜になりそうね」は設定6が濃厚で、ボタンを押すとその場で当てはまらない設定を外して計算し直します。「お久しぶり」（奇数）と「約束よ」（偶数）は期待度アップどまりなので、計算には入れていません。</p>
     <h3>数え方のコツ</h3>
     <p>ボトルキープの1G連で当たったボーナスも、種類ごとに1回ずつ数えます。データカウンターはSBBとBBをまとめてBBと表示することが多いので、SBBの回数だけは自分で数えて、BBの欄にはSBBを除いた回数を入れてください。総回転はボーナス中のゲーム数を含めません。天井は996Gで、設定変更後は649G＋αに短くなります。期待差枚は各設定の機械割を確率で重み付けした値で、閉店までの残り時間が短いほど小さくなります。</p>
     </details>
@@ -341,7 +342,7 @@
       <thead><tr><th>設定</th><th>BB</th><th>RB</th><th>SBB</th><th>機械割%</th></tr></thead>
       <tbody id="specBody"></tbody>
     </table>
-    <p class="note">解析サイトの公開値（2026年12月7日時点。2026年12月7日導入）。SBB・BB・RB・機械割・小役・テンパイボイスはちょんぼりすた・パチマガで一致。設定3は数値なし。</p>
+    <p class="note">解析サイトの公開値（2026年12月7日時点。2026年12月7日導入）。SBB・BB・RB・機械割・小役・テンパイボイスはちょんぼりすた・パチマガで一致。設定3は数値なし。「最高の夜になりそうね」＝設定6濃厚はちょんぼりすた・ななプレスで一致（12/27にボタン追加）。</p>
   </details>
 </section>
 
@@ -391,6 +392,16 @@ const num = el => Math.max(parseFloat(el.value) || 0, 0);
 const bG = B_G ? $(B_G) : totalG;
 const xEls = XDEF.map(x => $(x.id));
 const xgEl = XG ? $(XG.id) : null;
+const xgTog = $('xgTog');
+if(xgTog){
+  const xgSync = () => document.body.classList.toggle('xgon', xgTog.checked);
+  const xgHas = () => (xgEl && xgEl.value.trim() !== '') || XDEF.some((x, j) => x.g && xEls[j].value.trim() !== '');
+  xgTog.addEventListener('change', xgSync);
+  // 共有URL・前回の入力で値が入っていたら、最初から開いておく
+  const xgAuto = () => { if(!xgTog.checked && xgHas()){ xgTog.checked = true; xgSync(); } };
+  [xgEl, ...xEls].filter(Boolean).forEach(el => el.addEventListener('input', xgAuto));
+  setTimeout(xgAuto, 0); setTimeout(xgAuto, 600);
+}
 const pEls = PDEF.map(q => [$(q.n), $(q.k)]);
 function livePct(){
   PDEF.forEach((q, j) => {
@@ -482,7 +493,8 @@ $('calcBtn').addEventListener('click', () => {
   // 「そのうち」だけ先に押した時は、もとの回数も同じ数まで自動で上げる（成功したなら、その回も起きているため）
   PDEF.forEach((q, j) => { const n = num(pEls[j][0]), k = num(pEls[j][1]); if(k > n && !q.nfrom && document.activeElement !== pEls[j][0]){ pEls[j][0].value = String(k); } });
   const pUse = PDEF.map((q, j) => { const k = num(pEls[j][1]), n = Math.max(num(pEls[j][0]), k); const t = $('pTog' + j); return { n, k, use: (n > 0 || k > 0) && (!q.tog || (t && t.checked)) }; });
-  const xUse = xEls.map((el, j) => ({ k: num(el), use: el.value.trim() !== '', gg: XDEF[j].g ? num(xgEl) : null }));
+  const xgOn = !(XG && XG.toggle) || document.body.classList.contains('xgon');
+  const xUse = xEls.map((el, j) => ({ k: num(el), use: el.value.trim() !== '' && (!XDEF[j].g || xgOn), gg: XDEF[j].g ? num(xgEl) : null }));
   const { allow, names } = currentAllow();
   const needG = useA || useC || xUse.some(x => x.use && x.gg === null) || (useB && !B_G);
   if(!needG && !useB && !pUse.some(x => x.use) && !names.length){ miniMsg(''); $('topSetting').innerHTML = INIT_TOP; $('pieWrap').style.display = 'none'; $('evOutput').style.display = 'none'; $('tipPromptCalc').style.display = 'none'; return; }
