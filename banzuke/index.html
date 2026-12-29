@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>L押忍！番長番付（スマスロ番長番付）設定判別・AT初当り・CZ・終了画面・機械割・天井 | 設定示唆くん</title>
-<meta name="description" content="L押忍！番長番付（スマスロ番長番付・パオン・ディーピー／大都技研）の設定判別ツール。通常時の回転数とAT「轟チャンス」の初当り・CZの回数、AT終了画面から設定1〜6の可能性を計算します。偶数設定が軽い初当りの並び、機械割の一覧、天井、打ち方つき。2026年12月7日導入の新台。">
+<title>番長番付 設定判別ツール｜スマスロ押忍！番長番付（AT初当り・終了画面・番長カード） | 設定示唆くん</title>
+<meta name="description" content="回転数とAT初当り・CZの回数を入れるだけで設定1〜6の確率を計算。AT終了画面・番長カード・番番ゾーンのセリフで絞り込み、「舞衣と牡丹」の回数で設定5も探せます。L押忍！番長番付（パオン・ディーピー）の無料の設定判別ツール。">
 <link rel="canonical" href="https://pachipachi-png.com/banzuke/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="設定示唆くん">
-<meta property="og:title" content="押忍！番長番付 設定判別 | 設定示唆くん">
+<meta property="og:title" content="番長番付 設定判別ツール | 設定示唆くん">
 <meta property="og:description" content="AT初当り・CZ・AT終了画面で設定1〜6を判別。偶数設定が軽い並び。機械割・天井・打ち方つき。">
 <meta property="og:url" content="https://pachipachi-png.com/banzuke/">
 <meta property="og:image" content="https://pachipachi-png.com/ogp.png">
@@ -49,6 +49,7 @@
   .pcrow button{height:40px;background:#26262a;color:var(--text);border:1px solid #3a3a3e;border-radius:4px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;}
   .pcrow button:active{background:#34343a;}
   .pcrow label{color:var(--text);}
+  body:not(.xgon) .xgopt{display:none!important;}
   .ptog{display:flex;gap:8px;align-items:center;margin:8px 2px 0;font-size:13px;color:var(--muted);}
   .ptog input{width:18px;height:18px;margin:0;}
   .facts{margin:0 0 10px;padding:0;font-size:12px;line-height:1.7;color:var(--muted);}
@@ -192,7 +193,6 @@
 <header class="hero">
   <img src="machine.webp" width="140" height="214" alt="L押忍！番長番付の筐体">
   <div>
-    <span class="new" style="font-weight:800;">12/7 NEW</span>
     <h1>押忍！<br>番長番付</h1>
     <p>パオン・ディーピー／2026年12月7日導入<br>AT初当り 1/365.1〜1/272.3・CZ 1/224.7〜1/194.8<br>機械割 97.6〜114.0%</p>
   </div>
@@ -200,7 +200,7 @@
 
 <div class="lead">
   <b class="h">偶数設定ほど軽い。設定5は重い。</b>
-  <p>AT初当りは設定1と6で1/365.1→1/272.3（約1.34倍）。並びは設定1＜3＜5＜2＜4＜6で、設定5（1/344.1）は設定2（1/315.6）より重い。初当りだけでは設定5を拾いにくいので、結果には偶数設定の合計も出す。</p>
+  <p>AT初当りは設定1と6で1/365.1→1/272.3（約1.34倍）。並びは設定1＜3＜5＜2＜4＜6で、設定5（1/344.1）は設定2（1/315.6）より重い。設定5はAT終了画面「舞衣と牡丹」が10%（他の設定は1%）なので、終了画面の回数を数えると拾いやすくなる。結果には偶数設定と設定5も出す。</p>
   <a class="scrjump" href="#screens">AT終了画面・番長カード・写真の早見表（画像つき）を見る ↓</a>
 </div>
 
@@ -232,7 +232,23 @@
   </div>
   <p class="hint">回転数とAT初当りは<b>通常時</b>で数えてください（AT・ボーナス中は除く）。AT初当りは通常時から轟チャンスに入った回数、CZは漢磨きチャレンジ・漢磨きバトルに入った回数です。CZが空欄ならAT初当りだけで計算します。</p>
 </div>
-
+<div class="data pdata">
+  <div class="data-h"><span class="dot">DATA 2</span><small>任意。ATが終わるたびに</small></div>
+  <div class="pcard">
+    <p class="pt">AT終了画面「舞衣と牡丹」</p>
+    <p class="pr">ATが終わって終了画面を見たら「終了画面」。それが「舞衣と牡丹」だったら「舞衣と牡丹」も押す（エンディングの花火・復活の夜は数えない）。</p>
+    <div class="cells" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+      <div><label for="endCount">AT終了画面を見た回数</label><input type="number" id="endCount" inputmode="numeric" placeholder="-"></div>
+      <div><label for="maiCount">そのうち舞衣と牡丹</label><input type="number" id="maiCount" inputmode="numeric" placeholder="-"></div>
+    </div>
+    <div class="taps" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+      <button type="button" data-add="endCount" data-n="1">終了画面 +1</button>
+      <button type="button" data-add="maiCount" data-n="1">舞衣と牡丹 +1</button>
+    </div>
+    <div class="rates dot"><span>舞衣と牡丹 <b id="liveP0">―</b><small id="livePNote0"></small></span></div>
+  </div>
+  <p class="hint">「舞衣と牡丹」は設定5だけ10%、ほかの設定は1%。初当りでは見つけにくい設定5を拾うための項目です。</p>
+</div>
 <button class="judge" id="calcBtn" style="display:none;">判別する</button>
 
 <button type="button" class="mini" id="miniRes" hidden><span class="mini-bars" id="miniBars"></span><span class="mini-t" id="miniTxt"></span></button>
@@ -253,7 +269,7 @@
         <figure class="scr k-m"><img src="https://images.1geki.jp/machines/slot/l_banchobd/l_banchobd_ekishou109.png?f=webp" alt="番長番付 AT終了画面 夜（稲妻）（規定ポイント250pt以内か引き戻しの示唆）" loading="lazy" width="280" height="224"><figcaption><span class="sn">夜（稲妻）</span><span class="sm">規定ポイント250pt以内か引き戻しの示唆</span></figcaption></figure>
         <figure class="scr k-s"><img src="https://images.1geki.jp/machines/slot/l_banchobd/l_banchobd_ekishou110.png?f=webp" alt="番長番付 AT終了画面 夕方（偶数設定の期待度アップ）" loading="lazy" width="280" height="224"><figcaption><span class="sn">夕方</span><span class="sm">偶数設定の期待度アップ</span></figcaption></figure>
         <figure class="scr k-s"><img src="https://images.1geki.jp/machines/slot/l_banchobd/l_banchobd_ekishou111.png?f=webp" alt="番長番付 AT終了画面 応援団（高設定の期待度アップ）" loading="lazy" width="280" height="224"><figcaption><span class="sn">応援団</span><span class="sm">高設定の期待度アップ</span></figcaption></figure>
-        <figure class="scr k-s"><img src="https://images.1geki.jp/machines/slot/l_banchobd/l_banchobd_ekishou113.png?f=webp" alt="番長番付 AT終了画面 舞衣と牡丹（設定5の期待度アップ）" loading="lazy" width="280" height="224"><figcaption><span class="sn">舞衣と牡丹</span><span class="sm">設定5の期待度アップ</span></figcaption></figure>
+        <figure class="scr k-s"><img src="https://images.1geki.jp/machines/slot/l_banchobd/l_banchobd_ekishou113.png?f=webp" alt="番長番付 AT終了画面 舞衣と牡丹（設定5の期待度アップ（設定5だけ10%、他は1%））" loading="lazy" width="280" height="224"><figcaption><span class="sn">舞衣と牡丹</span><span class="sm">設定5の期待度アップ（設定5だけ10%、他は1%）</span></figcaption></figure>
         <figure class="scr k-k" data-check="AT終了画面 牡丹とサキの舎弟" role="button" tabindex="0"><img src="https://images.1geki.jp/machines/slot/l_banchobd/l_banchobd_ekishou112.png?f=webp" alt="番長番付 AT終了画面 牡丹とサキの舎弟（設定4以上濃厚）" loading="lazy" width="280" height="224"><figcaption><span class="sn">牡丹とサキの舎弟</span><span class="sm">設定4以上濃厚</span></figcaption></figure>
         <figure class="scr k-k" data-check="AT終了画面 操と雫" role="button" tabindex="0"><img src="https://images.1geki.jp/machines/slot/l_banchobd/l_banchobd_ekishou114.png?f=webp" alt="番長番付 AT終了画面 操と雫（設定6濃厚）" loading="lazy" width="280" height="224"><figcaption><span class="sn">操と雫</span><span class="sm">設定6濃厚</span></figcaption></figure>
         <figure class="scr k-d"><img src="https://images.1geki.jp/machines/slot/l_banchobd/l_banchobd_ekishou115.png?f=webp" alt="番長番付 AT終了画面 夜（花火）（エンディング専用）" loading="lazy" width="280" height="224"><figcaption><span class="sn">夜（花火）</span><span class="sm">エンディング専用</span></figcaption></figure>
@@ -288,6 +304,8 @@
         <li>コパンダトロフィー：銅＝2以上・銀＝3以上・金＝4以上・稲妻柄＝5以上・虹＝6とちょんぼりすたが掲載（12/10時点で1サイトのみ）。2サイト目で確認できたらボタンにします</li>
         <li>AT終了画面：夕方＝偶数設定の期待度アップ、応援団＝高設定の期待度アップ、舞衣と牡丹＝設定5の期待度アップ。濃厚ではないので計算には使いません（稲妻・星空・花火は設定と関係なし）</li>
         <li>番番ゾーン終了時：舞衣「ゴーゴー！その調子だよ！」＝設定5の期待度アップ（計算には使いません）</li>
+        <li>リプレイから番番ゾーンに入る「謎番番ゾーン」は高設定ほど当選しやすい（1geki・ちょんぼりすた。数値は未公表）</li>
+        <li>奇数設定の特徴：ビクトリーチャージ（書道・ロボットコンテスト）の金パネル、轟チャンス絶中の鏡対決、ビクトリーチャージエクスタシー中の絶拳インパクトが出やすく、どれも設定5がいちばん高い。偶数設定はCZ・強レア役からのCZ当選が優遇（数値は未公表）</li>
         <li>12/3時点ではDMMぱちタウンの「応援団＝4以上濃厚・ビアガール＝6濃厚」で絞り込んでいましたが、ちょんぼりすた・スロベースなど4サイトは応援団を「高設定の期待度アップ」としているため、12/6に多数派へ直しました</li>
     </ul>
     <a class="outlink ref-out" data-sec="settei" href="https://chonborista.com/slot/daito-slot/268978/" target="_blank" rel="noopener">AT終了画面と番番ゾーンのセリフ（ちょんぼりすた） ↗</a>
@@ -302,7 +320,7 @@
   </details>
 </section>
 
-<div class="memo"><span class="dot">運営メモ 12/10</span><p>12/7導入。数字は解析サイトの公表値です。12/6に示唆を見直し、AT終了画面は「牡丹とサキの舎弟＝4以上」「操と雫＝6」、番番ゾーン終了時のセリフ3種を絞り込みに使うようにしました（ちょんぼりすた・スロベースで一致）。トロフィーは実戦の情報がそろってから足します。12/10に番長カード（トドロキング＝4以上・チアリーダー＝5以上・鋼鉄＝6）を足しました。</p></div>
+<div class="memo"><span class="dot">運営メモ 12/29</span><p>AT終了画面「舞衣と牡丹」の出現率（設定5だけ10%、他は1%）が1geki・ちょんぼりすたで一致したので、数えられるようにしました。結果には設定5の確率も出します。謎番番ゾーン・奇数設定の特徴・引き戻しゾーンを書き足しました。コパンダトロフィーはまだ1サイトだけなので参考のままです。</p></div>
 
 <section id="know">
   <div class="sh"><h2>先に知っておくこと</h2></div>
@@ -314,7 +332,9 @@
       <li><b>設定5</b>は初当り1/344.1と重いのに、機械割は113.0%と設定6（114.0%）に近い。初当りの数だけでは見つけにくい設定です</li>
       <li>通常時は押忍ポイントを貯めてCZ（漢磨きチャレンジ・漢磨きバトル）を目指すゲーム性。漢磨きチャレンジの成功期待度は約50%、漢磨きバトルは約72%</li>
       <li>AT「轟チャンス」は純増約7.0枚/G。上位AT「轟チャンス絶」は期待値約3,000枚</li>
+      <li><b>AT終了画面「舞衣と牡丹」</b>は設定5だけ10%（他は1%）。ATのたびに数えると設定5が見えてくる</li>
       <li>天井はCZ間900ptでCZ、AT間999G＋αでAT。設定変更後・未勝利のAT終了後・上位AT終了後は599G＋αに短縮</li>
+      <li>やめどき：AT後は70Gまで引き戻しゾーン（タイトルパネルが点滅）。AT後は約60%で250pt以内の規定ポイントが選ばれるので、早めのCZにも期待できる</li>
   </ul>
 </section>
 
@@ -333,6 +353,18 @@
     </tbody>
   </table>
   <p class="note">確率は「1/〇〇」の分母。AT初当り・CZ・機械割はちょんぼりすた・パチ7・DMMぱちタウン・スロベースで一致。小役確率は全設定共通です（ちょんぼりすた）。</p>
+  <table class="t" style="margin-top:14px;">
+    <thead><tr><th>設定</th><th>舞衣と牡丹</th></tr></thead>
+    <tbody>
+        <tr><td>1</td><td>1.0%</td></tr>
+        <tr><td>2</td><td>1.0%</td></tr>
+        <tr><td>3</td><td>1.0%</td></tr>
+        <tr class="hi"><td>4</td><td>1.0%</td></tr>
+        <tr class="hi"><td>5</td><td>10.0%</td></tr>
+        <tr class="hi"><td>6</td><td>1.0%</td></tr>
+    </tbody>
+  </table>
+  <p class="note">AT終了画面「舞衣と牡丹」の出現率（%）。1geki・ちょんぼりすたで一致。</p>
 </section>
 
 <section id="uchikata">
@@ -362,7 +394,7 @@
     <h3>回数だけでは時間がかかる</h3>
     <p>3000G回したときのAT初当りの平均は、設定1で約8.2回、設定6で約11.0回です。CZは設定1で約13.4回、設定6で約15.4回。どちらも差は2〜3回ほどで、ふつうのブレに埋もれてしまいます。このツールと同じ計算で、設定6の台を打ったときに「設定4以上の合計が80％以上」になる割合をシミュレーションすると、AT初当りとCZを両方入れて3000Gで約4％、5000Gで約11％でした。設定5が重いぶん「4以上の合計」は上がりにくいので、結果に出す「偶数設定の合計」も合わせて見てください。設定1の台が3000Gで同じ結果になる割合は1％未満です。</p>
     <h3>決め手は示唆</h3>
-    <p>回数の差が小さい機種なので、判別の決め手はAT終了画面と番番ゾーン終了時のセリフです。AT終了画面は牡丹とサキの舎弟が出れば設定4以上、操と雫なら設定6が濃厚。番番ゾーンの終了時はコパンダ「キュー！」で設定2以上、操「応援するね！」で設定4以上、鋼鉄で設定6が濃厚です。ボタンを押すとその場で当てはまらない設定を外して計算し直します。夕方（偶数）・応援団（高設定）・舞衣と牡丹（設定5）は濃厚ではない示唆なので計算には入れていませんが、舞衣と牡丹や舞衣のセリフは、初当りで見つけにくい設定5のヒントになります。</p>
+    <p>回数の差が小さい機種なので、判別の決め手はAT終了画面と番番ゾーン終了時のセリフです。AT終了画面は牡丹とサキの舎弟が出れば設定4以上、操と雫なら設定6が濃厚。番番ゾーンの終了時はコパンダ「キュー！」で設定2以上、操「応援するね！」で設定4以上、鋼鉄で設定6が濃厚です。ボタンを押すとその場で当てはまらない設定を外して計算し直します。設定5は「舞衣と牡丹」の終了画面が10%（他の設定は1%）と出やすいので、ATのたびに終了画面を数えておくと、初当りでは拾えない設定5が見えてきます。夕方（偶数）・応援団（高設定）・舞衣と牡丹（設定5）は濃厚ではない示唆なので計算には入れていませんが、舞衣と牡丹や舞衣のセリフは、初当りで見つけにくい設定5のヒントになります。</p>
     <h3>天井と使い方のコツ</h3>
     <p>天井はCZ間900ptでCZ、AT間999G＋αでATに当選し、設定変更後と、未勝利でのAT終了後・上位AT終了後は599G＋αに短縮されます。回転数は通常時だけを数え、AT・ボーナス中のゲーム数は含めないでください。データカウンターでATやCZの回数が分かれば、打つ前の台選びにも使えます。期待差枚は各設定の機械割を確率で重み付けした値で、閉店までの残り時間が短いほど小さくなります。</p>
     </details>
@@ -375,7 +407,11 @@
       <thead><tr><th>設定</th><th>AT初当り</th><th>CZ</th><th>機械割%</th></tr></thead>
       <tbody id="specBody"></tbody>
     </table>
-    <p class="note">解析サイトの公開値（2026年12月7日時点。2026年12月7日導入）。AT初当り・CZ・機械割は4サイト一致。AT終了画面と番番ゾーンのセリフの示唆はちょんぼりすた・スロベースで一致（12/6に見直し）。天井は設定変更後599Gを含め複数サイトで一致。</p>
+    <table class="t" style="margin-top:10px;">
+      <thead><tr><th>設定</th><th>舞衣と牡丹</th></tr></thead>
+      <tbody id="pSpecBody"></tbody>
+    </table>
+    <p class="note">解析サイトの公開値（2026年12月29日に再確認。2026年12月7日導入）。舞衣と牡丹の出現率は1geki・ちょんぼりすたで一致（12/25公開）。AT初当り・CZ・機械割は4サイト一致。AT終了画面と番番ゾーンのセリフの示唆はちょんぼりすた・スロベースで一致（12/6に見直し）。天井は設定変更後599Gを含め複数サイトで一致。</p>
   </details>
 </section>
 
@@ -402,7 +438,7 @@ const DEC_A = 1, DEC_B = 1, DEC_C = 1, B_G = null;
 const HAS_B = true, HAS_C = false, HAS_CHECKS = true;
 const XDEF = [];
 const XG = null;
-const PDEF = [];
+const PDEF = [{"n": "endCount", "k": "maiCount", "nfrom": false, "spec": [1, 1, 1, 1, 10, 1], "f": 1, "label": "舞衣と牡丹", "tog": false}];
 const SPEC = { a: [365.1, 315.6, 359.7, 282.1, 344.1, 272.3], b: [224.7, 207.4, 223.4, 199.6, 220.8, 194.8], c: [1, 1, 1, 1, 1, 1], payout: [97.6, 98.6, 100.1, 105.0, 113.0, 114.0] };
 const BET = 3, LABEL_A = "AT初当り", LABEL_B = "CZ", LABEL_C = "";
 const $ = id => document.getElementById(id);
@@ -425,6 +461,16 @@ const num = el => Math.max(parseFloat(el.value) || 0, 0);
 const bG = B_G ? $(B_G) : totalG;
 const xEls = XDEF.map(x => $(x.id));
 const xgEl = XG ? $(XG.id) : null;
+const xgTog = $('xgTog');
+if(xgTog){
+  const xgSync = () => document.body.classList.toggle('xgon', xgTog.checked);
+  const xgHas = () => (xgEl && xgEl.value.trim() !== '') || XDEF.some((x, j) => x.g && xEls[j].value.trim() !== '');
+  xgTog.addEventListener('change', xgSync);
+  // 共有URL・前回の入力で値が入っていたら、最初から開いておく
+  const xgAuto = () => { if(!xgTog.checked && xgHas()){ xgTog.checked = true; xgSync(); } };
+  [xgEl, ...xEls].filter(Boolean).forEach(el => el.addEventListener('input', xgAuto));
+  setTimeout(xgAuto, 0); setTimeout(xgAuto, 600);
+}
 const pEls = PDEF.map(q => [$(q.n), $(q.k)]);
 function livePct(){
   PDEF.forEach((q, j) => {
@@ -516,7 +562,8 @@ $('calcBtn').addEventListener('click', () => {
   // 「そのうち」だけ先に押した時は、もとの回数も同じ数まで自動で上げる（成功したなら、その回も起きているため）
   PDEF.forEach((q, j) => { const n = num(pEls[j][0]), k = num(pEls[j][1]); if(k > n && !q.nfrom && document.activeElement !== pEls[j][0]){ pEls[j][0].value = String(k); } });
   const pUse = PDEF.map((q, j) => { const k = num(pEls[j][1]), n = Math.max(num(pEls[j][0]), k); const t = $('pTog' + j); return { n, k, use: (n > 0 || k > 0) && (!q.tog || (t && t.checked)) }; });
-  const xUse = xEls.map((el, j) => ({ k: num(el), use: el.value.trim() !== '', gg: XDEF[j].g ? num(xgEl) : null }));
+  const xgOn = !(XG && XG.toggle) || document.body.classList.contains('xgon');
+  const xUse = xEls.map((el, j) => ({ k: num(el), use: el.value.trim() !== '' && (!XDEF[j].g || xgOn), gg: XDEF[j].g ? num(xgEl) : null }));
   const { allow, names } = currentAllow();
   const needG = useA || useC || xUse.some(x => x.use && x.gg === null) || (useB && !B_G);
   if(!needG && !useB && !pUse.some(x => x.use) && !names.length){ miniMsg(''); $('topSetting').innerHTML = INIT_TOP; $('pieWrap').style.display = 'none'; $('evOutput').style.display = 'none'; $('tipPromptCalc').style.display = 'none'; return; }
@@ -556,7 +603,7 @@ $('calcBtn').addEventListener('click', () => {
   else if(hi >= 0.6) say = '高設定寄り。ただしまだ決めきれない。';
   else if(hi <= 0.3) say = HAS_CHECKS ? '低設定寄り。示唆が出ないなら深追いは禁物。' : '低設定寄り。数字が戻らないなら深追いは禁物。';
   else say = HAS_CHECKS ? 'まだ何とも言えない範囲。示唆が1つ出れば大きく変わります。' : 'まだ何とも言えない範囲。回すほど差がはっきりします。';
-  $('topSetting').innerHTML = `<div>設定4以上 <span class="big">${(hi*100).toFixed(0)}%</span>　期待設定 <span class="big">${exp.toFixed(1)}</span></div><div style="margin-top:2px;font-size:13px;">偶数設定（2・4・6）の合計 <b style="color:var(--amber);font-size:16px;">${((post[1]+post[3]+post[5])*100).toFixed(0)}%</b></div><div style="margin-top:4px;">${say}</div><span class="meta">${parts.join(' ／ ')}</span>`;
+  $('topSetting').innerHTML = `<div>設定4以上 <span class="big">${(hi*100).toFixed(0)}%</span>　期待設定 <span class="big">${exp.toFixed(1)}</span></div><div style="margin-top:2px;font-size:13px;">偶数設定（2・4・6）の合計 <b style="color:var(--amber);font-size:16px;">${((post[1]+post[3]+post[5])*100).toFixed(0)}%</b></div><div style="margin-top:2px;font-size:13px;">設定5 <b style="color:var(--amber);font-size:16px;">${(post[4]*100).toFixed(0)}%</b></div><div style="margin-top:4px;">${say}</div><span class="meta">${parts.join(' ／ ')}</span>`;
   const sph = parseFloat($('spinsPerHour').value) || 0;
   const [hh, mm] = $('closingTime').value.split(':').map(Number);
   const closing = new Date(); closing.setHours(hh, mm, 0, 0);
@@ -584,11 +631,11 @@ document.querySelectorAll('a.ref-out').forEach(a => a.addEventListener('click', 
 </script>
 <script src="../share.js"></script>
 <script>
-SettiShare.init({"key": "banzuke", "name": "L押忍！番長番付", "tags": "#番長番付 #設定示唆くん", "boxes": [{"id": "main", "btn": "calcBtn", "wrap": "pieWrap", "legend": "legend", "after": "evOutput", "label": "判別", "title": "判別結果をシェア", "xLabel": "𝕏でシェア", "fields": [{"id": "totalG", "q": "g", "label": "通常時", "unit": "G"}, {"id": "atCount", "q": "at", "label": "AT初当り", "unit": "回", "rateOf": "totalG"}, {"id": "czCount", "q": "cz", "label": "CZ", "unit": "回", "rateOf": "totalG"}]}], "hints": "#floorGroup input[type=checkbox]"});
+SettiShare.init({"key": "banzuke", "name": "L押忍！番長番付", "tags": "#番長番付 #設定示唆くん", "boxes": [{"id": "main", "btn": "calcBtn", "wrap": "pieWrap", "legend": "legend", "after": "evOutput", "label": "判別", "title": "判別結果をシェア", "xLabel": "𝕏でシェア", "fields": [{"id": "totalG", "q": "g", "label": "通常時", "unit": "G"}, {"id": "atCount", "q": "at", "label": "AT初当り", "unit": "回", "rateOf": "totalG"}, {"id": "czCount", "q": "cz", "label": "CZ", "unit": "回", "rateOf": "totalG"}, {"id": "endCount", "q": "en", "label": "AT終了画面を見た回数", "unit": "回"}, {"id": "maiCount", "q": "mk", "label": "そのうち舞衣と牡丹", "unit": "回"}]}], "hints": "#floorGroup input[type=checkbox]"});
 </script>
 <script src="../counter.js"></script>
 <script>
-SettiCounter.init({"key": "banzuke", "name": "押忍！番長番付", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "atCount", "label": "AT初当り"}, {"id": "czCount", "label": "CZ", "optional": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・AT初当り・CZは通常時のみ。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "AT終了画面・番番ゾーン・番長カード", "short": "示唆", "optional": true}, "links": [{"href": "shuryo/", "label": "画面系の早見表（AT終了画面・番長カード・写真）"}]});
+SettiCounter.init({"key": "banzuke", "name": "押忍！番長番付", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "atCount", "label": "AT初当り"}, {"id": "czCount", "label": "CZ", "optional": true}, {"id": "endCount", "label": "AT終了画面を見た回数", "optional": true, "group": "AT終了画面", "rate": false, "defaultOff": true}, {"id": "maiCount", "label": "舞衣と牡丹", "optional": true, "group": "AT終了画面", "rate": false, "defaultOff": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・AT初当り・CZは通常時のみ。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "AT終了画面・番番ゾーン・番長カード", "short": "示唆", "optional": true}, "links": [{"href": "shuryo/", "label": "画面系の早見表（AT終了画面・番長カード・写真）"}]});
 </script>
 </body>
 </html>

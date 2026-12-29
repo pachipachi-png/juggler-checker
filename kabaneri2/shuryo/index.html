@@ -41,6 +41,17 @@
   .lead{margin:0 16px;padding:12px 14px;background:#1b1a17;border-top:3px solid var(--amber);font-size:13.5px;}
   .lead b.h{display:block;color:var(--amber);font-size:15.5px;font-weight:800;margin-bottom:2px;}
   .lead p{margin:0;}
+  .pcats{margin:4px 0 10px;}
+  .pcrow{display:grid;grid-template-columns:minmax(0,1fr) 72px 64px;gap:8px;align-items:center;margin:0 0 6px;}
+  .pcrow label{margin:0;font-size:13px;line-height:1.35;}
+  .pcrow input{width:100%;background:var(--led-bg);border:1px solid var(--amber-dim);color:var(--amber);font-family:'DotGothic16',monospace;font-size:20px;text-align:right;padding:6px 8px;border-radius:3px;}
+  .pcrow input::placeholder{color:#5a4316;}
+  .pcrow button{height:40px;background:#26262a;color:var(--text);border:1px solid #3a3a3e;border-radius:4px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;}
+  .pcrow button:active{background:#34343a;}
+  .pcrow label{color:var(--text);}
+  body:not(.xgon) .xgopt{display:none!important;}
+  .ptog{display:flex;gap:8px;align-items:center;margin:8px 2px 0;font-size:13px;color:var(--muted);}
+  .ptog input{width:18px;height:18px;margin:0;}
   .facts{margin:0 0 10px;padding:0;font-size:12px;line-height:1.7;color:var(--muted);}
   .facts p{margin:0;}
   .scrjump{display:block;margin-top:10px;padding:9px 10px;border:1px solid var(--amber);border-radius:4px;color:var(--amber);font-weight:700;font-size:13.5px;text-decoration:none;text-align:center;}
@@ -175,7 +186,7 @@
   .legend2{font-size:12px;color:var(--muted);margin:0 0 8px;}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "設定示唆くん", "item": "https://pachipachi-png.com/"}, {"@type": "ListItem", "position": 2, "name": "カバネリ海門決戦 設定判別", "item": "https://pachipachi-png.com/kabaneri2/"}, {"@type": "ListItem", "position": 3, "name": "ST終了画面・アイキャッチ・ボイス・キャラ紹介・トロフィー・くじの示唆一覧", "item": "https://pachipachi-png.com/kabaneri2/shuryo/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "カバネリ海門決戦 ST終了画面・アイキャッチ・ボイス・キャラ紹介・トロフィー・くじの示唆一覧", "description": "スマスロ 甲鉄城のカバネリ 海門決戦のST終了画面・アイキャッチ・ボイス・キャラ紹介・トロフィー・くじの意味を画像つきで一覧に。無名＋菖蒲（水着）＝設定6濃厚など。判別ツールで使える濃厚示唆もまとめています。", "inLanguage": "ja", "dateModified": "2026-12-17", "mainEntityOfPage": "https://pachipachi-png.com/kabaneri2/shuryo/", "publisher": {"@type": "Organization", "name": "設定示唆くん", "url": "https://pachipachi-png.com/"}, "about": {"@type": "Thing", "name": "スマスロ 甲鉄城のカバネリ 海門決戦"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "カバネリ海門決戦 ST終了画面・アイキャッチ・ボイス・キャラ紹介・トロフィー・くじの示唆一覧", "description": "スマスロ 甲鉄城のカバネリ 海門決戦のST終了画面・アイキャッチ・ボイス・キャラ紹介・トロフィー・くじの意味を画像つきで一覧に。無名＋菖蒲（水着）＝設定6濃厚など。判別ツールで使える濃厚示唆もまとめています。", "inLanguage": "ja", "dateModified": "2026-12-29", "mainEntityOfPage": "https://pachipachi-png.com/kabaneri2/shuryo/", "publisher": {"@type": "Organization", "name": "設定示唆くん", "url": "https://pachipachi-png.com/"}, "about": {"@type": "Thing", "name": "スマスロ 甲鉄城のカバネリ 海門決戦"}}</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZFM94DE8Y3"></script>
 <script>
@@ -248,12 +259,13 @@
   <ul class="hlist">
       <li>美馬はカバネリボーナス中のキャラ紹介、ボイスなしはランプも光らないもの。無名の特殊ボイス・ボイスなしは、カバネリボーナス中の逆押しカットイン成功時。上乗せ表示はカバネリアタックの連打の上乗せ時で、一瞬で消えます</li>
       <li>ST終了画面：鉄下駄＝デフォルト、全員集合＝高設定示唆。ボイス：男性キャラ（景之以外、ランプ下）＝設定3・5示唆、女性キャラ（ランプ上）＝偶数設定示唆、景之（ランプ上下）＝高設定示唆。景之は「なぜ言わなかった…私をヒトだと！」＝弱、「私は…ヒトか、カバネか！？」＝中、「今年は最後かな」＝強（ちょんぼりすた・1geki）。強弱はランプでは分からないので、PUSHかサブ液晶タッチで聞き直す</li>
+      <li>ボイスの割合（公式の値ではなく実戦の集計）：すろぱちくえすと（12/3更新）の設定6・1480回では、男36.0%・女45.5%・景之（弱）14.9%・景之（中）2.6%・景之（強）0.4%で、景之の合計は約18%。推定低設定（172回）は景之の合計が約11%で、強は0回。ほかに設定6の実戦で景之約17%（note・まちおくん、12%超えが目安）という報告もあります。サンプルの数字なので計算には使いません。景之が2割近く出ていれば高設定寄り、強が出たらさらに期待、くらいの目安です</li>
       <li>アイテムくじ：ツラヌキ筒＝設定4で出にくい、無名の短銃＝設定3で出にくい、自決袋＝設定1で出にくい、菖蒲の弓＝高設定示唆、ミヤマカラスアゲハ＝高設定示唆（強）。小吉〜大吉は朝一の1〜5回目と、以降5の倍数回目のくじで出やすい</li>
       <li>水着の終了画面と美馬は、その日の総回転数が5001G以降で出やすく、7001〜8000Gで最も出やすくなります。5001〜8000Gは美馬のぶんキャラ紹介の男女比が少し変わります（偶数・奇数の傾向は同じ）</li>
       <li>トロフィーは出現率が低く、店長カスタムの設定で出方が変わります。+77を「設定6濃厚」とするサイトと、示唆を書いていないサイトがあります</li>
       <li>無名CZの成功期待度（9撃破 89.1%→94.5%など）、駿城ボーナス中の単独チャンス目の3000pt（設定1 1.2%、設定2〜5 2.0%、設定6 2.3%）、ST初当り（1/422.5→1/318.5）にも設定差あり（計算には使いません）</li>
   </ul>
-  <p class="legend2">最終確認：2026-12-17。解析サイトの公開値（2026年11月11日に再確認。DMMぱちタウン 11/9更新）。ボーナス初当りの分母（通常時のみか）は、解析サイトに記載がありません。</p>
+  <p class="legend2">最終確認：2026-12-29。解析サイトの公開値（2026年11月11日に再確認。DMMぱちタウン 11/9更新）。ボーナス初当りの分母（通常時のみか）は、解析サイトに記載がありません。</p>
   <a class="cta" href="../">カバネリ海門決戦の設定判別ツールを開く →</a>
 </section>
 

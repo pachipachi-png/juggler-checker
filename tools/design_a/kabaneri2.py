@@ -21,7 +21,7 @@ m = dict(
   P=[dict(id='pkoku', title='周期前兆失敗時の黒煙ポイント', short='黒煙pt', group='黒煙',
           rule='通常時の周期前兆がボーナスに当たらず終わったら「前兆失敗」。その時に黒煙ポイントが加算されたら「黒煙pt」も押す。',
           n=dict(id='kkN', label='前兆失敗', btn='前兆失敗'), k=dict(id='kkK', label='そのうち黒煙pt加算', btn='黒煙pt', clabel='黒煙pt'),
-          spec=[50,50,56,63,69,76], f=0, qn='kn', qk='kk'),
+          spec=[50,50,56,63,69,76], f=1, qn='kn', qk='kk'),
      dict(id='pchara', title='キャラ紹介の男女比', short='女性キャラ', group='カバネリボーナス中',
           rule='カバネリボーナス中のキャラ紹介で出たキャラの行の「+1」を押す。美馬は押すと示唆のボタンにもチェックが入ります（男女の割合には入れません）。',
           n=dict(id='charaN', label='キャラ紹介（男女）', btn='キャラ紹介'), k=dict(id='charaF', label='そのうち女性', btn='女性', clabel='女性'),
