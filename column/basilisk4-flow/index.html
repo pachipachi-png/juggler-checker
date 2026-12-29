@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>バジリスク4はどこで何をする？ 通常時・CZ・BTの流れと打ち方まとめ | 設定示唆くん</title>
+<meta name="description" content="スマスロ バジリスク～甲賀忍法帖～Ⅳのゲーム性を、場面ごとに「何を見て、何をするか」でまとめました。破幻ライン・天井、開眼チャレンジ、胎動の刻と争忍の刻、報酬ジャッジ、BT後32Gのやめどきまで。">
+<link rel="canonical" href="https://pachipachi-png.com/column/basilisk4-flow/">
+<meta property="og:title" content="バジリスク4はどこで何をする？ 流れと打ち方まとめ | 設定示唆くん">
+<meta property="og:description" content="通常時はレア役と破幻ライン、BTは胎動の刻で枚数を出して争忍の刻で継続を決める。終わったら32G。場面ごとのやることを1ページに。">
+<meta property="og:image" content="https://pachipachi-png.com/ogp.png">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0f;--panel:#17171b;--line:#2c2c33;--amber:#ffb21e;--text:#ecebe6;--muted:#8d8c94;--red:#ff6b57;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans JP',sans-serif;line-height:1.85;padding:28px 16px 60px}
+.wrap{max-width:600px;margin:0 auto}
+.crumb{font-size:12px;color:var(--muted)} .crumb a{color:var(--muted)}
+h1{font-size:23px;line-height:1.45;margin:10px 0 4px;font-weight:900}
+.upd{font-size:12px;color:var(--muted);margin-bottom:18px}
+.lead{border:1px solid var(--amber);background:#1d1606;padding:14px 16px;margin-bottom:26px}
+.lead b{color:var(--amber);font-size:17px;display:block;margin-bottom:4px}
+.lead p{margin:0;font-size:14px}
+h2{font-size:17px;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--amber)}
+p{font-size:14.5px;margin:0 0 12px}
+.num{color:var(--amber);font-weight:700}
+ul.pts{padding-left:1.2em;margin:0 0 12px;font-size:14.5px} ul.pts li{margin-bottom:4px}
+table.rank{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 8px}
+table.rank th{font-weight:400;color:var(--muted);font-size:12px;text-align:left;border-bottom:1px solid var(--line);padding:4px}
+table.rank td{border-bottom:1px solid var(--line);padding:7px 4px;vertical-align:top}
+td.rk{width:2.2em;color:var(--muted);text-align:right;padding-right:8px}
+td.nm a{color:var(--text);text-decoration:none;font-weight:700} td.nm a:hover{color:var(--amber)}
+td.nm .k{display:block;font-size:11.5px;color:var(--muted);line-height:1.5}
+td.pc{width:30%;position:relative;text-align:right;white-space:nowrap}
+td.pc b{font-size:16px} td.pc i{position:absolute;left:4px;bottom:4px;height:3px;background:var(--amber);max-width:calc(100% - 8px)}
+tr.lo td.pc i,tr.xlo td.pc i{background:#5b5b63} tr.hi td.pc b{color:var(--amber)}
+.note{font-size:12.5px;color:var(--muted)}
+.box{background:var(--panel);border:1px solid var(--line);padding:12px 14px;margin:8px 0 14px;font-size:13.5px}
+a{color:var(--amber)}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--muted)}
+footer a{color:var(--muted);margin-right:12px}
+
+.chart{background:var(--panel);border:1px solid var(--line);padding:10px 8px 6px;margin:8px 0 6px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted);margin:6px 2px 0}
+.leg i{display:inline-block;width:12px;height:3px;margin-right:4px;vertical-align:middle}
+table.g{width:100%;border-collapse:collapse;font-size:12.5px}
+table.g th{font-weight:400;color:var(--muted);font-size:11.5px;border-bottom:1px solid var(--line);padding:4px 3px;text-align:right}
+table.g th:first-child,table.g td.nm{text-align:left}
+table.g td{border-bottom:1px solid var(--line);padding:7px 3px;text-align:right;white-space:nowrap}
+table.g td.nm a{color:var(--text);font-weight:700;text-decoration:none;white-space:normal}
+.flow{display:flex;flex-direction:column;gap:0;margin:8px 0 14px}
+.st{background:var(--panel);border:1px solid var(--line);padding:9px 12px;font-size:13.5px}
+.st b{color:var(--amber)} .st span{display:block;color:var(--muted);font-size:12px;line-height:1.6}
+.ar{text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+table.t{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 10px}
+table.t th{font-weight:400;color:var(--muted);font-size:12px;text-align:left;border-bottom:1px solid var(--line);padding:5px 4px}
+table.t td{border-bottom:1px solid var(--line);padding:7px 4px;vertical-align:top}
+table.t td:first-child{white-space:nowrap;font-weight:700}
+.todo{color:var(--amber);font-weight:700}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9150472731628445" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZFM94DE8Y3"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZFM94DE8Y3');</script>
+</head>
+<body>
+<div class="wrap">
+<div class="crumb"><a href="../../">設定示唆くん</a> › <a href="../../basilisk4/">バジリスク4</a> › コラム</div>
+<h1>バジリスク4はどこで何をする？<br>通常時・CZ・BTの流れと打ち方</h1>
+<div class="upd">2026年12月29日　設定示唆くん運営</div>
+
+<div class="lead"><b>通常時はレア役と破幻ライン。BTは「枚数を出す→継続を決める」のくり返し。終わったら32G。</b><p>スマスロ バジリスク～甲賀忍法帖～Ⅳ（アクロス）は、BTの中が2段階に分かれていて、名前の付いた場面が多い機種です。場面ごとに「何を見て、何をするか」だけを順番に並べました。</p></div>
+
+<h2>全体の流れ</h2>
+<div class="flow">
+<div class="st"><b>通常時</b><span>レア役でCZとBTを同時に抽選。高確・開眼モード・ベルポイントで当たりやすさが変わる</span></div>
+<div class="ar">↓ レア役・高確・破幻ライン・天井</div>
+<div class="row2"><div class="st"><b>開眼チャレンジ</b><span>CZ。10G＋α、約41%でBT</span></div><div class="st"><b>破幻チャレンジ</b><span>破幻ライン後のCZ。BT濃厚＋恩恵</span></div></div>
+<div class="ar">↓ BT（バジリスクタイム）</div>
+<div class="st"><b>胎動の刻</b><span>決まった枚数を出し切るまで。残りが多いほど純増が速い</span></div>
+<div class="ar">↓</div>
+<div class="st"><b>争忍の刻</b><span>平均26Gのバトル。勝てば次のセットへ、負ければ終了</span></div>
+<div class="ar">↓ 勝ったら</div>
+<div class="st"><b>報酬ジャッジ</b><span>次の胎動の刻で出す枚数が決まる → 胎動の刻へ戻る</span></div>
+<div class="ar">↓ 負けたら</div>
+<div class="st"><b>BT後32G</b><span>32G以内に当たれば連チャンを引き継いで復帰</span></div>
+</div>
+<p>BTは「胎動の刻→争忍の刻→報酬ジャッジ」を1セットとして、争忍の刻で負けるまで回ります。16セットに届くとエンディングで、そのあと真眼の極から真BTを目指す流れです。</p>
+
+<h2>通常時：見るのはレア役と画面の場所</h2>
+<p>当たりの入口はレア役です。レア役が出るたびに、CZとBTを別々に抽選しています。BTに当たるうち、レア役からの直撃とCZ成功はおよそ半々です。</p>
+<ul class="pts">
+<li><span class="todo">打ち方</span>：左リールから止めて、あとは適当打ちでOK。ナビが出たらナビどおりに押します（ナビなしで左以外から止めると損をすることがある）</li>
+<li><span class="todo">CZに強い役</span>：巻物と強ベル。<span class="todo">BTに強い役</span>：強チェリーと強ベル。強ベル（約1/993）は両方に強い一番の当たり役です</li>
+<li><span class="todo">ステージ</span>：甲賀卍谷・伊賀鍔隠れがふつう。土岐峠は高確のサイン、弾正屋敷は前兆、駿府城は本前兆の大チャンス</li>
+<li><span class="todo">高確</span>：高確Aはチェリーやチャンスベルで入り15G以上、高確Bはリプレイやハズレで入り5G以上。高確BではレアなしでもCZを抽選します</li>
+<li><span class="todo">開眼モード</span>：A〜Eの5段階で、高いほど高確Bに入りやすい。リプレイとチャンス目で上がります</li>
+<li><span class="todo">ベルポイント</span>：共通ベルでたまり、32ptに届くと次の共通ベルがチャンスベルか強ベルに化けます</li>
+</ul>
+
+<h2>破幻ラインと天井：ゲーム数は2本立て</h2>
+<table class="t"><thead><tr><th></th><th>ふつう</th><th>設定変更後</th><th>何が起きる</th></tr></thead><tbody>
+<tr><td>破幻ライン</td><td>1100G</td><td>700G</td><td>超えてからCZかBTに当たると、BT濃厚の破幻チャレンジになる</td></tr>
+<tr><td>天井</td><td>1200G</td><td>800G</td><td>BT当選。次回の破幻ラインが300G以上短くなる</td></tr>
+</tbody></table>
+<p>ゲーム数はBT間で数えます。破幻ラインは破幻チャレンジに当たるまで残り、天井BTを経由するとラインは800G以下、2回経由すると500G以下まで下がります。設定変更後の700Gは最初のBTまでです。</p>
+
+<h2>CZ：開眼チャレンジは「狙え」でPUSH</h2>
+<ul class="pts">
+<li><span class="todo">開眼チャレンジ</span>：10G＋αで、成功すればBT（成功率は約41%）。「その手で決せよ！」から瞳術を揃えれば成功です。<b>「狙え」が出たらPUSHボタン</b>。押せるのは第1停止までです</li>
+<li>一度も「その手で決せよ！」が出ないまま終わったら、50%で10Gの保障がもう一度つきます</li>
+<li><span class="todo">破幻チャレンジ</span>：破幻ライン後に当たるCZで、失敗してもBTはほぼ濃厚。成功すればBTストック＋1、ループストック率50%以上などの恩恵がつきます</li>
+</ul>
+
+<h2>BT前半「胎動の刻」：ナビどおりに枚数を出し切る</h2>
+<p>セットの最初に決まった枚数（初回は100枚）を出し切るまでの区間です。残りが31枚以上なら純増5.3枚、30〜11枚で3.5枚、10枚以下で1.1枚と、残りが減るほど遅くなります。</p>
+<ul class="pts">
+<li><span class="todo">押し順ナビ</span>：出たら必ずそのとおりに押します。正解で13枚、はずすと1枚です</li>
+<li><span class="todo">カットイン</span>：「狙え」が出たら指示された図柄を狙います</li>
+<li><span class="todo">連激</span>：枚数の上乗せのあとに青チェリーやレア役が出ると連激になり、続くほど次の上乗せが当たりやすくなります。4連激以上で終わるとBTストックの抽選があります</li>
+</ul>
+
+<h2>BT後半「争忍の刻」：ここで継続が決まる</h2>
+<p>平均26G、純増約1.1枚のミニキャラバトルです。伊賀側を全滅させれば次のセットへ、甲賀側が全滅すれば終了です。継続するかどうかは、セットの始めに選ばれる<b>ループストック率</b>（25%・50%・66%・80%）で決まっています。</p>
+<ul class="pts">
+<li><span class="todo">打ち方</span>：ナビがなければ中押しでもOK。中リールに青BARを狙うと、巻物・強チェリー・強ベルが中リールだけで見分けられます</li>
+<li><span class="todo">レア役</span>：ボーナス（バジリスクチャンス）を抽選していて、当たれば負けていても自力で継続します</li>
+<li><span class="todo">4の倍数セット</span>：エピソード争忍が出やすく、勝てば追想ボーナス→死合へ。死合に勝つとBTストックが1つ増えます</li>
+</ul>
+
+<h2>報酬ジャッジ：次のセットの枚数が決まる</h2>
+<table class="t"><thead><tr><th>ジャッジ</th><th>次の胎動の刻の枚数</th><th>平均</th></tr></thead><tbody>
+<tr><td>一閃</td><td>50枚以上</td><td>約65枚</td></tr>
+<tr><td>乱舞</td><td>100枚以上</td><td>約140枚</td></tr>
+<tr><td>不滅</td><td>200枚以上</td><td>約320枚</td></tr>
+<tr><td>絶閃</td><td>500枚以上</td><td>約850枚</td></tr>
+</tbody></table>
+<p>上限は2000枚です。争忍の刻に勝つたびにここを通って、また胎動の刻に戻ります。「不滅」で+666枚が出ると設定示唆と推察されていますが、まだ公式な情報ではありません。</p>
+
+<h2>16セットとエンディング、真BT</h2>
+<p>16セット目に届く（または死合勝利の一部・真BT終了時）とエンディングです。30G＋αのあと、CZ「真眼の極」（20G＋α、設定1で成功期待度約55%）に進み、成功すれば上乗せ特化の真瞳術チャンスへ。ここで青BARが揃えば、期待枚数3000枚超の真BTです。真瞳術チャンス中は「赤BARを狙え」で瞳術揃い、「青BARを狙え」で青の同色揃いを狙います。</p>
+
+<h2>終わったら：32Gは回す</h2>
+<ul class="pts">
+<li><span class="todo">BT後32G</span>：32G以内にBTに当たれば、連チャン数をそのまま持って復帰します（CZからの当選でも有効）。<b>32Gまでは回して確認</b>が基本です</li>
+<li>32G時点で前兆やCZ中なら、結果を見てからやめます</li>
+<li><span class="todo">1セットで終わったとき</span>：50%で開眼モードEがつく単発終了保障があります。すぐやめずに様子を見る価値があります</li>
+<li><span class="todo">エンディング後・大量獲得後</span>：真眼の極まで回し、来なければ32Gでやめるのが目安です</li>
+<li>争忍の刻で負けて通常画面に戻ったあと、押し順ナビや破幻告知が出てBTが続くこともあります</li>
+</ul>
+
+<h2>場面別 やることまとめ</h2>
+<table class="t"><thead><tr><th>場面</th><th>やること</th></tr></thead><tbody>
+<tr><td>通常時</td><td>左から止める。レア役（特に強チェリー・巻物・強ベル）とステージを見る</td></tr>
+<tr><td>1100G〜</td><td>破幻ライン超え。CZ・BTに当たれば破幻チャレンジ</td></tr>
+<tr><td>開眼チャレンジ</td><td>「狙え」でPUSH（第1停止まで）</td></tr>
+<tr><td>胎動の刻</td><td>ナビどおりに押す。カットインは指示の図柄を狙う</td></tr>
+<tr><td>争忍の刻</td><td>中押し・青BAR狙いでレア役を見分ける。4の倍数セットはエピソード争忍に注目</td></tr>
+<tr><td>報酬ジャッジ</td><td>次の枚数を確認。+666枚は示唆と推察</td></tr>
+<tr><td>BT後</td><td>32Gまで回す。1セット終了は様子を見る</td></tr>
+</tbody></table>
+
+<div class="box">設定判別は、AT初当りとCZの回数で<a href="../../basilisk4/">バジリスク4の設定判別ページ</a>から計算できます。偶数設定が軽い並びになっているので、回数が軽いからといって「設定5以上」とは言いにくい点に注意してください。数字は解析サイトの公開値（ちょんぼりすた 12/27更新・スロベース 12/28更新で一致）をもとにまとめたもので、続行・ヤメを決めるものではありません。</div>
+<p class="note">出典：<a href="https://chonborista.com/slot/universal-slot/269375/" target="_blank" rel="noopener">ちょんぼりすた</a>／<a href="https://slobase.jp/machines/basilisk4" target="_blank" rel="noopener">スロベース</a></p>
+
+<footer><a href="../../list/">機種一覧</a><a href="../../privacy.html">プライバシーポリシー</a><a href="../../about.html">運営者情報</a><a href="../../contact.html">お問い合わせ</a><br>18歳未満の方は遊技できません。</footer>
+</div>
+</body>
+</html>
