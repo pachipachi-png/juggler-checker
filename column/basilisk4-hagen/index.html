@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>解析待ちの今こそ「破幻チャレンジ未発動」を少し甘く狙う理由 バジリスク4実戦と破幻ラインの考察 | 設定示唆くん</title>
+<meta name="description" content="スマスロ バジリスク4で、強ベル4スルー・964Gから破幻チャレンジ→16連・約2000枚まで逆転した実戦をもとに、破幻チャレンジの恩恵（公表値）と、まだ数値が出ていない破幻ライン短縮の予想、解析待ちの今の立ち回りを整理しました。">
+<link rel="canonical" href="https://pachipachi-png.com/column/basilisk4-hagen/">
+<meta property="og:title" content="解析待ちの今こそ「破幻チャレンジ未発動」を少し甘く狙う理由（バジリスク4） | 設定示唆くん">
+<meta property="og:description" content="964Gからの破幻チャレンジで16連・約2000枚。公表されている恩恵と、まだ見えない「破幻ライン短縮」の予想。">
+<meta property="og:image" content="https://pachipachi-png.com/ogp.png">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0f;--panel:#17171b;--line:#2c2c33;--amber:#ffb21e;--text:#ecebe6;--muted:#8d8c94;--red:#ff6b57;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans JP',sans-serif;line-height:1.85;padding:28px 16px 60px}
+.wrap{max-width:600px;margin:0 auto}
+.crumb{font-size:12px;color:var(--muted)} .crumb a{color:var(--muted)}
+h1{font-size:23px;line-height:1.45;margin:10px 0 4px;font-weight:900}
+.upd{font-size:12px;color:var(--muted);margin-bottom:18px}
+.lead{border:1px solid var(--amber);background:#1d1606;padding:14px 16px;margin-bottom:26px}
+.lead b{color:var(--amber);font-size:17px;display:block;margin-bottom:4px}
+.lead p{margin:0;font-size:14px}
+h2{font-size:17px;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--amber)}
+p{font-size:14.5px;margin:0 0 12px}
+.num{color:var(--amber);font-weight:700}
+ul.pts{padding-left:1.2em;margin:0 0 12px;font-size:14.5px} ul.pts li{margin-bottom:4px}
+table.rank{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 8px}
+table.rank th{font-weight:400;color:var(--muted);font-size:12px;text-align:left;border-bottom:1px solid var(--line);padding:4px}
+table.rank td{border-bottom:1px solid var(--line);padding:7px 4px;vertical-align:top}
+td.rk{width:2.2em;color:var(--muted);text-align:right;padding-right:8px}
+td.nm a{color:var(--text);text-decoration:none;font-weight:700} td.nm a:hover{color:var(--amber)}
+td.nm .k{display:block;font-size:11.5px;color:var(--muted);line-height:1.5}
+td.pc{width:30%;position:relative;text-align:right;white-space:nowrap}
+td.pc b{font-size:16px} td.pc i{position:absolute;left:4px;bottom:4px;height:3px;background:var(--amber);max-width:calc(100% - 8px)}
+tr.lo td.pc i,tr.xlo td.pc i{background:#5b5b63} tr.hi td.pc b{color:var(--amber)}
+.note{font-size:12.5px;color:var(--muted)}
+.box{background:var(--panel);border:1px solid var(--line);padding:12px 14px;margin:8px 0 14px;font-size:13.5px}
+a{color:var(--amber)}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--muted)}
+footer a{color:var(--muted);margin-right:12px}
+
+.chart{background:var(--panel);border:1px solid var(--line);padding:10px 8px 6px;margin:8px 0 6px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted);margin:6px 2px 0}
+.leg i{display:inline-block;width:12px;height:3px;margin-right:4px;vertical-align:middle}
+table.g{width:100%;border-collapse:collapse;font-size:12.5px}
+table.g th{font-weight:400;color:var(--muted);font-size:11.5px;border-bottom:1px solid var(--line);padding:4px 3px;text-align:right}
+table.g th:first-child,table.g td.nm{text-align:left}
+table.g td{border-bottom:1px solid var(--line);padding:7px 3px;text-align:right;white-space:nowrap}
+table.g td.nm a{color:var(--text);font-weight:700;text-decoration:none;white-space:normal}
+.flow{display:flex;flex-direction:column;gap:0;margin:8px 0 14px}
+.st{background:var(--panel);border:1px solid var(--line);padding:9px 12px;font-size:13.5px}
+.st b{color:var(--amber)} .st span{display:block;color:var(--muted);font-size:12px;line-height:1.6}
+.ar{text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+table.t{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 10px}
+table.t th{font-weight:400;color:var(--muted);font-size:12px;text-align:left;border-bottom:1px solid var(--line);padding:5px 4px}
+table.t td{border-bottom:1px solid var(--line);padding:7px 4px;vertical-align:top}
+table.t td:first-child{white-space:nowrap;font-weight:700}
+.todo{color:var(--amber);font-weight:700}
+.ep{border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:0 0 14px}
+.hyp{background:#141a22;border:1px solid #2b3a4d;padding:12px 14px;margin:8px 0 14px;font-size:14px}
+.hyp b{color:#7fd1ff}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9150472731628445" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZFM94DE8Y3"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZFM94DE8Y3');</script>
+</head>
+<body>
+<div class="wrap">
+<div class="crumb"><a href="../../">設定示唆くん</a> › <a href="../../basilisk4/">バジリスク4</a> › コラム</div>
+<h1>解析待ちの今こそ「破幻チャレンジ未発動」を少し甘く狙う理由<br><span style="font-size:17px">964Gからの逆転16連と、破幻ライン短縮の考察</span></h1>
+<div class="upd">2027年1月1日　設定示唆くん運営（実戦記）</div>
+
+<div class="lead"><b>1000G手前で破幻ライン。そこから16連・約2000枚。</b><p>強ベル4回ノーヒット、964Gまでハマった台がひっくり返った大晦日の実戦から、破幻チャレンジの恩恵（公表されている内容）と、まだ数値が出ていない「破幻ライン短縮」の予想、解析が出るまでの立ち回りを整理します。</p></div>
+
+<h2>地獄の展開をひっくり返した「1000G手前の破幻ライン」</h2>
+<div class="ep">
+<p>大晦日の実戦。この日だけで強ベルを4回引いたのに、すべてノーヒット。</p>
+<p>高確Bや上位の開眼モードを思わせる同色リプレイやハズレ蝶演出が頻発する中、巻物を2連続で外し、気づけばゲーム数は964G。</p>
+<p>「さすがに今日は何をやってもダメな日だ」と心が折れかけたところで、1スルー・1000G手前で破幻ラインに到達して破幻チャレンジ。消化中にきっちり瞳術を揃え、絆高確も絡んで結果は16連・約2000枚の大逆転。そのまま勝ち逃げしました。</p>
+</div>
+<p>打ち終えて思ったのは、「解析が出そろうまでの間、破幻チャレンジが来ていない台は、いつもの狙い目より少し浅めでも狙う価値があるんじゃないか」ということです。</p>
+
+<h2>1. 破幻チャレンジの恩恵、どこまで公表されている？</h2>
+<table class="t"><thead><tr><th>項目</th><th>公表されている内容</th></tr></thead><tbody>
+<tr><td>継続G数</td><td>10G＋α（開眼チャレンジと同じ）</td></tr>
+<tr><td>BT</td><td>失敗してもBT突入濃厚</td></tr>
+<tr><td>成功期待度</td><td>約41%。消化中の抽選は開眼チャレンジと同じ</td></tr>
+<tr><td>成功時</td><td>BTストック＋1／ループストック50%以上／1セット目に絆高確の「絆」／約50%で祝言モードも</td></tr>
+<tr><td>W瞳術揃い</td><td>真瞳術チャンス濃厚!?（まだ「!?」付きの段階）</td></tr>
+</tbody></table>
+<p class="note">祝言モード：絆高確の「絆」が、ボーナスを引き続けるかぎりループする状態。出典はなな徹・DMMぱちタウン・一撃（祝言モードの割合は「約50%」「期待!?」など表記に幅あり）。</p>
+<p>失敗しても最低BTは濃厚で、約41%を突破して揃えれば「ストック＋50%以上ループ＋絆高確＋約50%で祝言」という破格のスタートになります。今回の16連・約2000枚も、まさにこの成功恩恵と絆高確がかみ合った形でした。ループ率の振り分けや祝言モードの正確な割合は、まだ細かい数値が出ていません。</p>
+
+<h2>2. 破幻ラインで分かっていること、分かっていないこと</h2>
+<ul class="pts">
+<li><span class="todo">ライン</span>：初期1100G。設定変更時は破幻ラインに400Gが足された状態になり、打ち始めから最大700G（内部的には累計1100G）。これは短縮ではないので、最初のBT後は1100G基準に戻ります</li>
+<li><span class="todo">発動条件</span>：ライン到達後のCZ・BT直撃当選で破幻チャレンジ。前兆中にラインに届いた場合も有効です</li>
+<li><span class="todo">維持</span>：短縮された分はBTをまたいでも消えず、破幻チャレンジに当たるまで残ります。どれだけ短縮されているかは外から基本的に分かりません</li>
+<li><span class="todo">公表されている短縮</span>：天井（1200G／設定変更後800G）到達で、次回の破幻ラインが300G以上短縮</li>
+<li><span class="todo">まだ出ていないもの</span>：開眼チャレンジ失敗時にも短縮している可能性が指摘されています（なな徹）。チャンス目などでの短縮も言われていますが、当選率や短縮G数は未公表です</li>
+</ul>
+<p>今回は「1スルー・1000G手前で破幻ライン到達」＝最大1100Gから100G以上は短縮されていたことになります。ここから、未公表の部分について3つ予想してみました。</p>
+
+<div class="hyp"><b>予想①：チャンス目は「低〜中確率で小刻み」に短縮？</b><br>チャンス目は全設定共通で1/256.0。1000G回せば平均4回ほど引けます。1回ごとに毎回大きく縮むなら、ほとんどの台が1000Gよりずっと手前で破幻に届いてしまうので、当選率は低〜中くらいで1回あたり数十G〜100G、あるいは毎回少しずつ削る作りではないかと考えています。</div>
+<div class="hyp"><b>予想②：開眼チャレンジ失敗は「体感できるレベル」で短縮？</b><br>失敗時の短縮が本当にあるなら、50G〜100G単位のまとまった量かもしれません。今回の「1スルーで1000G手前」も、この1スルー分で100G縮んだか、チャンス目との合わせ技で届いたと考えると自然です。</div>
+<div class="hyp"><b>予想③：高設定ほど短縮しやすい＆「見えない持ち越し」</b><br>一撃の全設定実戦では、破幻チャレンジ3回のうち設定6の1回だけに短縮濃厚の挙動があり、設定4以下では破幻チャレンジ自体が出なかったため、「高設定ほど短縮に当たりやすい可能性」が挙げられています。さらに、前の人が引いたチャンス目や、BTをまたいで残っている短縮分は、データカウンターのゲーム数を見ても分かりません。</div>
+
+<h2>3. 結論：解析が出るまでは「破幻チャレンジ未発動」を少し浅めに</h2>
+<p>今出ている狙い目は、なな徹の天井期待値で等価650G〜（5.6枚交換なら800G〜）。それでも今は、「破幻チャレンジがまだ来ていないハマり台（スルーを持っている台）」を、この目安より気持ち浅めに狙う動きもアリだと考えています。理由は3つです。</p>
+<ul class="pts">
+<li><b>見えない短縮の上振れ</b>：チャンス目などでの短縮は履歴に残りません。前回の破幻チャレンジから何百G〜数千Gたっている台は、思った以上にラインが手前に寄っているかもしれません</li>
+<li><b>破幻成功のリターンがまだ相場に入りきっていない</b>：「ストック＋50%以上ループ＋絆高確＋約50%祝言」の爆発力を考えると、破幻チャレンジ1回の価値は、導入初期の荒いデータより大きい可能性があります</li>
+<li><b>情報の歪みは解析が出る前だけ</b>：短縮率と振り分けが公表されれば、誰もが正確に期待値を計算して狙うようになります。今のうちに「手前で届くパターン」を体感しておく価値は大きいです</li>
+</ul>
+
+<h2>拾う前に、これだけは確認</h2>
+<ul class="pts">
+<li><span class="todo">リセットと有利区間</span>：設定変更後の700Gは最初のBTまで。エンディング後や、有利区間の上限に届いたBT後は状態がリセットされるとみられています（推察）</li>
+<li><span class="todo">前回の破幻チャレンジを追う</span>：短縮はBTをまたいで残りますが、破幻チャレンジに一度当たっていればリセットされています</li>
+<li><span class="todo">BT後の「伊賀鍔隠れ」は捨てない</span>：ふだんはデフォルトステージですが、BT終了後に移行していたら破幻ライン到達濃厚のサインです（DMMぱちタウン）。即ヤメ厳禁</li>
+<li><span class="todo">「少し甘め」の範囲で</span>：目安を何百Gも下回るような突っ込みは、荒い機種なので収支がブレやすくなります。余裕のあるときの「仮説検証を兼ねた攻め」にとどめるのが健全です</li>
+</ul>
+
+<h2>おわりに</h2>
+<p>強ベル4スルーで心が折れかけたところに、1000G手前で降ってきた破幻チャレンジ。そして16連・約2000枚の勝ち逃げ。解析が出そろっていない今だからこそ、「この台、見えない短縮がたまっているかも」と仮説を持って座り、それがハマったときの気持ちよさは格別でした。短縮の数値が出るまでは、データカウンターの奥に眠る「未発動の破幻チャレンジ」を、少し強気に狙ってみようと思います。</p>
+
+<div class="box">予想①〜③と立ち回りの考え方は、2027年1月1日時点で未公表の部分をもとにした個人の考察です。解析が出たら数字は変わる前提で読んでください。勝ちを保証するものではなく、遊技は余裕のある範囲で。ゲームの流れ全体は<a href="../basilisk4-flow/">バジリスク4はどこで何をする？</a>、設定判別は<a href="../../basilisk4/">バジリスク4の判別ページ</a>へ。</div>
+<p class="note">出典：<a href="https://nana-press.com/kaiseki/machine/1267/41632/" target="_blank" rel="noopener">なな徹（天井・破幻ライン）</a>／<a href="https://nana-press.com/kaiseki/machine/1267/40326/" target="_blank" rel="noopener">なな徹（破幻チャレンジ）</a>／<a href="https://p-town.dmm.com/specials/5690" target="_blank" rel="noopener">DMMぱちタウン（天井狙い）</a>／<a href="https://1geki.jp/slot/l_basirisk4/49/" target="_blank" rel="noopener">一撃（破幻チャレンジ）</a>／<a href="https://1geki.jp/slot/l_basirisk4/7/" target="_blank" rel="noopener">一撃（全設定実戦）</a></p>
+
+<footer><a href="../../list/">機種一覧</a><a href="../../privacy.html">プライバシーポリシー</a><a href="../../about.html">運営者情報</a><a href="../../contact.html">お問い合わせ</a><br>18歳未満の方は遊技できません。</footer>
+</div>
+</body>
+</html>

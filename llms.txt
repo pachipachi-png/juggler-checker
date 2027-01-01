@@ -110,6 +110,7 @@
 - [判別の仕組み](https://pachipachi-png.com/howto.html): 計算方法と注意点
 - [設定6濃厚の演出 一覧（全機種）](https://pachipachi-png.com/column/settei6/): 機種ごとの「設定6濃厚」「5以上濃厚」「4以上濃厚」の終了画面・トロフィー・ボイス
 - [バジリスク4はどこで何をする？](https://pachipachi-png.com/column/basilisk4-flow/): スマスロ バジリスク4の通常時・破幻ライン・CZ・BT（胎動の刻・争忍の刻・報酬ジャッジ）・BT後32Gのやることまとめ
+- [解析待ちの今こそ破幻チャレンジ未発動を少し甘く狙う理由](https://pachipachi-png.com/column/basilisk4-hagen/): バジリスク4の実戦記。破幻チャレンジの恩恵（公表値）と破幻ライン短縮の予想
 - [機種一覧](https://pachipachi-png.com/list/)
 - [運営者情報](https://pachipachi-png.com/about.html)
 - [全機種の設定差の要点（テキスト）](https://pachipachi-png.com/llms-full.txt)
