@@ -232,7 +232,62 @@
   </div>
   <p class="hint">G数・回数は<b>通常時</b>で数えます。ボーナス初当りは通常時から当たったボーナスの回数で、ゼーガシステム中・AT中のボーナスは数えません。CZはシズノ覚醒ゾーンの回数。エピソードは通常時にエピソード（ボーナス＋ゼーガバースト濃厚）が出た回数です。</p>
 </div>
-
+<div class="data pdata">
+  <div class="data-h"><span class="dot">DATA 2</span><small>任意。数えたものだけ</small></div>
+  <div class="pcard">
+    <p class="pt">ゼーガ目からのCZ（通常時）</p>
+    <p class="pr">昼のステージ（高確・超高確の示唆なし）でゼーガ目が出たら「ゼーガ目」。その前兆からシズノ覚醒ゾーンに入ったら「CZ」も押す。</p>
+    <div class="cells" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+      <div><label for="zgN">ゼーガ目</label><input type="number" id="zgN" inputmode="numeric" placeholder="-"></div>
+      <div><label for="zgNk">そのうちCZ</label><input type="number" id="zgNk" inputmode="numeric" placeholder="-"></div>
+    </div>
+    <div class="taps" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+      <button type="button" data-add="zgN" data-n="1">ゼーガ目 +1</button>
+      <button type="button" data-add="zgNk" data-n="1">ゼーガ目CZ +1</button>
+    </div>
+    <div class="rates dot"><span>ゼーガ目・通常 <b id="liveP0">―</b><small id="livePNote0"></small></span></div>
+  </div>
+  <div class="pcard">
+    <p class="pt">ゼーガ目からのCZ（高確・夕方ステージ）</p>
+    <p class="pr">夕方ステージ（高確）でゼーガ目が出たら「ゼーガ目」。そこからシズノ覚醒ゾーンに入ったら「CZ」も押す。北極デフテラ（超高確）は全設定共通なので数えない。</p>
+    <div class="cells" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+      <div><label for="zgH">ゼーガ目（高確）</label><input type="number" id="zgH" inputmode="numeric" placeholder="-"></div>
+      <div><label for="zgHk">そのうちCZ</label><input type="number" id="zgHk" inputmode="numeric" placeholder="-"></div>
+    </div>
+    <div class="taps" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+      <button type="button" data-add="zgH" data-n="1">高確ゼーガ目 +1</button>
+      <button type="button" data-add="zgHk" data-n="1">高確ゼーガ目CZ +1</button>
+    </div>
+    <div class="rates dot"><span>ゼーガ目・高確 <b id="liveP1">―</b><small id="livePNote1"></small></span></div>
+  </div>
+  <div class="pcard">
+    <p class="pt">強レア役からのCZ（通常時）</p>
+    <p class="pr">昼のステージで強チェリーかチャンス目が出たら「強レア役」。そこからシズノ覚醒ゾーンに入ったら「CZ」も押す。</p>
+    <div class="cells" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+      <div><label for="krN">強レア役</label><input type="number" id="krN" inputmode="numeric" placeholder="-"></div>
+      <div><label for="krNk">そのうちCZ</label><input type="number" id="krNk" inputmode="numeric" placeholder="-"></div>
+    </div>
+    <div class="taps" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+      <button type="button" data-add="krN" data-n="1">強レア +1</button>
+      <button type="button" data-add="krNk" data-n="1">強レアCZ +1</button>
+    </div>
+    <div class="rates dot"><span>強レア・通常 <b id="liveP2">―</b><small id="livePNote2"></small></span></div>
+  </div>
+  <div class="pcard">
+    <p class="pt">強レア役からのCZ（高確・夕方ステージ）</p>
+    <p class="pr">夕方ステージで強チェリーかチャンス目が出たら「強レア役」。そこからシズノ覚醒ゾーンに入ったら「CZ」も押す。</p>
+    <div class="cells" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+      <div><label for="krH">強レア役（高確）</label><input type="number" id="krH" inputmode="numeric" placeholder="-"></div>
+      <div><label for="krHk">そのうちCZ</label><input type="number" id="krHk" inputmode="numeric" placeholder="-"></div>
+    </div>
+    <div class="taps" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+      <button type="button" data-add="krH" data-n="1">高確強レア +1</button>
+      <button type="button" data-add="krHk" data-n="1">高確強レアCZ +1</button>
+    </div>
+    <div class="rates dot"><span>強レア・高確 <b id="liveP3">―</b><small id="livePNote3"></small></span></div>
+  </div>
+  <p class="hint">ゼーガ目からのCZは通常時で設定1 7.4%→設定6 12.5%、高確で25.0%→34.4%。強レア役は通常時40.2%→52.3%、高確66.4%→82.4%。どの状態か分からないときは数えないほうが安全です。</p>
+</div>
 <button class="judge" id="calcBtn" style="display:none;">判別する</button>
 
 <button type="button" class="mini" id="miniRes" hidden><span class="mini-bars" id="miniBars"></span><span class="mini-t" id="miniTxt"></span></button>
@@ -278,7 +333,6 @@
         <li>サブ液晶（下2桁50Gで表示）に同じキャラが続いたら、ゼーガシステムのレベル4以上か設定2以上が濃厚（1geki・ちょんぼりすた）。どちらか分からないのでボタンにはしていません。枠色はゼーガシステムのレベルとCZスルーの残り回数の示唆です</li>
         <li>AT終了時にリール右に出るコイン：青＝偶数設定の期待度アップ、黄＝高設定の期待度アップ（弱）、黒＝高設定の期待度アップ（強）（ちょんぼりすた・12/29時点。2サイト目待ち）</li>
         <li>サブ液晶のキャラ：カノウ・トオルが出たら設定2以上濃厚（ちょんぼりすたのみ・12/29時点。2サイト目で確認できたらボタンにします）</li>
-        <li>ゼーガ目からのCZ当選率にも設定差：通常時 設定1 7.4%→設定6 12.5%、高確時 25.0%→34.4%（ちょんぼりすた）</li>
         <li>ボーナス終了画面（10種類）は、ちょんぼりすた・ななプレスとも中身は調査中（1/1時点）。「キョウ＆ハル＆シズノ」だけは次回ハル決戦の告知</li>
         <li>設定変更時のCZスルー規定回数の振り分け：1回4.7%・2回7.8%・3回25.0%・5回62.5%（ちょんぼりすた）</li>
     </ul>
@@ -294,7 +348,7 @@
   </details>
 </section>
 
-<div class="memo"><span class="dot">運営メモ 1/1</span><p>1/1に見直し。AT終了時のコインとサブ液晶のカノウ・トオル（設定2以上濃厚）が1サイトに載ったので参考に足しました。12/17に導入後の情報で作り直しています。エピソード当選率（設定1の1/28150→設定6の1/6834）を数える項目に足し、天井・やめどき・サブ液晶の示唆を新しくしました。ボーナス終了画面の示唆はまだ調査中です。設定3のエピソード当選率は1gekiの値（ちょんぼりすたは設定2と同じ欄）。</p></div>
+<div class="memo"><span class="dot">運営メモ 1/1</span><p>1/1に見直し。小役別のCZ当選率（ゼーガ目・強レア役、通常時と高確）を数える項目に足しました（ちょんぼりすたの値）。AT終了時のコインとサブ液晶のカノウ・トオル（設定2以上濃厚）が1サイトに載ったので参考に足しました。12/17に導入後の情報で作り直しています。エピソード当選率（設定1の1/28150→設定6の1/6834）を数える項目に足し、天井・やめどき・サブ液晶の示唆を新しくしました。ボーナス終了画面の示唆はまだ調査中です。設定3のエピソード当選率は1gekiの値（ちょんぼりすたは設定2と同じ欄）。</p></div>
 
 <section id="know">
   <div class="sh"><h2>先に知っておくこと</h2></div>
@@ -322,6 +376,18 @@
     </tbody>
   </table>
   <p class="note">確率は「1/〇〇」の分母。ボーナス・CZ初当り・機械割はちょんぼりすた・ななプレス・1gekiで一致（機械割の幅はDMMぱちタウンとも一致）。エピソード当選率は1geki・ちょんぼりすたで一致。50枚あたり約32G（設定1）。小役確率は全設定共通です。</p>
+  <table class="t" style="margin-top:14px;">
+    <thead><tr><th>設定</th><th>ゼーガ目・通常</th><th>ゼーガ目・高確</th><th>強レア・通常</th><th>強レア・高確</th></tr></thead>
+    <tbody>
+        <tr><td>1</td><td>7.4%</td><td>25.0%</td><td>40.2%</td><td>66.4%</td></tr>
+        <tr><td>2</td><td>8.2%</td><td>25.8%</td><td>41.4%</td><td>69.1%</td></tr>
+        <tr><td>3</td><td>10.2%</td><td>28.1%</td><td>44.5%</td><td>74.2%</td></tr>
+        <tr class="hi"><td>4</td><td>11.3%</td><td>28.9%</td><td>46.9%</td><td>74.6%</td></tr>
+        <tr class="hi"><td>5</td><td>11.7%</td><td>33.6%</td><td>51.2%</td><td>81.3%</td></tr>
+        <tr class="hi"><td>6</td><td>12.5%</td><td>34.4%</td><td>52.3%</td><td>82.4%</td></tr>
+    </tbody>
+  </table>
+  <p class="note">小役別のCZ当選率（%）。ちょんぼりすた（12/29更新）のみの値で、オーナー判断で計算に使っています。超高確（北極デフテラ）は全設定共通なので入れていません。CZの回数（上の欄）と一部重なるので、両方入れると少し効きすぎる計算になります。</p>
 </section>
 
 <section id="uchikata">
@@ -363,6 +429,10 @@
       <thead><tr><th>設定</th><th>ボーナス初当り</th><th>CZ（シズノ覚醒ゾーン）</th><th>エピソード</th><th>機械割%</th></tr></thead>
       <tbody id="specBody"></tbody>
     </table>
+    <table class="t" style="margin-top:10px;">
+      <thead><tr><th>設定</th><th>ゼーガ目・通常</th><th>ゼーガ目・高確</th><th>強レア・通常</th><th>強レア・高確</th></tr></thead>
+      <tbody id="pSpecBody"></tbody>
+    </table>
     <p class="note">解析サイトの公開値（2027年1月1日時点）。ボーナス・CZ・機械割はちょんぼりすた（12/29更新）・ななプレス・1geki（12/7更新）で一致。エピソード当選率は1geki・ちょんぼりすたで一致。</p>
   </details>
 </section>
@@ -390,7 +460,7 @@ const DEC_A = 1, DEC_B = 1, DEC_C = 0, B_G = null;
 const HAS_B = true, HAS_C = true, HAS_CHECKS = true;
 const XDEF = [];
 const XG = null;
-const PDEF = [];
+const PDEF = [{"n": "zgN", "k": "zgNk", "nfrom": false, "spec": [7.4, 8.2, 10.2, 11.3, 11.7, 12.5], "f": 1, "label": "ゼーガ目・通常", "tog": false}, {"n": "zgH", "k": "zgHk", "nfrom": false, "spec": [25.0, 25.8, 28.1, 28.9, 33.6, 34.4], "f": 1, "label": "ゼーガ目・高確", "tog": false}, {"n": "krN", "k": "krNk", "nfrom": false, "spec": [40.2, 41.4, 44.5, 46.9, 51.2, 52.3], "f": 1, "label": "強レア・通常", "tog": false}, {"n": "krH", "k": "krHk", "nfrom": false, "spec": [66.4, 69.1, 74.2, 74.6, 81.3, 82.4], "f": 1, "label": "強レア・高確", "tog": false}];
 const SPEC = { a: [323.9, 313.6, 296.0, 276.8, 256.9, 248.8], b: [159.4, 156.8, 150.1, 144.9, 138.9, 136.0], c: [28150, 18766, 18766, 9025, 7778, 6834], payout: [97.5, 98.8, 100.7, 104.5, 109.4, 112.5] };
 const BET = 3, LABEL_A = "ボーナス初当り", LABEL_B = "CZ（シズノ覚醒ゾーン）", LABEL_C = "エピソード";
 const $ = id => document.getElementById(id);
@@ -583,11 +653,11 @@ document.querySelectorAll('a.ref-out').forEach(a => a.addEventListener('click', 
 </script>
 <script src="../share.js"></script>
 <script>
-SettiShare.init({"key": "zegapain", "name": "スマスロ ゼーガペインETR", "tags": "#ゼーガペイン #設定示唆くん", "boxes": [{"id": "main", "btn": "calcBtn", "wrap": "pieWrap", "legend": "legend", "after": "evOutput", "label": "判別", "title": "判別結果をシェア", "xLabel": "𝕏でシェア", "fields": [{"id": "totalG", "q": "g", "label": "通常時", "unit": "G"}, {"id": "bnCount", "q": "bn", "label": "ボーナス初当り", "unit": "回", "rateOf": "totalG"}, {"id": "czCount", "q": "cz", "label": "CZ（シズノ覚醒ゾーン）", "unit": "回", "rateOf": "totalG"}, {"id": "epCount", "q": "ep", "label": "エピソード", "unit": "回", "rateOf": "totalG"}]}], "hints": "#floorGroup input[type=checkbox]"});
+SettiShare.init({"key": "zegapain", "name": "スマスロ ゼーガペインETR", "tags": "#ゼーガペイン #設定示唆くん", "boxes": [{"id": "main", "btn": "calcBtn", "wrap": "pieWrap", "legend": "legend", "after": "evOutput", "label": "判別", "title": "判別結果をシェア", "xLabel": "𝕏でシェア", "fields": [{"id": "totalG", "q": "g", "label": "通常時", "unit": "G"}, {"id": "bnCount", "q": "bn", "label": "ボーナス初当り", "unit": "回", "rateOf": "totalG"}, {"id": "czCount", "q": "cz", "label": "CZ（シズノ覚醒ゾーン）", "unit": "回", "rateOf": "totalG"}, {"id": "epCount", "q": "ep", "label": "エピソード", "unit": "回", "rateOf": "totalG"}, {"id": "zgN", "q": "zn", "label": "ゼーガ目", "unit": "回"}, {"id": "zgNk", "q": "zk", "label": "そのうちCZ", "unit": "回"}, {"id": "zgH", "q": "hn", "label": "ゼーガ目（高確）", "unit": "回"}, {"id": "zgHk", "q": "hk", "label": "そのうちCZ", "unit": "回"}, {"id": "krN", "q": "kn", "label": "強レア役", "unit": "回"}, {"id": "krNk", "q": "kk", "label": "そのうちCZ", "unit": "回"}, {"id": "krH", "q": "gn", "label": "強レア役（高確）", "unit": "回"}, {"id": "krHk", "q": "gk", "label": "そのうちCZ", "unit": "回"}]}], "hints": "#floorGroup input[type=checkbox]"});
 </script>
 <script src="../counter.js"></script>
 <script>
-SettiCounter.init({"key": "zegapain", "name": "ゼーガペインETR", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "bnCount", "label": "ボーナス初当り"}, {"id": "czCount", "label": "CZ（シズノ覚醒ゾーン）", "optional": true}, {"id": "epCount", "label": "エピソード", "optional": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・ボーナス・CZ・エピソードは通常時のみ。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "ケロットトロフィー", "short": "示唆", "optional": true}, "links": [{"href": "shuryo/", "label": "画面系の早見表（エピソード・サブ液晶）"}]});
+SettiCounter.init({"key": "zegapain", "name": "ゼーガペインETR", "g": {"id": "totalG", "label": "通常時G数"}, "counts": [{"id": "bnCount", "label": "ボーナス初当り"}, {"id": "czCount", "label": "CZ（シズノ覚醒ゾーン）", "optional": true}, {"id": "epCount", "label": "エピソード", "optional": true}, {"id": "zgN", "label": "ゼーガ目", "optional": true, "group": "小役からのCZ", "rate": false, "defaultOff": true}, {"id": "zgNk", "label": "CZ", "optional": true, "group": "小役からのCZ", "rate": false, "defaultOff": true}, {"id": "zgH", "label": "ゼーガ目（高確）", "optional": true, "group": "小役からのCZ", "rate": false, "defaultOff": true}, {"id": "zgHk", "label": "CZ", "optional": true, "group": "小役からのCZ", "rate": false, "defaultOff": true}, {"id": "krN", "label": "強レア役", "optional": true, "group": "小役からのCZ", "rate": false, "defaultOff": true}, {"id": "krNk", "label": "CZ", "optional": true, "group": "小役からのCZ", "rate": false, "defaultOff": true}, {"id": "krH", "label": "強レア役（高確）", "optional": true, "group": "小役からのCZ", "rate": false, "defaultOff": true}, {"id": "krHk", "label": "CZ", "optional": true, "group": "小役からのCZ", "rate": false, "defaultOff": true}], "hiFrom": 4, "judge": "calcBtn", "wrap": "pieWrap", "legend": "legend", "note": "G数・ボーナス・CZ・エピソードは通常時のみ。", "checks": {"selector": "#floorGroup input[type=checkbox]", "title": "ケロットトロフィー", "short": "示唆", "optional": true}, "links": [{"href": "shuryo/", "label": "画面系の早見表（エピソード・サブ液晶）"}]});
 </script>
 </body>
 </html>
