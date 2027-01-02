@@ -444,5 +444,13 @@
   "all5000": 1,
   "false1": 0.0,
   "lv": "hard"
+ },
+ "monkeyred/": {
+  "name": "スマスロモンキーターンRED",
+  "req3000": 0,
+  "all3000": 0,
+  "all5000": 0,
+  "false1": 0.0,
+  "lv": "hard"
  }
 }
